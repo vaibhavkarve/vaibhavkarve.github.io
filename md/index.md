@@ -13,8 +13,8 @@ I am a Data Scientist at [SimSpace](https://simspace.com/). In 2021 I received m
 under the advisement of [Anil N. Hirani](https://hirani.web.illinois.edu/).
 
 My research interests lie in data science, graph theory, logic, algorithms
-and computational topology. I am currently writing my doctoral thesis,
-titled *Graphical structure of unsatisfiable boolean formulae* which
+and computational topology. My doctoral thesis,
+[*Graphical structure of unsatisfiable boolean formulae*](satisfiability/thesis.pdf),
 combines the tools of graph theory and topology to analyze boolean
 satisfiability -- a classic problem in logic and computer science.
 
