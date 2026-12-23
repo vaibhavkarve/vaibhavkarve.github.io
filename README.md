@@ -7,15 +7,15 @@ The website can be accessed at: [vaibhavkarve.github.io](https://vaibhavkarve.gi
 ## Editing the website
 
 The pages are written in [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)
-and live in `md/`. The HTML files at the top of the repository are generated, so do not edit them by hand.
+and live in `md/`. The build writes the finished website to `_site/`, which is not committed.
 
 1. Install [Pandoc](https://pandoc.org/installing.html) (version 3.5 or newer; the one packaged by your Linux distribution may be too old) and, optionally,
    [just](https://just.systems/).
 2. Edit or add a `.md` file in `md/`.
-3. Run `just htmls` (or `./build.sh`), then commit both the Markdown and the HTML.
-   `just serve` builds the website and previews it at <http://localhost:8000>.
+3. Run `just serve` to build the website and preview it at <http://localhost:8000>, or `./build.sh` to only build it.
+4. Commit the changes in `md/`. The website updates a few minutes after they reach `master`.
 
-Write math as `$x$` or `$$x$$`. Images, PDFs and CSS also go in `md/`, and the build copies them into place.
+Write math as `$x$` or `$$x$$`. Images, PDFs and CSS also go in `md/`, and the build copies them to `_site/`.
 The sitemap is generated from the page titles.
 
 Each page starts with a header:
@@ -38,14 +38,13 @@ Page layout is in `pandoc/template.html` and Pandoc's options are in `pandoc/def
 
 GitHub Actions runs these on every pull request and on every push to `master`:
 
-- **Lint:** the build script, the justfile, the workflows, the Markdown, the CSS and the generated HTML.
-- **Build:** `build.sh` must produce exactly the HTML that is committed. If this fails, run `just htmls` and commit the result.
-- **Links:** every link between the site's own pages, files and sections must work.
+- **Lint:** the build script, the justfile, the workflows, the Markdown and the CSS.
+- **Build:** `build.sh` must succeed, its HTML must be valid, and every link between the site's own pages, files and sections must work.
 
-When all three pass on `master`, the same workflow publishes the site, provided the Pages source in the repository settings is "GitHub Actions".
-With the source set to a branch, GitHub publishes the committed files instead.
+When both pass on `master`, the same workflow publishes the site to GitHub Pages.
+This needs the Pages source in the repository settings to stay on "GitHub Actions".
 
 Links to other websites are checked once a week, because they can break without any change here.
 
-To run the Markdown, CSS and HTML checks on your computer, install [Node.js](https://nodejs.org/) and Java, then run `npm ci` and `npm run lint`.
-To check the links, install [lychee](https://lychee.cli.rs/) and run `lychee --offline --include-fragments --root-dir "$PWD" .`
+To run the Markdown, CSS and HTML checks on your computer, install [Node.js](https://nodejs.org/) and Java, then run `npm ci`, `./build.sh` and `npm run lint`.
+To check the links, install [lychee](https://lychee.cli.rs/) and, after a build, run `lychee --offline --include-fragments --no-ignore --root-dir "$PWD/_site" _site`
