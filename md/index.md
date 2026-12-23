@@ -39,7 +39,6 @@ These publications are also listed at [UIUC math](https://math.illinois.edu/grad
 - [Axiomatic geometry in Lean](leanteach_2020.md)
 - [Manhattan traffic](manhattan_traffic.md)
 - Past projects
-  - On the pullback of real exterior forms
   - [Congestion barcodes](congestion_barcodes.md)
 
 # Software
@@ -132,7 +131,6 @@ things I found interesting at different times and wished to keep a record of.
   - also set up the sitemap.
 - [Lambda calculus](lambda_calculus.pdf)
 - [Linear programming](linear_programming.md)
-- Logic
 - [Lua](lua.pdf)
 - [Mathematical tidbits](tidbits.md)
 - [Model theory](model_theory.md)
@@ -150,12 +148,8 @@ things I found interesting at different times and wished to keep a record of.
 
 - [6174 : Kaprekar's constant visualized](6174.md)
 - [My areas of interest according to the Mathematics Subject Classification](msc.md)
-- Plots and graphs I generated
 - [Recognizing patterns in New York traffic : 4 min video](https://mediaspace.illinois.edu/media/t/1_6n9da3ph/10797641)
   as part of UIUC Graduate College's Research Live! 2016 competition.
-- Slides from my talks
-- Photos from conferences
-- My Klein bottle
 - [My Goodreads profile](https://goodreads.com/vaibhavkarve)
 
 # Footnotes {#footnotes-heading}

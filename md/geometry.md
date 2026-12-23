@@ -123,5 +123,3 @@ Other notable (classical) geometry theorems include:
 - Menelaüs' theorem
 - Ceva's theorem
 - (not so classical) The fundamental theorem of affine geometry
-
-# [TODO]{.todo .TODO} Euclidean geometry, generalities
