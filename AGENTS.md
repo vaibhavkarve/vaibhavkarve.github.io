@@ -17,7 +17,7 @@ A few files, such as `dissertation_summary.pdf` and `satisfiability/thesis.pdf`,
 
 ## Commands
 
-- `just htmls`: build the site. It needs Pandoc 3.5 or newer, and the version that Linux distributions package is often older.
+- `just htmls`: build the site. Use the Pandoc version set in `.github/workflows/checks.yml`. Others can produce slightly different HTML, which fails CI, and versions before 3.5 do not work. `pip install pypandoc_binary==1.17` includes Pandoc 3.9.
 - `just serve`: build, then preview at <http://localhost:8000>.
 - `npm ci`, then `npm run lint`: check the Markdown, CSS and HTML. This needs Node.js and Java. Node.js is only for these checks, never for the build.
 - `lychee --offline --include-fragments .`: check the links within the site.
