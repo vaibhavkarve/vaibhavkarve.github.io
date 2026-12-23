@@ -72,7 +72,8 @@ attempting to solve those problems. These notes were collected in the form of a
 project wiki, which served as a lab-notebook + documentation.
 
 I-STEM education initiative featured a news article that mentioned our project
--- [Uni high students experience math research during IGL's summer program](https://istem.illinois.edu/news/uni.high.igl.research.20.html).
+-- "Uni High Students Experience Math Research During IGL's Summer Program"
+(June 2020, no longer online).
 
 Below is a video recording of the project being presented as part of the IGL
 open house.
