@@ -40,6 +40,9 @@ GitHub Actions runs these on every pull request and on every push to `master`:
 - **Build:** `build.sh` must produce exactly the HTML that is committed. If this fails, run `just htmls` and commit the result.
 - **Links:** every link between the site's own pages, files and sections must work.
 
+When all three pass on `master`, the same workflow publishes the site, provided the Pages source in the repository settings is "GitHub Actions".
+With the source set to a branch, GitHub publishes the committed files instead.
+
 Links to other websites are checked once a week, because they can break without any change here.
 
 To run the Markdown, CSS and HTML checks on your computer, install [Node.js](https://nodejs.org/) and Java, then run `npm ci` and `npm run lint`.

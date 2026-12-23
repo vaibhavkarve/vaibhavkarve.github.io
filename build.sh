@@ -1,10 +1,12 @@
 #!/bin/sh
 # Build the website: convert md/**/*.md to HTML and copy everything else in md/
-# (PDFs, images, CSS) to the same path at the top of the repository.
+# (PDFs, images, CSS) to the same path at the top of the repository, or in the
+# folder given as the first argument: ./build.sh _site
 #
 # The only requirement is Pandoc 3.5 or newer: https://pandoc.org/installing.html
 set -eu
 cd "$(dirname "$0")"
+site=${1:-.}
 
 # Older versions, including the ones in some Linux distributions, number the
 # first section 0.1 instead of 1.
@@ -16,19 +18,19 @@ pandoc lua -e 'os.exit(pandoc.types.Version(PANDOC_VERSION) >= "3.5")' || {
 # Print the value of a key from a page's YAML header.
 header() { sed -n "2,/^---\$/s/^$1: *//p" "$2"; }
 
-# render PATH < MARKDOWN: write PATH, using the page options in $@.
+# render PATH < MARKDOWN: write PATH in the site, using the page options in $@.
 render() {
     out=$1; shift
-    mkdir -p "$(dirname "$out")"
+    mkdir -p "$(dirname "$site/$out")"
     # "../" once for each directory level, so that pages in subfolders find the CSS.
     root=$(dirname "$out" | sed 's|[^/.][^/]*|..|g; s|^\.$||; s|\(.\)$|\1/|')
-    pandoc --defaults pandoc/defaults.yaml --variable root="$root" --output "$out" "$@"
+    pandoc --defaults pandoc/defaults.yaml --variable root="$root" --output "$site/$out" "$@"
 }
 
 (cd md && find . -type f ! -name '*.md' ! -name '*~' ! -name '.*' | sed 's|^\./||') |
 while IFS= read -r file; do
-    mkdir -p "$(dirname "$file")"
-    cmp -s "md/$file" "$file" || cp "md/$file" "$file"
+    mkdir -p "$(dirname "$site/$file")"
+    cmp -s "md/$file" "$site/$file" || cp "md/$file" "$site/$file"
 done
 
 pages=$(cd md && find . -type f -name '*.md' ! -name '.*' | sed 's|^\./||' | LC_ALL=C sort)
