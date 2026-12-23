@@ -163,8 +163,8 @@ dfn {
     font-style: italic;
 }
 mark {
-    background: #2a7a7a;
-    color: #fffff8;
+    background: var(--accent);
+    color: var(--background);
 }
 code,
 kbd,
@@ -204,7 +204,7 @@ img {
 	max-height: 100%;
 }
 .figure p {
-	color: #586e75;
+	color: var(--muted);
 	text-align: center;
 	font-size: 90%;
 	font-style: italic;
@@ -288,13 +288,13 @@ div.banner{
 	font-family: 'Quicksand', sans-serif;
     /* font-weight: bold; */
 	text-align: left;
-	color: #586e75;
+	color: var(--muted);
 	padding-bottom: 1em;
 	margin-bottom: .5em;
-	border-bottom: 1px dashed #93a1a1;
+	border-bottom: 1px dashed var(--border);
 }
 #name{
-	color: #586e75;
+	color: var(--muted);
 	text-decoration: none;
 	font-size: 30px;
 }
@@ -304,7 +304,7 @@ div.banner{
 /*   } */
 /* } */
 #name:hover {
-    color: #2a7a7a;
+    color: var(--accent);
 }
 p#subtitle{
 	font-size: 2em;
@@ -327,8 +327,8 @@ h6 {
     font-weight: normal;
 }
 html {
-    background-color: #fffff8;
-    color: #2f2f2f;
+    background-color: var(--background);
+    color: var(--text);
     margin: 0em;
 }
 body {
@@ -341,21 +341,21 @@ body {
     padding: 2em;
 }
 code {
-    background-color: #fdf6e3;
+    background-color: var(--code-background);
 	font-size: 85%;
     padding: 2px;
 	border-radius: 0.3em;
 }
 a {
     text-decoration: none;
-    color: #a84a86;
+    color: var(--link);
 }
 a:visited {
-    color: #a84a86;
+    color: var(--link);
 }
 a:hover {
     text-decoration: underline;
-    color: #2a7a7a;
+    color: var(--accent);
 }
 h1,
 h2,
@@ -363,7 +363,7 @@ h3,
 h4,
 h5,
 h6 {
-    color: #586e75;
+    color: var(--muted);
 }
 .title{
 	text-align: center;
@@ -371,14 +371,14 @@ h6 {
 	font-size: 2em;
 }
 pre {
-    background-color: #fdf6e3;
-    color: #586e75;
-    border: 1pt solid #93a1a1;
+    background-color: var(--code-background);
+    color: var(--muted);
+    border: 1pt solid var(--border);
     padding: 1em;
-    box-shadow: 2pt 2pt 4pt #93a1a1;
+    box-shadow: 2pt 2pt 4pt var(--shadow);
 }
 pre code {
-    background-color: #fdf6e3;
+    background-color: var(--code-background);
 }
 h1 {
     font-size: 2rem;
@@ -410,8 +410,8 @@ h1, h3, h4, h5, h6, ul  {
     margin: 0 auto;
 }
 .tag {
-    background-color: #93a1a1;
-    color: #2a7a7a;
+    background-color: var(--border);
+    color: var(--accent);
     padding: 0 0.2em;
 }
 .org-ref-bib-h1,
@@ -442,15 +442,15 @@ h1, h3, h4, h5, h6, ul  {
 }
 
 #footer a {
-	color: #586e75;
+	color: var(--muted);
 }
 
 #footer a:hover {
-	color: #2a7a7a;
+	color: var(--accent);
 }
 
 #license-note {
-	color: #586e75;
+	color: var(--muted);
 	text-align: center;
 	font-size: 75%;
 	padding-top: 3em;
