@@ -1,0 +1,17 @@
+name: Build the site
+description: Install Pandoc and build the site into _site/
+
+runs:
+  using: composite
+  steps:
+    - name: Install Pandoc
+      shell: bash
+      env:
+        PANDOC_VERSION: "3.9"
+      run: |
+        curl -fsSL --retry 3 -o /tmp/pandoc.deb \
+          "https://github.com/jgm/pandoc/releases/download/$PANDOC_VERSION/pandoc-$PANDOC_VERSION-1-amd64.deb"
+        sudo dpkg -i /tmp/pandoc.deb
+    - name: Build
+      shell: bash
+      run: ./build.sh

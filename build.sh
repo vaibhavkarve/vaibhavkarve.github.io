@@ -1,12 +1,11 @@
 #!/bin/sh
 # Build the website: convert md/**/*.md to HTML and copy everything else in md/
-# (PDFs, images, CSS) to the same path at the top of the repository, or in the
-# folder given as the first argument: ./build.sh _site
+# (PDFs, images, CSS) to the same path in _site/, which is deleted first.
 #
 # The only requirement is Pandoc 3.5 or newer: https://pandoc.org/installing.html
 set -eu
 cd "$(dirname "$0")"
-site=${1:-.}
+site=_site
 
 # Older versions, including the ones in some Linux distributions, number the
 # first section 0.1 instead of 1.
@@ -14,6 +13,8 @@ pandoc lua -e 'os.exit(pandoc.types.Version(PANDOC_VERSION) >= "3.5")' || {
     echo "build.sh needs Pandoc 3.5 or newer: https://pandoc.org/installing.html" >&2
     exit 1
 }
+
+rm -rf "$site"
 
 # Print the value of a key from a page's YAML header.
 header() { sed -n "2,/^---\$/s/^$1: *//p" "$2"; }
@@ -33,7 +34,7 @@ render() {
 (cd md && find . -type f ! -name '*.md' ! -name '*~' ! -name '.*' | sed 's|^\./||') |
 while IFS= read -r file; do
     mkdir -p "$(dirname "$site/$file")"
-    cmp -s "md/$file" "$site/$file" || cp "md/$file" "$site/$file"
+    cp "md/$file" "$site/$file"
 done
 
 pages=$(cd md && find . -type f -name '*.md' ! -name '.*' | sed 's|^\./||' | LC_ALL=C sort)
