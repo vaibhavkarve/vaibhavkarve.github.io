@@ -148,29 +148,29 @@ But for creating a database in RAM for testing, give it the special name <code>:
 </thead>
 <tbody>
 <tr>
-<td>tetrehedron</td>
+<td>tetrahedron</td>
 <td>4</td>
 <td>4</td>
 </tr>
 <tr>
 <td>cube</td>
-<td>6</td>
+<td>8</td>
 <td>6</td>
 </tr>
 <tr>
 <td>octahedron</td>
-<td>8</td>
+<td>6</td>
 <td>8</td>
 </tr>
 <tr>
 <td>dodecahedron</td>
-<td>12</td>
 <td>20</td>
+<td>12</td>
 </tr>
 <tr>
 <td>icosahedron</td>
-<td>20</td>
 <td>12</td>
+<td>20</td>
 </tr>
 </tbody>
 </table>
@@ -180,10 +180,10 @@ But for creating a database in RAM for testing, give it the special name <code>:
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>cursor.execute(<span class="st">&#39;CREATE TABLE solids (name TEXT, vertices INTEGER, faces INTEGER)&#39;</span>)</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>solids_list <span class="op">=</span> [(<span class="st">&#39;tetrahedron&#39;</span>, <span class="dv">4</span>, <span class="dv">4</span>),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;cube&#39;</span>, <span class="dv">6</span>, <span class="dv">6</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;octahedron&#39;</span>, <span class="dv">8</span>, <span class="dv">8</span>),</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;dodecahedron&#39;</span>, <span class="dv">12</span>, <span class="dv">20</span>),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;icosahedron&#39;</span>, <span class="dv">20</span>, <span class="dv">12</span>)]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;cube&#39;</span>, <span class="dv">8</span>, <span class="dv">6</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;octahedron&#39;</span>, <span class="dv">6</span>, <span class="dv">8</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;dodecahedron&#39;</span>, <span class="dv">20</span>, <span class="dv">12</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;icosahedron&#39;</span>, <span class="dv">12</span>, <span class="dv">20</span>)]</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> entry <span class="kw">in</span> solids_list:</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    cursor.execute(<span class="st">&#39;INSERT INTO solids VALUES (?, ?, ?)&#39;</span>, entry)</span></code></pre></div>
@@ -192,17 +192,17 @@ But for creating a database in RAM for testing, give it the special name <code>:
 <div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> cursor.execute(<span class="st">&#39;SELECT name, vertices, faces FROM solids&#39;</span>).fetchall()</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>rows</span></code></pre></div>
 <pre class="text"><code>[(&#39;tetrahedron&#39;, 4, 4),
- (&#39;cube&#39;, 6, 6),
- (&#39;octahedron&#39;, 8, 8),
- (&#39;dodecahedron&#39;, 12, 20),
- (&#39;icosahedron&#39;, 20, 12)]</code></pre>
+ (&#39;cube&#39;, 8, 6),
+ (&#39;octahedron&#39;, 6, 8),
+ (&#39;dodecahedron&#39;, 20, 12),
+ (&#39;icosahedron&#39;, 12, 20)]</code></pre>
 <p>We can filter values if we want. <code>WHERE</code> is used for filtering the rows.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> cursor.execute(<span class="st">&#39;SELECT name, vertices, faces FROM solids WHERE (vertices &gt;= 5)&#39;</span>).fetchall()</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>rows</span></code></pre></div>
-<pre class="text"><code>[(&#39;cube&#39;, 6, 6),
- (&#39;octahedron&#39;, 8, 8),
- (&#39;dodecahedron&#39;, 12, 20),
- (&#39;icosahedron&#39;, 20, 12)]</code></pre>
+<pre class="text"><code>[(&#39;cube&#39;, 8, 6),
+ (&#39;octahedron&#39;, 6, 8),
+ (&#39;dodecahedron&#39;, 20, 12),
+ (&#39;icosahedron&#39;, 12, 20)]</code></pre>
 <h2 id="modifying-entries">Modifying entries</h2>
 <p>This is done using the following statements –</p>
 <ol type="1">
@@ -213,10 +213,10 @@ But for creating a database in RAM for testing, give it the special name <code>:
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> cursor.execute(<span class="st">&#39;SELECT name, vertices, faces FROM solids&#39;</span>).fetchall()</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>rows</span></code></pre></div>
 <pre class="text"><code>[(&#39;pyramid&#39;, 4, 4),
- (&#39;cube&#39;, 6, 6),
- (&#39;octahedron&#39;, 8, 8),
- (&#39;dodecahedron&#39;, 12, 20),
- (&#39;icosahedron&#39;, 20, 12)]</code></pre>
+ (&#39;cube&#39;, 8, 6),
+ (&#39;octahedron&#39;, 6, 8),
+ (&#39;dodecahedron&#39;, 20, 12),
+ (&#39;icosahedron&#39;, 12, 20)]</code></pre>
 <h2 id="python-data-types-accepted-by-sqlite3">Python data types accepted by Sqlite3</h2>
 <div class="table-wrapper">
 <table>
@@ -285,10 +285,10 @@ InterfaceError: Error binding parameter 0 - probably unsupported type.</code></p
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>conn.execute(<span class="st">&#39;create table solids(name, vertices, faces)&#39;</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>solids_list <span class="op">=</span> [(<span class="st">&#39;tetrahedron&#39;</span>, <span class="dv">4</span>, <span class="dv">4</span>),</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;cube&#39;</span>, <span class="dv">6</span>, <span class="dv">6</span>),</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;octahedron&#39;</span>, <span class="dv">8</span>, <span class="dv">8</span>),</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;dodecahedron&#39;</span>, <span class="dv">12</span>, <span class="dv">20</span>),</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;icosahedron&#39;</span>, <span class="dv">20</span>, <span class="dv">12</span>)]</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;cube&#39;</span>, <span class="dv">8</span>, <span class="dv">6</span>),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;octahedron&#39;</span>, <span class="dv">6</span>, <span class="dv">8</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;dodecahedron&#39;</span>, <span class="dv">20</span>, <span class="dv">12</span>),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>               (<span class="st">&#39;icosahedron&#39;</span>, <span class="dv">12</span>, <span class="dv">20</span>)]</span>
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>conn.executemany(<span class="st">&#39;insert into solids(name, vertices, faces) values (?, ?, ?)&#39;</span>, solids_list)</span>
 <span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
@@ -297,10 +297,10 @@ InterfaceError: Error binding parameter 0 - probably unsupported type.</code></p
 <span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>conn.close()</span></code></pre></div>
 <pre class="text"><code>(&#39;tetrahedron&#39;, 4, 4)
-(&#39;cube&#39;, 6, 6)
-(&#39;octahedron&#39;, 8, 8)
-(&#39;dodecahedron&#39;, 12, 20)
-(&#39;icosahedron&#39;, 20, 12)</code></pre>
+(&#39;cube&#39;, 8, 6)
+(&#39;octahedron&#39;, 6, 8)
+(&#39;dodecahedron&#39;, 20, 12)
+(&#39;icosahedron&#39;, 12, 20)</code></pre>
 </main>
 <footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>

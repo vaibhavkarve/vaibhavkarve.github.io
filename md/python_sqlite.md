@@ -47,11 +47,11 @@ The table I want to put into the DB.
 
 | name         | vertices | faces |
 |--------------|----------|-------|
-| tetrehedron  | 4        | 4     |
-| cube         | 6        | 6     |
-| octahedron   | 8        | 8     |
-| dodecahedron | 12       | 20    |
-| icosahedron  | 20       | 12    |
+| tetrahedron  | 4        | 4     |
+| cube         | 8        | 6     |
+| octahedron   | 6        | 8     |
+| dodecahedron | 20       | 12    |
+| icosahedron  | 12       | 20    |
 
 ``` python
 conn: sql.Connection = sql.connect(':memory:')
@@ -59,10 +59,10 @@ cursor: sql.Cursor = conn.cursor()
 
 cursor.execute('CREATE TABLE solids (name TEXT, vertices INTEGER, faces INTEGER)')
 solids_list = [('tetrahedron', 4, 4),
-               ('cube', 6, 6),
-               ('octahedron', 8, 8),
-               ('dodecahedron', 12, 20),
-               ('icosahedron', 20, 12)]
+               ('cube', 8, 6),
+               ('octahedron', 6, 8),
+               ('dodecahedron', 20, 12),
+               ('icosahedron', 12, 20)]
 
 for entry in solids_list:
     cursor.execute('INSERT INTO solids VALUES (?, ?, ?)', entry)
@@ -79,10 +79,10 @@ rows
 
 ``` text
 [('tetrahedron', 4, 4),
- ('cube', 6, 6),
- ('octahedron', 8, 8),
- ('dodecahedron', 12, 20),
- ('icosahedron', 20, 12)]
+ ('cube', 8, 6),
+ ('octahedron', 6, 8),
+ ('dodecahedron', 20, 12),
+ ('icosahedron', 12, 20)]
 ```
 
 We can filter values if we want. `WHERE` is used for filtering the rows.
@@ -93,10 +93,10 @@ rows
 ```
 
 ``` text
-[('cube', 6, 6),
- ('octahedron', 8, 8),
- ('dodecahedron', 12, 20),
- ('icosahedron', 20, 12)]
+[('cube', 8, 6),
+ ('octahedron', 6, 8),
+ ('dodecahedron', 20, 12),
+ ('icosahedron', 12, 20)]
 ```
 
 # Modifying entries
@@ -114,10 +114,10 @@ rows
 
 ``` text
 [('pyramid', 4, 4),
- ('cube', 6, 6),
- ('octahedron', 8, 8),
- ('dodecahedron', 12, 20),
- ('icosahedron', 20, 12)]
+ ('cube', 8, 6),
+ ('octahedron', 6, 8),
+ ('dodecahedron', 20, 12),
+ ('icosahedron', 12, 20)]
 ```
 
 # Python data types accepted by Sqlite3
@@ -185,10 +185,10 @@ conn = sql.connect(':memory:')
 conn.execute('create table solids(name, vertices, faces)')
 
 solids_list = [('tetrahedron', 4, 4),
-               ('cube', 6, 6),
-               ('octahedron', 8, 8),
-               ('dodecahedron', 12, 20),
-               ('icosahedron', 20, 12)]
+               ('cube', 8, 6),
+               ('octahedron', 6, 8),
+               ('dodecahedron', 20, 12),
+               ('icosahedron', 12, 20)]
 
 conn.executemany('insert into solids(name, vertices, faces) values (?, ?, ?)', solids_list)
 
@@ -200,8 +200,8 @@ conn.close()
 
 ``` text
 ('tetrahedron', 4, 4)
-('cube', 6, 6)
-('octahedron', 8, 8)
-('dodecahedron', 12, 20)
-('icosahedron', 20, 12)
+('cube', 8, 6)
+('octahedron', 6, 8)
+('dodecahedron', 20, 12)
+('icosahedron', 12, 20)
 ```
