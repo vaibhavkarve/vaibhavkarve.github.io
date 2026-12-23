@@ -67,7 +67,7 @@ Proof idea
 
 They are another way to represent a regular language. ∅ is the
 language that contains no symbols. ε is the language that only
-contains the empty string. These are to different languages and are
+contains the empty string. These are two different languages and are
 accepted by two different DFAs.
 
 Regular expression can contain:
@@ -130,10 +130,10 @@ TM := (Q, Σ, Γ, δ, q₀, q~accept~, q~reject~)
 - δ : Q × Γ → Q × Γ × {L, R} is the transition function
 - q₀ ∈ Q is initial state
 - q~accept~ ∈ Q is accept state
-- q~reject~ ∈ Q is accept state. q~accept~ ≠ q~reject~.
+- q~reject~ ∈ Q is reject state. q~accept~ ≠ q~reject~.
 
 1.  If a string ends run in q~accept~, then TM accepts string.
-2.  If no run halts then, the TM neither accepts not rejects.
+2.  If no run halts then, the TM neither accepts nor rejects.
 3.  If all runs that halt end in a q~reject~, then string is rejected.
 
 Note that Q, Σ, Γ all should be **finite** sets.
@@ -168,7 +168,7 @@ Examples:
 Decidability is equivalent for deterministic and non-deterministic
 TMs. But the complexity questions are not equivalent.
 
-Not all languages that [Turing-recongnizable]{.underline} are decidable.
+Not all languages that [Turing-recognizable]{.underline} are decidable.
 
 # Halting problem
 

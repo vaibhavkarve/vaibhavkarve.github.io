@@ -59,13 +59,13 @@ NP-complete.
 Is NP-hard to determine
 
 Let G^c^ denote the complement of a graph G. Then the [Prague
-dimention]{.underline} is denoted $dim_p(G^c)$ and is the minimum $k$ such
+dimension]{.underline} is denoted $dim_p(G^c)$ and is the minimum $k$ such
 that ∃ a clique edge-coloring $C$ of $G$ which can be $k$-colored,
 i.e. all cliques in each color class are vertex-disjoint.
 
 Note also that --
 $$dim_p(G^c) = \min_{C\text{ of }G}\chi^1(G) = cc^1(G),$$
-where $cc^1$ is the clieque chromatic index of $G$.
+where $cc^1$ is the clique chromatic index of $G$.
 
 Note how it is easier to define the Prague dimension for the
 [complement graph](#complement-graph) than for the graph directly.
@@ -119,7 +119,7 @@ having the same vertex set as e.
 A connected graph g is a [host graph]{.underline} of a connected hypergraph h if every
 hyperedge of h induces a connected subgraph in g.
 
-As far as I can see, it is not very east to check if a hypergraph is a
+As far as I can see, it is not very easy to check if a hypergraph is a
 hypertree. However, there seem to be some equivalent
 graph-property-testing definitions for answering this question that
 are faster to check.
@@ -199,7 +199,7 @@ needs to be computed.
     form an oriented chain of tangent circles. The chain is closed iff
     the original circle is centered at an internal vertex of K.
 2.  [Angle sum:]{.underline} θ~R~(v) is the sum of all angles incident at the vertex
-    from the petals surrounding it. On other words, the sum is over all
+    from the petals surrounding it. In other words, the sum is over all
     faces that are incident at v.
 3.  [Packing condition:]{.underline} for an interior vertex, the sum must add up to
     some positive multiple of 2π.
@@ -254,7 +254,7 @@ ref
 :   Enumeration of triangulations of the disk by William G. Brown (paper)
 
 A triangulation of type \[n, m\] of a disc is a polyhedron Ω having (m+3) exterior
-vertices and n interior vertices. Extrior edges are edges that have both
+vertices and n interior vertices. Exterior edges are edges that have both
 vertices exterior.
 
 I checked \[n, 0\] triangulations.
@@ -268,7 +268,7 @@ Presburger Arithmetic (PA) are less powerful than Peano's.
 PA is consistent
 PA is complete
 PA is decidable
-PA has quantifier eliminanion
+PA has quantifier elimination
 
 PA := ⟨ℤ, +, ≤⟩ is a first order theory for natural numbers.
 
@@ -366,6 +366,6 @@ $$
 ### Asymptotics
 
 It is surprising that the small parts function has "nice"
-assymptotics/recurrence etc.
+asymptotics/recurrence etc.
 
 $$spt(n) \sim \frac{\sqrt{6}}{\pi}\sqrt{n}p(n)$$

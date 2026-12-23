@@ -36,7 +36,7 @@ There are 3 possibilities --
     $$\max x$$
     subject to $x\ge 0$.
 
-## List of linear program solving softwares
+## List of linear program solving software
 
 CPLEX, COIN-OR, FICO Xpress, GLPK, [Gurobi](https://www.gurobi.com/), $\ldots$
 

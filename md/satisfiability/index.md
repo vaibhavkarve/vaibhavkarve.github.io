@@ -83,7 +83,7 @@ graphs that avoid the following 4 graphs as a **topological minor**.
 - Bowtie i.e. the graph $ab,ac,bc,cd,de,df,ef$
 - $K_{1,1,3}$ i.e. the graph $ab,ac,ad,ae,bc,bd,be$
 
-We are attempting similar forbiddeng graph characterizations for
+We are attempting similar forbidden graph characterizations for
 multi-hypergraphs as well as infinite graphs.
 
 # In Python

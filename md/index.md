@@ -63,7 +63,7 @@ My ever-evolving [teaching philosophy](Teaching_Philosophy_Statement.pdf).
   | 2021 Spring | TA  | **Math 241** (*Merit*) Calculus III                                      |
   | 2020 Fall   | RA  | supervisor: Anil N. Hirani                                               |
   | 2020 Spring | TA  | **Math 490** Computational Mathematics                                   |
-  | 2019 Summer | RA  | Dabid G. Bourgin Fellow                                                  |
+  | 2019 Summer | RA  | David G. Bourgin Fellow                                                  |
   | 2019 Spring | TA  | **Math 490** Computational Mathematics                                   |
   | 2019 Fall   | RA  | supervisor: Anil N. Hirani                                               |
   | 2018 Spring | RA  | supervisor: Richard Sowers                                               |
