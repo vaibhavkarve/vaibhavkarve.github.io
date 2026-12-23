@@ -1,5 +1,6 @@
 ---
 title: "Manhattan Traffic"
+description: "An analysis of Manhattan taxi traffic that breaks it down into 50 distinct traffic signatures."
 toc-depth: 1
 ---
 
@@ -14,11 +15,8 @@ GitLab code repository
 Original data files
 :   [doi.org/10.13012/B2IDB-4900670~V1~](https://doi.org/10.13012/B2IDB-4900670_V1)
 
-to appear in the Journal of Big Data Analytics in Transportation
-:   Seasonal Disorder in Urban Traffic Patterns: a low rank analysis
-
-A manuscript for this project is set to be published been submitted for publication and
-is pending review.
+Paper in the Journal of Big Data Analytics in Transportation (2021)
+:   [Seasonal Disorder in Urban Traffic Patterns: A Low Rank Analysis](https://link.springer.com/article/10.1007/s42421-021-00033-4)
 
 The [congestion barcodes project](congestion_barcodes.md) was an offshoot of this work.
 

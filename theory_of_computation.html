@@ -6,11 +6,46 @@
 <title>Theory of Computation</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="Reading group notes on Michael Sipser’s Introduction to the Theory of Computation." />
+<meta property="og:description" content="Reading group notes on Michael Sipser’s Introduction to the Theory of Computation." />
+<meta property="og:title" content="Theory of Computation" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/theory_of_computation.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Theory of Computation
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
@@ -98,7 +133,7 @@ P(Q) is not going to be an issue.
 <h2 data-number="2" id="regular-expressions"><span class="header-section-number">2</span> Regular expressions</h2>
 <p>They are another way to represent a regular language. ∅ is the
 language that contains no symbols. ε is the language that only
-contains the empty string. These are to different languages and are
+contains the empty string. These are two different languages and are
 accepted by two different DFAs.</p>
 <p>Regular expression can contain:</p>
 <ol type="1">
@@ -149,11 +184,11 @@ halting is what determines the decidability of a problem.</p>
 <li>δ : Q × Γ → Q × Γ × {L, R} is the transition function</li>
 <li>q₀ ∈ Q is initial state</li>
 <li>q<sub>accept</sub> ∈ Q is accept state</li>
-<li>q<sub>reject</sub> ∈ Q is accept state. q<sub>accept</sub> ≠ q<sub>reject</sub>.</li>
+<li>q<sub>reject</sub> ∈ Q is reject state. q<sub>accept</sub> ≠ q<sub>reject</sub>.</li>
 </ul>
 <ol type="1">
 <li>If a string ends run in q<sub>accept</sub>, then TM accepts string.</li>
-<li>If no run halts then, the TM neither accepts not rejects.</li>
+<li>If no run halts then, the TM neither accepts nor rejects.</li>
 <li>If all runs that halt end in a q<sub>reject</sub>, then string is rejected.</li>
 </ol>
 <p>Note that Q, Σ, Γ all should be <strong>finite</strong> sets.</p>
@@ -180,7 +215,7 @@ all w ∈ Σ*,</p>
 </ul>
 <p>Decidability is equivalent for deterministic and non-deterministic
 TMs. But the complexity questions are not equivalent.</p>
-<p>Not all languages that <u>Turing-recongnizable</u> are decidable.</p>
+<p>Not all languages that <u>Turing-recognizable</u> are decidable.</p>
 <h2 data-number="5" id="halting-problem"><span class="header-section-number">5</span> Halting problem</h2>
 <dl>
 <dt>Halting problem</dt>
@@ -227,9 +262,9 @@ that require lots of time.</p>
 <li>Inclusion chain: P ⊆ NP ⊆ PSPACE ⊆ EXPSPACE. But we know that P ⊂ EXPSPACE.</li>
 <li>Also: co-PSPACE = PSPACE</li>
 </ul>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

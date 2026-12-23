@@ -41,8 +41,13 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     env:
       PANDOC_VERSION: "3.9"
+    outputs:
+      publish: ${{ steps.pages.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
       - name: Install Pandoc
@@ -59,6 +64,26 @@ jobs:
             git diff --cached
             exit 1
           fi
+      # Publishing starts once Settings > Pages > Source is "GitHub Actions".
+      # Until then, GitHub publishes the files committed to master by itself.
+      - name: See whether this run publishes the site
+        id: pages
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "Pages source: $source"
+          if [ "$source" = workflow ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Put the site together
+        if: steps.pages.outputs.publish == 'true'
+        run: |
+          ./build.sh _site
+          cp -R igl2020-docs _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.publish == 'true'
+        with:
+          path: _site
 
   links:
     name: Internal links
@@ -67,4 +92,21 @@ jobs:
       - uses: actions/checkout@v7
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --offline --include-fragments --no-progress .
+          args: --offline --include-fragments --no-progress --root-dir ${{ github.workspace }} .
+
+  publish:
+    name: Publish
+    needs: [lint, build, links]
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

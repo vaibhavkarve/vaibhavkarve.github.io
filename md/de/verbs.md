@@ -1,5 +1,6 @@
 ---
 title: "German Verbs"
+description: "Tables of German verb forms, with notes on typing German in Emacs."
 toc-depth: 2
 ---
 
@@ -87,7 +88,7 @@ only slight differences due to last letter of root verb.
 \* = if the infinitive stem ends in **-s**, **-ß**, **-x**, or **-z**, then the **-s** in
 **du**-ending is omitted.
 
-Other exaples of this:
+Other examples of this:
 
 - *du faxt* = you are faxing (still? Really?)
 - *du gießt* = you are pouring (🍺?)

@@ -6,6 +6,21 @@
 <title>Python’s Type theory</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="Notes on type hints in Python and the typing module." />
+<meta property="og:description" content="Notes on type hints in Python and the typing module." />
+<meta property="og:title" content="Python’s Type theory" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/pytype.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <style>
 html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
@@ -76,7 +91,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Python’s Type theory
 <br />
 <span class="subtitle"><code>Python -&gt; Tuple[TypeTheory, typing]</code></span>
@@ -105,34 +140,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><a href="#optional-and-union" id="toc-optional-and-union"><span class="toc-section-number">3.3</span> Optional and Union</a></li>
 <li><a href="#the-cast-function" id="toc-the-cast-function"><span class="toc-section-number">3.4</span> The <code>cast</code> function</a></li>
 </ul></li>
-<li><a href="#todo-function-types" id="toc-todo-function-types"><span class="toc-section-number">4</span> <span class="todo TODO">TODO</span> Function types</a>
-<ul>
-<li><a href="#call-signatures-for-functions" id="toc-call-signatures-for-functions"><span class="toc-section-number">4.1</span> Call signatures for functions</a></li>
-<li><a href="#callable" id="toc-callable"><span class="toc-section-number">4.2</span> Callable</a></li>
-<li><a href="#map-reduce-filter" id="toc-map-reduce-filter"><span class="toc-section-number">4.3</span> Map, reduce, filter</a></li>
-<li><a href="#polymosphism-via-single-dispatch-a.k.a.-overloaded-functions" id="toc-polymosphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="toc-section-number">4.4</span> Polymosphism via single-dispatch a.k.a. overloaded functions</a></li>
-</ul></li>
-<li><a href="#todo-other-special-types" id="toc-todo-other-special-types"><span class="toc-section-number">5</span> <span class="todo TODO">TODO</span> Other special types</a>
-<ul>
-<li><a href="#literal" id="toc-literal"><span class="toc-section-number">5.1</span> Literal</a></li>
-<li><a href="#final" id="toc-final"><span class="toc-section-number">5.2</span> Final</a></li>
-<li><a href="#namedtuple" id="toc-namedtuple"><span class="toc-section-number">5.3</span> NamedTuple</a></li>
-<li><a href="#counter" id="toc-counter"><span class="toc-section-number">5.4</span> Counter</a></li>
-<li><a href="#io" id="toc-io"><span class="toc-section-number">5.5</span> IO</a></li>
-</ul></li>
-<li><a href="#todo-type-classes" id="toc-todo-type-classes"><span class="toc-section-number">6</span> <span class="todo TODO">TODO</span> Type classes</a>
-<ul>
-<li><a href="#iterator" id="toc-iterator"><span class="toc-section-number">6.1</span> Iterator</a></li>
-<li><a href="#sized" id="toc-sized"><span class="toc-section-number">6.2</span> Sized</a></li>
-<li><a href="#generator" id="toc-generator"><span class="toc-section-number">6.3</span> Generator</a></li>
-<li><a href="#iterable" id="toc-iterable"><span class="toc-section-number">6.4</span> Iterable</a></li>
-<li><a href="#collection" id="toc-collection"><span class="toc-section-number">6.5</span> Collection</a></li>
-<li><a href="#abstractset" id="toc-abstractset"><span class="toc-section-number">6.6</span> AbstractSet</a></li>
-</ul></li>
-<li><a href="#todo-generic-types" id="toc-todo-generic-types"><span class="toc-section-number">7</span> <span class="todo TODO">TODO</span> Generic Types</a>
-<ul>
-<li><a href="#covariant-and-contravariant-types" id="toc-covariant-and-contravariant-types"><span class="toc-section-number">7.1</span> Covariant and contravariant types</a></li>
-</ul></li>
 </ul>
 </nav>
 <h2 data-number="1" id="context"><span class="header-section-number">1</span> Context</h2>
@@ -157,7 +164,7 @@ code.</li>
 <p>Using type hints is optional. But I have found it to be an extremely useful
 feature. I frequently find myself wishing for more features in the typing module
 – not less.</p>
-<p>These are just my notes on Python’s type thoery. Do not use it as a fool-proof
+<p>These are just my notes on Python’s type theory. Do not use it as a fool-proof
 reference. For proper documentation, one can refer to <a href="https://docs.python.org/3/library/typing.html">typing module docs</a> or PEP 483.</p>
 <h3 data-number="1.2" id="types-vs-types"><span class="header-section-number">1.2</span> Types vs Types</h3>
 <p>There are two meanings for types in python now. One is the type of an object
@@ -171,7 +178,7 @@ an object in these notes.</p>
 understand is that <em>every</em> python object has a type, whether we specify it
 explicitly or not.</p>
 <h2 data-number="2" id="types-that-are-built-in-in-python"><span class="header-section-number">2</span> Types that are built-in in python</h2>
-<p>Python comes with some buil-in types.</p>
+<p>Python comes with some built-in types.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>a: <span class="bu">int</span>   <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b: <span class="bu">float</span> <span class="op">=</span> <span class="fl">1.0</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>c: <span class="bu">str</span>   <span class="op">=</span> <span class="st">&#39;one&#39;</span></span>
@@ -205,7 +212,7 @@ follows:</p>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_positive_int(a: <span class="bu">int</span>) <span class="op">-&gt;</span> PositiveInt:</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a <span class="op">&gt;</span> <span class="dv">0</span>:</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> PositiveInt(a)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>, <span class="st">&#39;arg was not positive.&#39;</span></span></code></pre></div>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&#39;arg was not positive.&#39;</span>)</span></code></pre></div>
 <h3 data-number="2.2" id="why-use-newtype"><span class="header-section-number">2.2</span> Why use <code>NewType</code>?</h3>
 <p><code>NewType</code> offers a way to restrict the type of argument supplied
 to a function. Looking at the example above, we can see that
@@ -225,13 +232,13 @@ can have:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define a new type</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> log</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safe_logarithm(p: PositiveInt) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.log(p)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safe_log(p: PositiveInt) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> log(p)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>safe_log(<span class="op">-</span><span class="dv">5</span>)  <span class="co"># Fails in typechecking as well as in runtime</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>safe_log(<span class="dv">5</span>)   <span class="co"># Fails in typechecking only. Computes correctly at runtime.</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="op">-</span><span class="dv">5</span>))  <span class="co"># Passes typecking. Raises ValueError and meaningful error message at runtime.</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="op">-</span><span class="dv">5</span>))  <span class="co"># Passes typechecking. Raises ValueError and meaningful error message at runtime.</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="dv">5</span>))   <span class="co"># Passes typechecking. Computes correctly at runtime.</span></span></code></pre></div>
 <h3 data-number="2.3" id="type-coercion"><span class="header-section-number">2.3</span> Type coercion</h3>
 <p>Type coercion refers to the process by which the typechecker
@@ -243,8 +250,7 @@ signatures.</p>
 <p>In the above code example, if we ask the typechecker for the type of
 <code>c</code>, then it will correctly guess that <code>c</code> is a <code>float</code>. How did it
 reach that conclusion? The answer is that the <code>+</code> operator is
-overloaded (details on how to write overloaded functions are given
-in a later section). Since one of the arguments is a <code>float</code>, python
+overloaded. Since one of the arguments is a <code>float</code>, python
 <em>coerces</em> <code>a</code> from an <code>int</code> into a <code>float</code> and then computes the sum
 of two <code>float</code>’s (which is also obviously a <code>float</code>).</p>
 <p>In general, typecheckers coerce type <code>A</code> into type <code>B</code> (if required)
@@ -278,15 +284,14 @@ methods from other classes. But what happens when we define a base
 class (a class that doesn’t inherit from other classes)? Even in
 that case, python defaults to inheriting from a class called
 <code>object</code>. <code>Any</code> is similar. Every type is a subtype of <code>Any</code>, just
-as every class inherits from <code>object</code>. (I will have more to say
-about subtypes in the later sections).</p>
+as every class inherits from <code>object</code>.</p>
 <p><code>Any</code> is the precise reason why type hints are optional in
 python. When the type-checker can’t figure out the type of a
 variable on its own (and when no type hints are provided by the
-user), python simply defaults to usign <code>Any</code> as the variable’s type.</p>
+user), python simply defaults to using <code>Any</code> as the variable’s type.</p>
 <h3 data-number="3.3" id="optional-and-union"><span class="header-section-number">3.3</span> Optional and Union</h3>
 <p><code>Union</code> represents what in type-theory jargon are called sum-types.</p>
-<p>One freqently needs the union of a given type with
+<p>One frequently needs the union of a given type with
 <code>None</code>. Python’s <code>typing</code> module therefore comes with the handy
 <code>Optional</code> type-constructor. The following code block illustrates
 the use of both of these.</p>
@@ -297,7 +302,7 @@ the use of both of these.</p>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unsafe_division(a: <span class="bu">int</span>, b: <span class="bu">int</span>) <span class="op">-&gt;</span> Union[<span class="bu">float</span>, <span class="pp">Exception</span>]:</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>   <span class="co">&quot;&quot;&quot;Divide in an unsafe manner.&quot;&quot;&quot;</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> <span class="kw">not</span> b:</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>       <span class="cf">raise</span> <span class="pp">ValueError</span>, <span class="st">&#39;Field axioms do not allow this.&#39;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>       <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&#39;Field axioms do not allow this.&#39;</span>)</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>   <span class="cf">return</span> a<span class="op">/</span>b</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> optional_division(a: <span class="bu">int</span>, b: <span class="bu">int</span>) <span class="op">-&gt;</span> Optional[<span class="bu">float</span>]:</span>
@@ -330,29 +335,9 @@ exceptions and errors are inherited from the base class <code>Exception</code>.
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(madeup_example(<span class="st">&#39;abc&#39;</span>))</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(madeup_example(<span class="dv">5</span>))</span></code></pre></div>
-<h2 data-number="4" id="todo-function-types"><span class="header-section-number">4</span> <span class="todo TODO">TODO</span> Function types</h2>
-<h3 data-number="4.1" id="call-signatures-for-functions"><span class="header-section-number">4.1</span> Call signatures for functions</h3>
-<h3 data-number="4.2" id="callable"><span class="header-section-number">4.2</span> Callable</h3>
-<h3 data-number="4.3" id="map-reduce-filter"><span class="header-section-number">4.3</span> Map, reduce, filter</h3>
-<h3 data-number="4.4" id="polymosphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="header-section-number">4.4</span> Polymosphism via single-dispatch a.k.a. overloaded functions</h3>
-<h2 data-number="5" id="todo-other-special-types"><span class="header-section-number">5</span> <span class="todo TODO">TODO</span> Other special types</h2>
-<h3 data-number="5.1" id="literal"><span class="header-section-number">5.1</span> Literal</h3>
-<h3 data-number="5.2" id="final"><span class="header-section-number">5.2</span> Final</h3>
-<h3 data-number="5.3" id="namedtuple"><span class="header-section-number">5.3</span> NamedTuple</h3>
-<h3 data-number="5.4" id="counter"><span class="header-section-number">5.4</span> Counter</h3>
-<h3 data-number="5.5" id="io"><span class="header-section-number">5.5</span> IO</h3>
-<h2 data-number="6" id="todo-type-classes"><span class="header-section-number">6</span> <span class="todo TODO">TODO</span> Type classes</h2>
-<h3 data-number="6.1" id="iterator"><span class="header-section-number">6.1</span> Iterator</h3>
-<h3 data-number="6.2" id="sized"><span class="header-section-number">6.2</span> Sized</h3>
-<h3 data-number="6.3" id="generator"><span class="header-section-number">6.3</span> Generator</h3>
-<h3 data-number="6.4" id="iterable"><span class="header-section-number">6.4</span> Iterable</h3>
-<h3 data-number="6.5" id="collection"><span class="header-section-number">6.5</span> Collection</h3>
-<h3 data-number="6.6" id="abstractset"><span class="header-section-number">6.6</span> AbstractSet</h3>
-<h2 data-number="7" id="todo-generic-types"><span class="header-section-number">7</span> <span class="todo TODO">TODO</span> Generic Types</h2>
-<h3 data-number="7.1" id="covariant-and-contravariant-types"><span class="header-section-number">7.1</span> Covariant and contravariant types</h3>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

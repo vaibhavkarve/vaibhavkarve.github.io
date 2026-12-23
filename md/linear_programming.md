@@ -1,5 +1,6 @@
 ---
 title: "Linear and Mixed Integer Programming"
+description: "Notes on linear and mixed integer programming, based on a 2021 INMAS workshop by Alexander S. Estes."
 toc-depth: 2
 ---
 
@@ -36,7 +37,7 @@ There are 3 possibilities --
     $$\max x$$
     subject to $x\ge 0$.
 
-## List of linear program solving softwares
+## List of linear program solving software
 
 CPLEX, COIN-OR, FICO Xpress, GLPK, [Gurobi](https://www.gurobi.com/), $\ldots$
 
@@ -201,7 +202,7 @@ In practice, both methods are used in conjunction.
 
 If polyhedron associated with formulation $A$ strictly contains the
 polyhedron associated with formulation $B$, then we say that formulation
-$A$ is stronger and $B$ is weaker.
+$B$ is stronger and $A$ is weaker.
 
 - Strong formulations have constraints close to the integral points in the
   feasible region, i.e. they have no gaps between integer points and

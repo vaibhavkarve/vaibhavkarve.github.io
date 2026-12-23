@@ -1,5 +1,6 @@
 ---
 title: "Axiomatic Geometry in Lean"
+description: "A Summer 2020 Illinois Geometry Lab project on teaching axiomatic geometry with the Lean theorem prover."
 toc-depth: 1
 ---
 
@@ -12,6 +13,10 @@ All the code generated during this project can be found at the GitHub
 code repository [vaibhavkarve/leanteach2020](https://github.com/vaibhavkarve/leanteach2020). The project outcomes are
 summarized in the following [final poster](leanteach_poster.pdf), [project report](leanteach_report.pdf) and
 [presentation slides](leanteach_slides.pdf).
+
+Note
+:   The code in this project was written for Lean 3, which has since been replaced by
+    Lean 4. It does not run in Lean 4 without being ported.
 
 # The team
 
@@ -82,10 +87,11 @@ allow-same-origin allow-scripts allow-top-navigation
 allow-pointer-lock allow-popups allow-modals allow-orientation-lock
 allow-popups-to-escape-sandbox allow-presentation
 allow-top-navigation-by-user-activation" frameborder="0"
-title="Kaltura Player"></iframe>
+title="Video: LeanTeach 2020 at the IGL open house"></iframe>
 
 Below is a talk I gave at the LeanTogether 2021 conference.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/K-kLck8BvDM"
+title="Video: talk at the LeanTogether 2021 conference"
 frameborder="0" allow="accelerometer; autoplay; clipboard-write;
 encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

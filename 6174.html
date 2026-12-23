@@ -6,12 +6,47 @@
 <title>6174 : Visualizing Kaprekar’s process</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="A visual graph of Kaprekar’s process, which leads four-digit numbers to 6174." />
+<meta property="og:description" content="A visual graph of Kaprekar’s process, which leads four-digit numbers to 6174." />
+<meta property="og:title" content="6174 : Visualizing Kaprekar’s process" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/6174.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" type="text/javascript"></script>
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">6174 : Visualizing Kaprekar’s process
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
@@ -31,8 +66,8 @@
 </dd>
 </dl>
 <figure>
-<img src="./img/kaprekar_process.jpg" alt="A visual graph of the Kaprekar process. Every four-digit number is a point on one of the circles. Every iteration outlined by Kaprekar is a path. At the center is the number 6174 (indicated by the red dot)." />
-<figcaption aria-hidden="true">A visual graph of the Kaprekar process. Every four-digit number is a point on one of the circles. Every iteration outlined by Kaprekar is a path. At the center is the number <code>6174</code> (indicated by the red dot).</figcaption>
+<img src="./img/kaprekar_process_web.jpg" width="1600" height="1600" alt="Four-digit numbers arranged as points on concentric circles, joined by paths that lead inward to 6174 at the center" />
+<figcaption>A visual graph of the Kaprekar process. Every four-digit number is a point on one of the circles. Every iteration outlined by Kaprekar is a path. At the center is the number <code>6174</code> (indicated by the red dot). <a href="./img/kaprekar_process.jpg">Full-size image (47 MB)</a></figcaption>
 </figure>
 <h2 data-number="1" id="kaprekars-process"><span class="header-section-number">1</span> Kaprekar’s Process</h2>
 <ol type="1">
@@ -54,10 +89,9 @@ from it are anything but. At the center is the number <code>6174</code>
 (indicated by the red dot) to which all others are inexorably
 drawn. This plot itself was generated algorithmically using a
 combination of Python, TikZ, and <span class="math inline">\(\LaTeX\)</span>.</p>
-<h2 data-number="2" id="todo-port-code-from-tikz-to-lua"><span class="header-section-number">2</span> <span class="todo TODO">TODO</span> Port code from TikZ to Lua</h2>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

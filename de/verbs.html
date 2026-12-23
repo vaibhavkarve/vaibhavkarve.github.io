@@ -6,6 +6,21 @@
 <title>German Verbs</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="Tables of German verb forms, with notes on typing German in Emacs." />
+<meta property="og:description" content="Tables of German verb forms, with notes on typing German in Emacs." />
+<meta property="og:title" content="German Verbs" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/de/verbs.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <style>
 html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
@@ -76,7 +91,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <link rel="stylesheet" type="text/css" href="../css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">German Verbs
 <br />
 <span class="subtitle"><a href="../index.html">Home</a></span>
@@ -124,6 +159,7 @@ remaining infinitive stem.</li>
 </ul>
 <h3 data-number="3.2" id="to-be-sein-irregular-verb"><span class="header-section-number">3.2</span> To be = <em>sein</em> (irregular verb)</h3>
 <p>The verb <em>sein</em>’s table is irregular. Commonly used, so just memorize it.</p>
+<div class="table-wrapper">
 <table>
 <thead>
 <tr>
@@ -165,8 +201,10 @@ remaining infinitive stem.</li>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 data-number="3.3" id="to-have-haben-irregular-verb"><span class="header-section-number">3.3</span> To have = <em>haben</em> (irregular verb)</h3>
 <p>This verb is also irregular. Commonly used, so just memorize it.</p>
+<div class="table-wrapper">
 <table>
 <thead>
 <tr>
@@ -208,10 +246,12 @@ remaining infinitive stem.</li>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 data-number="3.4" id="regular-verb-examples"><span class="header-section-number">3.4</span> Regular verb examples</h3>
 <p>Below are verb tables for regular verbs. Each table is very similar, with
 only slight differences due to last letter of root verb.</p>
 <h4 data-number="3.4.1" id="gehen-to-go"><span class="header-section-number">3.4.1</span> <em>gehen</em> = to go</h4>
+<div class="table-wrapper">
 <table>
 <thead>
 <tr>
@@ -253,7 +293,9 @@ only slight differences due to last letter of root verb.</p>
 </tr>
 </tbody>
 </table>
+</div>
 <h4 data-number="3.4.2" id="sitzen-to-sit"><span class="header-section-number">3.4.2</span> <em>sitzen</em> = to sit</h4>
+<div class="table-wrapper">
 <table>
 <thead>
 <tr>
@@ -295,14 +337,16 @@ only slight differences due to last letter of root verb.</p>
 </tr>
 </tbody>
 </table>
+</div>
 <p>* = if the infinitive stem ends in <strong>-s</strong>, <strong>-ß</strong>, <strong>-x</strong>, or <strong>-z</strong>, then the <strong>-s</strong> in
 <strong>du</strong>-ending is omitted.</p>
-<p>Other exaples of this:</p>
+<p>Other examples of this:</p>
 <ul>
 <li><em>du faxt</em> = you are faxing (still? Really?)</li>
 <li><em>du gießt</em> = you are pouring (🍺?)</li>
 </ul>
 <h4 data-number="3.4.3" id="finden-to-find"><span class="header-section-number">3.4.3</span> <em>finden</em> = to find</h4>
+<div class="table-wrapper">
 <table>
 <thead>
 <tr>
@@ -344,6 +388,7 @@ only slight differences due to last letter of root verb.</p>
 </tr>
 </tbody>
 </table>
+</div>
 <p>A bunch of extra “e”s are inserted in the table above since the verb ends
 in <em>d/t</em>, making the words easier to pronounce.</p>
 <p>Other examples of this:</p>
@@ -356,6 +401,7 @@ in <em>d/t</em>, making the words easier to pronounce.</p>
 <li><em>ihr öffnet</em> = you (all) open</li>
 </ul>
 <h4 data-number="3.4.4" id="handeln-to-act"><span class="header-section-number">3.4.4</span> <em>handeln</em> = to act</h4>
+<div class="table-wrapper">
 <table>
 <thead>
 <tr>
@@ -397,6 +443,7 @@ in <em>d/t</em>, making the words easier to pronounce.</p>
 </tr>
 </tbody>
 </table>
+</div>
 <p>* = infinitive root ends in just <strong>-n</strong> instead of <strong>-en</strong>. Therefore, the
 wir/sie/Sie forms end in <strong>-n</strong>.</p>
 <p>Other examples of this:</p>
@@ -404,9 +451,9 @@ wir/sie/Sie forms end in <strong>-n</strong>.</p>
 <li><em>wir ändern</em> = we change</li>
 <li><em>Sie ändern</em> = they change</li>
 </ul>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="../index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

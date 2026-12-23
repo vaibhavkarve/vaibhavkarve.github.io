@@ -1,6 +1,7 @@
 ---
 title: "Vaibhav Karve"
 subtitle: "[CV](CV.pdf) [GitHub](https://github.com/vaibhavkarve) [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/) [GitLab](https://git.math.illinois.edu/vkarve2)"
+description: "Vaibhav Karve is a data scientist with a PhD in mathematics. Research, teaching and notes on graph theory, logic, topology and Python."
 home-link: false
 number-sections: false
 ---
@@ -39,8 +40,42 @@ These publications are also listed at [UIUC math](https://math.illinois.edu/grad
 - [Axiomatic geometry in Lean](leanteach_2020.md)
 - [Manhattan traffic](manhattan_traffic.md)
 - Past projects
-  - On the pullback of real exterior forms
   - [Congestion barcodes](congestion_barcodes.md)
+
+# Software
+
+These are the packages I currently maintain.
+
+[normal-form](https://vaibhavkarve.github.io/normal-form/) (Python)
+:   Conjunctive normal forms and boolean satisfiability.
+    [Documentation](https://vaibhavkarve.github.io/normal-form/),
+    [GitHub](https://github.com/vaibhavkarve/normal-form),
+    [PyPI](https://pypi.org/project/normal-form/)
+
+[distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/) (Python)
+:   A calculator for random variables, to add, multiply and combine probability distributions like numbers.
+    [Documentation](https://vaibhavkarve.github.io/distribution-algebra/),
+    [GitHub](https://github.com/vaibhavkarve/distribution-algebra),
+    [PyPI](https://pypi.org/project/distribution-algebra/)
+
+[graphsat](https://github.com/vaibhavkarve/graphsat) (Python)
+:   Graph satisfiability, the subject of my [PhD research](satisfiability/index.md).
+    [GitHub](https://github.com/vaibhavkarve/graphsat)
+
+[multihypergraph](https://github.com/vaibhavkarve/multihypergraph) (Python)
+:   Graphs with multi-edges, hyper-edges and looped edges.
+    [GitHub](https://github.com/vaibhavkarve/multihypergraph),
+    [PyPI](https://pypi.org/project/multihypergraph/)
+
+[mutatest2](https://github.com/vaibhavkarve/mutatest2) (Python)
+:   Mutation testing, a fork of mutatest that supports newer versions of Python.
+    [Documentation of the original mutatest](https://mutatest.readthedocs.io/en/latest/),
+    [GitHub](https://github.com/vaibhavkarve/mutatest2),
+    [PyPI](https://pypi.org/project/mutatest2/)
+
+[orrery](https://github.com/vaibhavkarve/orrery) (Rust)
+:   A gravity simulator built on the Bevy game engine, in early development.
+    [GitHub](https://github.com/vaibhavkarve/orrery)
 
 # Teaching
 
@@ -63,7 +98,7 @@ My ever-evolving [teaching philosophy](Teaching_Philosophy_Statement.pdf).
   | 2021 Spring | TA  | **Math 241** (*Merit*) Calculus III                                      |
   | 2020 Fall   | RA  | supervisor: Anil N. Hirani                                               |
   | 2020 Spring | TA  | **Math 490** Computational Mathematics                                   |
-  | 2019 Summer | RA  | Dabid G. Bourgin Fellow                                                  |
+  | 2019 Summer | RA  | David G. Bourgin Fellow                                                  |
   | 2019 Spring | TA  | **Math 490** Computational Mathematics                                   |
   | 2019 Fall   | RA  | supervisor: Anil N. Hirani                                               |
   | 2018 Spring | RA  | supervisor: Richard Sowers                                               |
@@ -97,7 +132,6 @@ things I found interesting at different times and wished to keep a record of.
   - also set up the sitemap.
 - [Lambda calculus](lambda_calculus.pdf)
 - [Linear programming](linear_programming.md)
-- Logic
 - [Lua](lua.pdf)
 - [Mathematical tidbits](tidbits.md)
 - [Model theory](model_theory.md)
@@ -105,7 +139,7 @@ things I found interesting at different times and wished to keep a record of.
 - [Philosophy](philosophy.pdf)
 - [Python data model](python_data_model.md)
 - [Python multiprocessing](python_multiprocessing.md)
-- [Python sqlite3](python_sqlite.html)
+- [Python sqlite3](python_sqlite.md)
 - [Python's type theory](pytype.md)
 - [Satisfiability ala Knuth](taocp_sat.md)
 - [Theory of computation](theory_of_computation.md)
@@ -115,13 +149,8 @@ things I found interesting at different times and wished to keep a record of.
 
 - [6174 : Kaprekar's constant visualized](6174.md)
 - [My areas of interest according to the Mathematics Subject Classification](msc.md)
-- Plots and graphs I generated
-- First attempt at publishing package : multihypergraph on PyPI
 - [Recognizing patterns in New York traffic : 4 min video](https://mediaspace.illinois.edu/media/t/1_6n9da3ph/10797641)
   as part of UIUC Graduate College's Research Live! 2016 competition.
-- Slides from my talks
-- Photos from conferences
-- My Klein bottle
 - [My Goodreads profile](https://goodreads.com/vaibhavkarve)
 
 # Footnotes {#footnotes-heading}

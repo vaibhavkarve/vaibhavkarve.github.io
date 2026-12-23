@@ -6,11 +6,46 @@
 <title>Mathematics Subject Classification</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="Vaibhav Karve’s research interests, listed by the 2020 Mathematics Subject Classification." />
+<meta property="og:description" content="Vaibhav Karve’s research interests, listed by the 2020 Mathematics Subject Classification." />
+<meta property="og:title" content="Mathematics Subject Classification" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/msc.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Mathematics Subject Classification
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
@@ -20,8 +55,6 @@
 <ul>
 <li><a href="#note-to-self" id="toc-note-to-self"><span class="toc-section-number">1</span> Note to self</a></li>
 <li><a href="#my-interests-with-corresponding-indices" id="toc-my-interests-with-corresponding-indices"><span class="toc-section-number">2</span> My interests with corresponding indices</a></li>
-<li><a href="#todo-acm-computing-classification-system-2012" id="toc-todo-acm-computing-classification-system-2012"><span class="toc-section-number">3</span> <span class="todo TODO">TODO</span> ACM computing classification system 2012</a></li>
-<li><a href="#todo-arxiv.org-math-classification" id="toc-todo-arxiv.org-math-classification"><span class="toc-section-number">4</span> <span class="todo TODO">TODO</span> arXiv.org math classification</a></li>
 </ul>
 </nav>
 <h2 data-number="1" id="note-to-self"><span class="header-section-number">1</span> Note to self</h2>
@@ -107,11 +140,9 @@ carried out once a year at least.</p>
 </ul></li>
 </ul></li>
 </ul>
-<h2 data-number="3" id="todo-acm-computing-classification-system-2012"><span class="header-section-number">3</span> <span class="todo TODO">TODO</span> ACM computing classification system 2012</h2>
-<h2 data-number="4" id="todo-arxiv.org-math-classification"><span class="header-section-number">4</span> <span class="todo TODO">TODO</span> arXiv.org math classification</h2>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

@@ -1,11 +1,12 @@
 ---
 title: "Graph Satisfiability"
+description: "PhD research on graph satisfiability, a graph decision problem related to boolean satisfiability."
 toc-depth: 1
 ---
 
 This is the subject of my PhD research --- a novel graph decision problem.
 
-Dissertation summary (work in progress)
+Dissertation summary (2020)
 :   [pdf](../dissertation_summary.pdf)
 
 2sat result publication
@@ -83,7 +84,7 @@ graphs that avoid the following 4 graphs as a **topological minor**.
 - Bowtie i.e. the graph $ab,ac,bc,cd,de,df,ef$
 - $K_{1,1,3}$ i.e. the graph $ab,ac,ad,ae,bc,bd,be$
 
-We are attempting similar forbiddeng graph characterizations for
+We are attempting similar forbidden graph characterizations for
 multi-hypergraphs as well as infinite graphs.
 
 # In Python
@@ -93,8 +94,8 @@ Cnfs, graphs, hypergraphs, and multi-hypergraphs. The package implements
 local graph-rewriting, graph-satchecking, calculation of graph
 disjunctions, as well as checking of new reduction rules.
 
-This package is written in Python v3.9, and is publicly available under an
-the GNU-GPL-v3.0 license. It is set to be released on the [Python Packaging Index](https://pypi.org/) as an open-source scientific package written in the literate
+This package needs Python 3.11.5 or newer, and is publicly available on GitHub under
+the GNU-GPL-v3.0 license. It is an open-source scientific package written in the literate
 programming style. We specifically chose to write this package as a
 literate program, despite the verbosity of this style, with the goal to
 create reproducible computational research and ensure that all the
@@ -186,7 +187,8 @@ The package consists of several different modules.
 
 I have formalized the definition of graph satisfiability in Lean. I
 am working on project called `leansat` formalizing some of my 2-sat
-results in Lean.
+results in Lean. This work was written for Lean 3, which has since been replaced
+by Lean 4.
 
 ![The definition of a satisfiable graph in Lean.](../img/graphsat_in_lean.png)
 

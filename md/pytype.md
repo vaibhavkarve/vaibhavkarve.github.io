@@ -1,6 +1,7 @@
 ---
 title: "Python's Type theory"
 subtitle: "`Python -> Tuple[TypeTheory, typing]`"
+description: "Notes on type hints in Python and the typing module."
 toc-depth: 2
 ---
 
@@ -29,7 +30,7 @@ Using type hints is optional. But I have found it to be an extremely useful
 feature. I frequently find myself wishing for more features in the typing module
 -- not less.
 
-These are just my notes on Python's type thoery. Do not use it as a fool-proof
+These are just my notes on Python's type theory. Do not use it as a fool-proof
 reference. For proper documentation, one can refer to [typing module docs](https://docs.python.org/3/library/typing.html) or PEP 483.
 
 ## Types vs Types
@@ -50,7 +51,7 @@ explicitly or not.
 
 # Types that are built-in in python
 
-Python comes with some buil-in types.
+Python comes with some built-in types.
 
 ``` python
 a: int   = 1
@@ -98,7 +99,7 @@ PositiveInt = NewType('PositiveInt', int)  # This is the same as declaring Posit
 def make_positive_int(a: int) -> PositiveInt:
     if a > 0:
         return PositiveInt(a)
-    raise ValueError, 'arg was not positive.'
+    raise ValueError('arg was not positive.')
 ```
 
 ## Why use `NewType`?
@@ -125,13 +126,13 @@ can have:
 # define a new type
 from math import log
 
-def safe_logarithm(p: PositiveInt) -> float:
-    return math.log(p)
+def safe_log(p: PositiveInt) -> float:
+    return log(p)
 
 safe_log(-5)  # Fails in typechecking as well as in runtime
 safe_log(5)   # Fails in typechecking only. Computes correctly at runtime.
 
-safe_log(make_positive_int(-5))  # Passes typecking. Raises ValueError and meaningful error message at runtime.
+safe_log(make_positive_int(-5))  # Passes typechecking. Raises ValueError and meaningful error message at runtime.
 safe_log(make_positive_int(5))   # Passes typechecking. Computes correctly at runtime.
 ```
 
@@ -150,8 +151,7 @@ c = a + b
 In the above code example, if we ask the typechecker for the type of
 `c`, then it will correctly guess that `c` is a `float`. How did it
 reach that conclusion? The answer is that the `+` operator is
-overloaded (details on how to write overloaded functions are given
-in a later section). Since one of the arguments is a `float`, python
+overloaded. Since one of the arguments is a `float`, python
 *coerces* `a` from an `int` into a `float` and then computes the sum
 of two `float`'s (which is also obviously a `float`).
 
@@ -195,19 +195,18 @@ methods from other classes. But what happens when we define a base
 class (a class that doesn't inherit from other classes)? Even in
 that case, python defaults to inheriting from a class called
 `object`. `Any` is similar. Every type is a subtype of `Any`, just
-as every class inherits from `object`. (I will have more to say
-about subtypes in the later sections).
+as every class inherits from `object`.
 
 `Any` is the precise reason why type hints are optional in
 python. When the type-checker can't figure out the type of a
 variable on its own (and when no type hints are provided by the
-user), python simply defaults to usign `Any` as the variable's type.
+user), python simply defaults to using `Any` as the variable's type.
 
 ## Optional and Union
 
 `Union` represents what in type-theory jargon are called sum-types.
 
-One freqently needs the union of a given type with
+One frequently needs the union of a given type with
 `None`. Python's `typing` module therefore comes with the handy
 `Optional` type-constructor. The following code block illustrates
 the use of both of these.
@@ -220,7 +219,7 @@ a: List[Union[int, str]] = [1, 2, 'a', 3, 'b']
 def unsafe_division(a: int, b: int) -> Union[float, Exception]:
    """Divide in an unsafe manner."""
    if not b:
-       raise ValueError, 'Field axioms do not allow this.'
+       raise ValueError('Field axioms do not allow this.')
    return a/b
 
 def optional_division(a: int, b: int) -> Optional[float]:
@@ -260,43 +259,3 @@ def madeup_example(a: Union[int, str]) -> int:
 print(madeup_example('abc'))
 print(madeup_example(5))
 ```
-
-# [TODO]{.todo .TODO} Function types
-
-## Call signatures for functions
-
-## Callable
-
-## Map, reduce, filter
-
-## Polymosphism via single-dispatch a.k.a. overloaded functions
-
-# [TODO]{.todo .TODO} Other special types
-
-## Literal
-
-## Final
-
-## NamedTuple
-
-## Counter
-
-## IO
-
-# [TODO]{.todo .TODO} Type classes
-
-## Iterator
-
-## Sized
-
-## Generator
-
-## Iterable
-
-## Collection
-
-## AbstractSet
-
-# [TODO]{.todo .TODO} Generic Types
-
-## Covariant and contravariant types

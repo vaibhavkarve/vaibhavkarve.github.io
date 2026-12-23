@@ -1,5 +1,6 @@
 ---
 title: "Mathematics Subject Classification"
+description: "Vaibhav Karve's research interests, listed by the 2020 Mathematics Subject Classification."
 toc-depth: 2
 ---
 
@@ -64,7 +65,3 @@ I last updated this list on 2020-09-29.
   - 90Cxx : Mathematical programming
     - 90C27 : Combinatorial optimization
     - 90C35 : Programming involving graphs or networks \[See also 90C27\]
-
-# [TODO]{.todo .TODO} ACM computing classification system 2012
-
-# [TODO]{.todo .TODO} arXiv.org math classification

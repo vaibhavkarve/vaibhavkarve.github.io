@@ -6,6 +6,21 @@
 <title>Multiprocessing in Python</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="Notes on Python’s multiprocessing module and data parallelism." />
+<meta property="og:description" content="Notes on Python’s multiprocessing module and data parallelism." />
+<meta property="og:title" content="Multiprocessing in Python" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/python_multiprocessing.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <style>
 html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
@@ -76,7 +91,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Multiprocessing in Python
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
@@ -109,9 +144,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </dd>
 </dl>
 <h2 data-number="1" id="introduction"><span class="header-section-number">1</span> Introduction</h2>
-<p>The <code>multiprocessing</code> module (MP) spawns sub-processes insteads of threads. Can be
+<p>The <code>multiprocessing</code> module (MP) spawns sub-processes instead of threads. Can be
 used for data parallelism – parallelizing the execution of a function
-accross multiple input values by distributing the data accross
+across multiple input values by distributing the data across
 processes.</p>
 <h2 data-number="2" id="start-methods"><span class="header-section-number">2</span> Start methods</h2>
 <p>Can be set as follows.</p>
@@ -192,9 +227,9 @@ list.</li>
 <p>The <code>Pipe()</code> function returns a two-way connection by returning a pair
 of connection objects.</p>
 <p>Each connection object has a <code>send()</code> and <code>recv()</code> method.</p>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

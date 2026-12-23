@@ -6,11 +6,46 @@
 <title>Manhattan Traffic</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="An analysis of Manhattan taxi traffic that breaks it down into 50 distinct traffic signatures." />
+<meta property="og:description" content="An analysis of Manhattan taxi traffic that breaks it down into 50 distinct traffic signatures." />
+<meta property="og:title" content="Manhattan Traffic" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/manhattan_traffic.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Manhattan Traffic
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
@@ -34,13 +69,11 @@ distinct <em>traffic signatures</em>.</p>
 <dd>
 <a href="https://doi.org/10.13012/B2IDB-4900670_V1">doi.org/10.13012/B2IDB-4900670<sub>V1</sub></a>
 </dd>
-<dt>to appear in the Journal of Big Data Analytics in Transportation</dt>
+<dt>Paper in the Journal of Big Data Analytics in Transportation (2021)</dt>
 <dd>
-Seasonal Disorder in Urban Traffic Patterns: a low rank analysis
+<a href="https://link.springer.com/article/10.1007/s42421-021-00033-4">Seasonal Disorder in Urban Traffic Patterns: A Low Rank Analysis</a>
 </dd>
 </dl>
-<p>A manuscript for this project is set to be published been submitted for publication and
-is pending review.</p>
 <p>The <a href="congestion_barcodes.html">congestion barcodes project</a> was an offshoot of this work.</p>
 <h2 data-number="1" id="collaborators"><span class="header-section-number">1</span> Collaborators</h2>
 <ul>
@@ -49,9 +82,9 @@ is pending review.</p>
 <li>Derrek Yager</li>
 <li>Marzieh Abolhelm</li>
 </ul>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

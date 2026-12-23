@@ -1,5 +1,6 @@
 ---
 title: "Model theory"
+description: "Notes on model theory, based on David Marker's Model Theory: An Introduction and the Open Logic Project."
 toc-depth: 2
 ---
 

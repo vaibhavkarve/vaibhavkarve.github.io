@@ -1,5 +1,6 @@
 ---
 title: "Type theory"
+description: "Notes on type theory, starting with the Curry-Howard isomorphism."
 toc-depth: 2
 ---
 

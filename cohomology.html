@@ -6,12 +6,47 @@
 <title>Cohomology</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="Reading group notes on Bott and Tu’s Differential Forms in Algebraic Topology." />
+<meta property="og:description" content="Reading group notes on Bott and Tu’s Differential Forms in Algebraic Topology." />
+<meta property="og:title" content="Cohomology" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/cohomology.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" type="text/javascript"></script>
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Cohomology
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
@@ -38,12 +73,12 @@ Fall 2020.
 </dd>
 </dl>
 <h2 data-number="1" id="categories"><span class="header-section-number">1</span> Categories</h2>
-<p>Let <span class="math inline">\(A\)</span> be a ring. Category <span class="math inline">\(Mod_A\)</span> is the catergory with objects being
-left <span class="math inline">\(A\)</span>-modules and morphims are <span class="math inline">\(A\)</span>-linear maps.</p>
+<p>Let <span class="math inline">\(A\)</span> be a ring. Category <span class="math inline">\(Mod_A\)</span> is the category with objects being
+left <span class="math inline">\(A\)</span>-modules and morphisms are <span class="math inline">\(A\)</span>-linear maps.</p>
 <p><u>Example of functor</u>: π₀ : Top → Set is the functor that gives the
 connected components of a topological space X. It sends X ↦ X/~ where
 x~y iff ∃ a path from x to y.</p>
-<p><u>Natural transformations</u>: Let C and D be to categories. Let F : C → D
+<p><u>Natural transformations</u>: Let C and D be two categories. Let F : C → D
 be a functor. Let G : D → C be another functor. Then a <em>natural
 transformation</em> is a map α : F → G such that for every f : x ↦ y,</p>
 <p>F(x) → α(F(x))
@@ -89,9 +124,9 @@ homeomorphic to a non-smooth top.mani.</p>
 <p>Non-example: a top-space with a self-intersection.</p>
 <p><u>Smooth charts and atlases</u>: …</p>
 <p>Smooth manifold is a topological manifold together with a smooth atlas.</p>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

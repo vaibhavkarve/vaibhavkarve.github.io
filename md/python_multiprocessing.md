@@ -1,5 +1,6 @@
 ---
 title: "Multiprocessing in Python"
+description: "Notes on Python's multiprocessing module and data parallelism."
 toc-depth: 4
 ---
 
@@ -8,9 +9,9 @@ Python documentation
 
 # Introduction
 
-The `multiprocessing` module (MP) spawns sub-processes insteads of threads. Can be
+The `multiprocessing` module (MP) spawns sub-processes instead of threads. Can be
 used for data parallelism -- parallelizing the execution of a function
-accross multiple input values by distributing the data accross
+across multiple input values by distributing the data across
 processes.
 
 # Start methods

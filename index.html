@@ -6,11 +6,46 @@
 <title>Vaibhav Karve</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="Vaibhav Karve is a data scientist with a PhD in mathematics. Research, teaching and notes on graph theory, logic, topology and Python." />
+<meta property="og:description" content="Vaibhav Karve is a data scientist with a PhD in mathematics. Research, teaching and notes on graph theory, logic, topology and Python." />
+<meta property="og:title" content="Vaibhav Karve" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/index.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Vaibhav Karve
 <br />
 <span class="subtitle"><a href="CV.pdf">CV</a> <a href="https://github.com/vaibhavkarve">GitHub</a> <a href="https://www.linkedin.com/in/vaibhav-karve/">LinkedIn</a> <a href="https://git.math.illinois.edu/vkarve2">GitLab</a></span>
@@ -31,6 +66,7 @@ proving (in particular, with the Lean theorem prover).</p>
 <ul>
 <li>List of journal publications</li>
 </ul>
+<div class="table-wrapper">
 <table>
 <tbody>
 <tr>
@@ -55,6 +91,7 @@ proving (in particular, with the Lean theorem prover).</p>
 </tr>
 </tbody>
 </table>
+</div>
 <p>These publications are also listed at <a href="https://math.illinois.edu/graduate-papers">UIUC math</a> and <a href="https://scholar.google.com/citations?hl=en&amp;user=_JqNTooAAAAJ">Google scholar</a>.</p>
 <ul>
 <li><a href="satisfiability/index.html">Graph satisfiability</a><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
@@ -63,10 +100,50 @@ proving (in particular, with the Lean theorem prover).</p>
 <li><a href="manhattan_traffic.html">Manhattan traffic</a></li>
 <li>Past projects
 <ul>
-<li>On the pullback of real exterior forms</li>
 <li><a href="congestion_barcodes.html">Congestion barcodes</a></li>
 </ul></li>
 </ul>
+<h2 id="software">Software</h2>
+<p>These are the packages I currently maintain.</p>
+<dl>
+<dt><a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a> (Python)</dt>
+<dd>
+Conjunctive normal forms and boolean satisfiability.
+<a href="https://vaibhavkarve.github.io/normal-form/">Documentation</a>,
+<a href="https://github.com/vaibhavkarve/normal-form">GitHub</a>,
+<a href="https://pypi.org/project/normal-form/">PyPI</a>
+</dd>
+<dt><a href="https://vaibhavkarve.github.io/distribution-algebra/">distribution-algebra</a> (Python)</dt>
+<dd>
+A calculator for random variables, to add, multiply and combine probability distributions like numbers.
+<a href="https://vaibhavkarve.github.io/distribution-algebra/">Documentation</a>,
+<a href="https://github.com/vaibhavkarve/distribution-algebra">GitHub</a>,
+<a href="https://pypi.org/project/distribution-algebra/">PyPI</a>
+</dd>
+<dt><a href="https://github.com/vaibhavkarve/graphsat">graphsat</a> (Python)</dt>
+<dd>
+Graph satisfiability, the subject of my <a href="satisfiability/index.html">PhD research</a>.
+<a href="https://github.com/vaibhavkarve/graphsat">GitHub</a>
+</dd>
+<dt><a href="https://github.com/vaibhavkarve/multihypergraph">multihypergraph</a> (Python)</dt>
+<dd>
+Graphs with multi-edges, hyper-edges and looped edges.
+<a href="https://github.com/vaibhavkarve/multihypergraph">GitHub</a>,
+<a href="https://pypi.org/project/multihypergraph/">PyPI</a>
+</dd>
+<dt><a href="https://github.com/vaibhavkarve/mutatest2">mutatest2</a> (Python)</dt>
+<dd>
+Mutation testing, a fork of mutatest that supports newer versions of Python.
+<a href="https://mutatest.readthedocs.io/en/latest/">Documentation of the original mutatest</a>,
+<a href="https://github.com/vaibhavkarve/mutatest2">GitHub</a>,
+<a href="https://pypi.org/project/mutatest2/">PyPI</a>
+</dd>
+<dt><a href="https://github.com/vaibhavkarve/orrery">orrery</a> (Rust)</dt>
+<dd>
+A gravity simulator built on the Bevy game engine, in early development.
+<a href="https://github.com/vaibhavkarve/orrery">GitHub</a>
+</dd>
+</dl>
 <h2 id="teaching">Teaching</h2>
 <p>My ever-evolving <a href="Teaching_Philosophy_Statement.pdf">teaching philosophy</a>.</p>
 <ul>
@@ -76,6 +153,7 @@ proving (in particular, with the Lean theorem prover).</p>
 <li><p><a href="leanteach_2020.html">LeanTeach 2020 @ Illinois Geometry Lab + UniHigh Summer program</a></p></li>
 <li><p>Classical constructions @ Summer Illinois Math Camp, UIUC</p></li>
 <li><p>Past courses</p>
+<div class="table-wrapper">
 <table>
 <tbody>
 <tr>
@@ -96,7 +174,7 @@ proving (in particular, with the Lean theorem prover).</p>
 <tr>
 <td>2019 Summer</td>
 <td>RA</td>
-<td>Dabid G. Bourgin Fellow</td>
+<td>David G. Bourgin Fellow</td>
 </tr>
 <tr>
 <td>2019 Spring</td>
@@ -149,7 +227,8 @@ proving (in particular, with the Lean theorem prover).</p>
 <td><strong>Math 241</strong> Calculus III</td>
 </tr>
 </tbody>
-</table></li>
+</table>
+</div></li>
 </ul>
 <h2 id="notes">Notes</h2>
 <p>These are mostly notes I have taken as part of self-studying various
@@ -174,7 +253,6 @@ things I found interesting at different times and wished to keep a record of.</p
 </ul></li>
 <li><a href="lambda_calculus.pdf">Lambda calculus</a></li>
 <li><a href="linear_programming.html">Linear programming</a></li>
-<li>Logic</li>
 <li><a href="lua.pdf">Lua</a></li>
 <li><a href="tidbits.html">Mathematical tidbits</a></li>
 <li><a href="model_theory.html">Model theory</a></li>
@@ -192,13 +270,8 @@ things I found interesting at different times and wished to keep a record of.</p
 <ul>
 <li><a href="6174.html">6174 : Kaprekar’s constant visualized</a></li>
 <li><a href="msc.html">My areas of interest according to the Mathematics Subject Classification</a></li>
-<li>Plots and graphs I generated</li>
-<li>First attempt at publishing package : multihypergraph on PyPI</li>
 <li><a href="https://mediaspace.illinois.edu/media/t/1_6n9da3ph/10797641">Recognizing patterns in New York traffic : 4 min video</a>
 as part of UIUC Graduate College’s Research Live! 2016 competition.</li>
-<li>Slides from my talks</li>
-<li>Photos from conferences</li>
-<li>My Klein bottle</li>
 <li><a href="https://goodreads.com/vaibhavkarve">My Goodreads profile</a></li>
 </ul>
 <h2 id="footnotes-heading">Footnotes</h2>
@@ -208,9 +281,9 @@ as part of UIUC Graduate College’s Research Live! 2016 competition.</li>
 <li id="fn1"><p>this work was funded in Fall 2020 by the <a href="https://math.illinois.edu/academics/graduate-program/funding/graduate-awards-and-fellowships/david-g-bourgin-mathematics">David G. Bourgin Mathematics Fellowship</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>

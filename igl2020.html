@@ -6,11 +6,46 @@
 <title>Model Theory in Lean</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+<meta name="description" content="An Illinois Geometry Lab project that formalizes first-order logic, languages, structures and models in Lean." />
+<meta property="og:description" content="An Illinois Geometry Lab project that formalizes first-order logic, languages, structures and models in Lean." />
+<meta property="og:title" content="Model Theory in Lean" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vaibhavkarve.github.io/igl2020.html" />
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<script>
+// Apply the visitor's saved theme before the page is drawn.
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch { /* storage is blocked: follow the system setting */ }
+</script>
 <link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
-<div id="content" class="content">
+<button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+</button>
+<script>
+{
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+  const update = () => button.setAttribute("aria-pressed", isDark());
+  button.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* not remembered */ }
+    update();
+  });
+  system.addEventListener("change", update);
+  update();
+  button.hidden = false;
+}
+</script>
+<main id="content" class="content">
 <h1 class="title">Model Theory in Lean
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
@@ -31,6 +66,11 @@ UIUC.</p>
 <dd>
 <a href="https://github.com/vaibhavkarve/igl2020">/vaibhavkarve/igl2020</a>
 </dd>
+<dt>Note</dt>
+<dd>
+The code in this project was written for Lean 3, which has since been replaced by
+Lean 4. It does not run in Lean 4 without being ported.
+</dd>
 </dl>
 <h2 data-number="1" id="collaborators"><span class="header-section-number">1</span> Collaborators</h2>
 <ul>
@@ -47,12 +87,12 @@ UIUC.</p>
 <li>Fenglong Zhao</li>
 </ul>
 <h2 data-number="2" id="talk-given-at-the-leantogether-2021-conference"><span class="header-section-number">2</span> Talk given at the LeanTogether 2021 conference</h2>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/pMCZFrii4lA" frameborder="0" allow="accelerometer; autoplay; clipboard-write;
+<iframe width="560" height="315" src="https://www.youtube.com/embed/pMCZFrii4lA" title="Video: talk at the LeanTogether 2021 conference" frameborder="0" allow="accelerometer; autoplay; clipboard-write;
 encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
 </iframe>
-</div>
-<div id="postamble" class="status">
+</main>
+<footer id="postamble" class="status">
 <p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
-</div>
+</footer>
 </body>
 </html>
