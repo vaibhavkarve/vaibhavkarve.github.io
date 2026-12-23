@@ -322,10 +322,10 @@ where $\sigma$ is the sum of divisors.
 ## Rademacher's formula
 
 $$p(n) =
-  2\pi(24n-1)^{3/4}\sum_{c=1}^\infty\frac{A_c(n)}{c}I_{3/2}\left(\frac{\lambda(n)}{c}\right),$$
+  2\pi(24n-1)^{-3/4}\sum_{c=1}^\infty\frac{A_c(n)}{c}I_{3/2}\left(\frac{\lambda(n)}{c}\right),$$
 
-where $A_c(n)$ is the generalized Kloosterman sum and $I_{3/2}$ is
-the $3/2$-I-Bessel function.
+where $\lambda(n) = \frac{\pi}{6}\sqrt{24n-1}$, $A_c(n)$ is the
+generalized Kloosterman sum and $I_{3/2}$ is the $3/2$-I-Bessel function.
 
 ## k-colored partition function
 
