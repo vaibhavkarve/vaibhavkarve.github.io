@@ -8,7 +8,7 @@ number-sections: false
 
 Name in Devanagari: वैभव कर्वे    Name in IPA: ʋəibʱəʋə kərʋeː
 
-I am a Data Scientist at [SimSpace](https://simspace.com/). In 2021 I received my PhD from the
+I am a Senior Data Scientist at [SimSpace](https://simspace.com/). In 2021 I received my PhD from the
 [Department of Mathematics](https://math.illinois.edu) at the University of Illinois at Urbana-Champaign
 under the advisement of [Anil N. Hirani](https://hirani.web.illinois.edu/).
 
@@ -18,9 +18,8 @@ and computational topology. My doctoral thesis,
 combines the tools of graph theory and topology to analyze boolean
 satisfiability -- a classic problem in logic and computer science.
 
-I am also looking to extend my doctoral work towards the upcoming and adjacent
-field of computer-assisted formalized mathematics and interactive theorem
-proving (in particular, with the Lean theorem prover).
+I am also interested in computer-assisted formalized mathematics and interactive
+theorem proving, in particular with the Lean theorem prover.
 
 # Research
 
