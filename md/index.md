@@ -18,9 +18,8 @@ and computational topology. My doctoral thesis,
 combines the tools of graph theory and topology to analyze boolean
 satisfiability -- a classic problem in logic and computer science.
 
-I am also looking to extend my doctoral work towards the upcoming and adjacent
-field of computer-assisted formalized mathematics and interactive theorem
-proving (in particular, with the Lean theorem prover).
+I am also interested in computer-assisted formalized mathematics and interactive
+theorem proving, in particular with the Lean theorem prover.
 
 # Research
 
