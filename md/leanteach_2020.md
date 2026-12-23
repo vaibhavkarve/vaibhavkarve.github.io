@@ -82,10 +82,11 @@ allow-same-origin allow-scripts allow-top-navigation
 allow-pointer-lock allow-popups allow-modals allow-orientation-lock
 allow-popups-to-escape-sandbox allow-presentation
 allow-top-navigation-by-user-activation" frameborder="0"
-title="Kaltura Player"></iframe>
+title="Video: LeanTeach 2020 at the IGL open house"></iframe>
 
 Below is a talk I gave at the LeanTogether 2021 conference.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/K-kLck8BvDM"
+title="Video: talk at the LeanTogether 2021 conference"
 frameborder="0" allow="accelerometer; autoplay; clipboard-write;
 encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
