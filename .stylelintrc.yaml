@@ -1,12 +1,5 @@
 extends: stylelint-config-recommended
 
-# Stylesheets that no page of the site uses.
-ignoreFiles:
-  - md/css/css.css
-  - md/css/font-awesome.min.css
-  - md/css/hawthorne_type1_color2.css
-  - md/css/org_autogen.css
-
 rules:
   # stylesheet.css was merged from several themes and relies on its order.
   no-descending-specificity: null
