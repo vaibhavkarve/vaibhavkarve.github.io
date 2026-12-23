@@ -1,5 +1,6 @@
 ---
 title: "Congestion Barcodes"
+description: "A method from topological data analysis that measures how well a road network stays connected in congestion."
 toc-depth: 1
 ---
 

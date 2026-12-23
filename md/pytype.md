@@ -1,6 +1,7 @@
 ---
 title: "Python's Type theory"
 subtitle: "`Python -> Tuple[TypeTheory, typing]`"
+description: "Notes on type hints in Python and the typing module."
 toc-depth: 2
 ---
 

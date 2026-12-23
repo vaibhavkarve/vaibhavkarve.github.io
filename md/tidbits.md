@@ -1,5 +1,6 @@
 ---
 title: "Mathematical tidbits"
+description: "A list of mathematical facts and definitions that did not fit elsewhere."
 toc-depth: 1
 ---
 

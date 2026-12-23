@@ -1,5 +1,6 @@
 ---
 title: "Manhattan Traffic"
+description: "An analysis of Manhattan taxi traffic that breaks it down into 50 distinct traffic signatures."
 toc-depth: 1
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Satisfiability ala Knuth (the art of computer programming)"
+description: "Notes on satisfiability from Chapter 7 of Donald Knuth's The Art of Computer Programming."
 toc-depth: 4
 ---
 

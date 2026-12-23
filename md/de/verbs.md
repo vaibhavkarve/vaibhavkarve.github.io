@@ -1,5 +1,6 @@
 ---
 title: "German Verbs"
+description: "Tables of German verb forms, with notes on typing German in Emacs."
 toc-depth: 2
 ---
 

@@ -6,6 +6,18 @@
 <title>$pagetitle$</title>
 <meta name="author" content="Vaibhav Karve" />
 <meta name="generator" content="pandoc" />
+$if(description)$
+<meta name="description" content="$description$" />
+<meta property="og:description" content="$description$" />
+$endif$
+<meta property="og:title" content="$pagetitle$" />
+<meta property="og:type" content="website" />
+$if(url)$
+<meta property="og:url" content="$url$" />
+$endif$
+<meta property="og:site_name" content="Vaibhav Karve" />
+<link rel="icon" href="$root$favicon.ico" sizes="32x32" />
+<link rel="icon" href="$root$favicon.svg" type="image/svg+xml" />
 $if(highlighting-css)$
 <style>
 $highlighting-css$

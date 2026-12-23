@@ -1,5 +1,6 @@
 ---
 title: "Graph Satisfiability"
+description: "PhD research on graph satisfiability, a graph decision problem related to boolean satisfiability."
 toc-depth: 1
 ---
 

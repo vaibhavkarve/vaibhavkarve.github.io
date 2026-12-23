@@ -24,6 +24,7 @@ Each page starts with a header:
 ---
 title: "Page title"
 subtitle: "Optional line under the title"
+description: "One sentence for search results and link previews"
 toc-depth: 2           # levels in the table of contents; leave out for no table
 number-sections: false # leave out to number the sections
 home-link: false       # leave out to show the Home link
@@ -46,4 +47,4 @@ With the source set to a branch, GitHub publishes the committed files instead.
 Links to other websites are checked once a week, because they can break without any change here.
 
 To run the Markdown, CSS and HTML checks on your computer, install [Node.js](https://nodejs.org/) and Java, then run `npm ci` and `npm run lint`.
-To check the links, install [lychee](https://lychee.cli.rs/) and run `lychee --offline --include-fragments .`
+To check the links, install [lychee](https://lychee.cli.rs/) and run `lychee --offline --include-fragments --root-dir "$PWD" .`
