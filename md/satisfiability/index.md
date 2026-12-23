@@ -186,7 +186,8 @@ The package consists of several different modules.
 
 I have formalized the definition of graph satisfiability in Lean. I
 am working on project called `leansat` formalizing some of my 2-sat
-results in Lean.
+results in Lean. This work was written for Lean 3, which has since been replaced
+by Lean 4.
 
 ![The definition of a satisfiable graph in Lean.](../img/graphsat_in_lean.png)
 

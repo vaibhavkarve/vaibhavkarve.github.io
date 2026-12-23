@@ -19,8 +19,9 @@ Disclaimer
 
 Note
 
-:   Do not use `git clone ..` if you are cloning a Lean-specific
-    repository. Use `leanproject get ...` instead.
+:   If you are cloning a Lean 3 repository, use `leanproject get ...`
+    instead of `git clone ..`. This does not apply to Lean 4, which
+    does not use `leanproject`.
 
     You need to follow these steps only the first time.
 
