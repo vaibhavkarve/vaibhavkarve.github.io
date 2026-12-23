@@ -63,11 +63,13 @@ a:hover { text-decoration-thickness: 2px; }
 #theme-toggle:hover { color: var(--accent); }
 
 #content { max-width: 60em; margin: auto; }
-.title { text-align: center; margin-bottom: .2em; }
+.title { text-align: center; margin: 1.5rem 0 0; }
 .subtitle { text-align: center; margin: .5em 0; }
 .subtitle a + a { margin-left: 1.5em; }
 
-/* Headings */
+/* Headings. The selector outweighs the margins in stylesheet.css. */
+main > :is(h2, h3, h4, h5, h6), nav > h2 { margin: 1.8em 0 .5em; }
+main > :is(h2, h3, h4, h5, h6) + :is(h3, h4, h5, h6) { margin-top: 1em; }
 .header-section-number::after,
 .toc-section-number::after { content: "."; }
 .todo { font-family: monospace; }
@@ -113,7 +115,7 @@ li > p:only-child { margin: 0; }
 /* Definition lists, verse, centered blocks */
 dt { font-weight: bold; }
 dd > p { margin: 0; }
-.line-block { margin: 1em 3%; font-size: 1rem; }
+.line-block { margin: 1em 3%; }
 .center { text-align: center; }
 
 /* Images: keep the shape when a wide image is scaled down to fit */
@@ -122,11 +124,11 @@ img { height: auto; }
 /* Figures */
 body { counter-reset: figure; }
 figure { margin: 0 auto; padding: 1em; text-align: center; }
-figcaption { color: var(--muted); font-size: 90%; font-style: italic; margin: 1em 0; }
+figcaption { color: var(--muted); font-size: 95%; margin: 1em 0; }
 figcaption::before { counter-increment: figure; content: "Figure " counter(figure) ": "; }
 
 /* Footnotes */
-section.footnotes { font-size: 1rem; font-style: normal; }
+section.footnotes { font-size: 1.0625rem; font-style: normal; }
 
 #postamble p { font-size: 90%; margin: .2em; }
 
