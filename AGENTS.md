@@ -13,7 +13,6 @@ Personal website of Vaibhav Karve: a static site written in Pandoc Markdown and 
 
 Everything else at the top level that also exists in `md/` is build output, as is `sitemap.html`.
 Changes made there are overwritten by the next build.
-A few files, such as `dissertation_summary.pdf` and `satisfiability/thesis.pdf`, exist only at the top level. Do not delete them as leftovers.
 
 ## Commands
 
