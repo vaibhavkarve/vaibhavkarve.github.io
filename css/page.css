@@ -31,6 +31,9 @@ dd > p { margin: 0; }
 .line-block { margin: 1em 3%; font-size: 1rem; }
 .center { text-align: center; }
 
+/* Images: keep the shape when a wide image is scaled down to fit */
+img { height: auto; }
+
 /* Figures */
 body { counter-reset: figure; }
 figure { margin: 0 auto; padding: 1em; text-align: center; }
