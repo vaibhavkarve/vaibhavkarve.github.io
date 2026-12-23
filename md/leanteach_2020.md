@@ -13,6 +13,10 @@ code repository [vaibhavkarve/leanteach2020](https://github.com/vaibhavkarve/lea
 summarized in the following [final poster](leanteach_poster.pdf), [project report](leanteach_report.pdf) and
 [presentation slides](leanteach_slides.pdf).
 
+Note
+:   The code in this project was written for Lean 3, which has since been replaced by
+    Lean 4. It does not run in Lean 4 without being ported.
+
 # The team
 
 - **Me** (Principal Investigator)
