@@ -151,8 +151,7 @@ c = a + b
 In the above code example, if we ask the typechecker for the type of
 `c`, then it will correctly guess that `c` is a `float`. How did it
 reach that conclusion? The answer is that the `+` operator is
-overloaded (details on how to write overloaded functions are given
-in a later section). Since one of the arguments is a `float`, python
+overloaded. Since one of the arguments is a `float`, python
 *coerces* `a` from an `int` into a `float` and then computes the sum
 of two `float`'s (which is also obviously a `float`).
 
@@ -196,8 +195,7 @@ methods from other classes. But what happens when we define a base
 class (a class that doesn't inherit from other classes)? Even in
 that case, python defaults to inheriting from a class called
 `object`. `Any` is similar. Every type is a subtype of `Any`, just
-as every class inherits from `object`. (I will have more to say
-about subtypes in the later sections).
+as every class inherits from `object`.
 
 `Any` is the precise reason why type hints are optional in
 python. When the type-checker can't figure out the type of a
@@ -261,43 +259,3 @@ def madeup_example(a: Union[int, str]) -> int:
 print(madeup_example('abc'))
 print(madeup_example(5))
 ```
-
-# [TODO]{.todo .TODO} Function types
-
-## Call signatures for functions
-
-## Callable
-
-## Map, reduce, filter
-
-## Polymorphism via single-dispatch a.k.a. overloaded functions
-
-# [TODO]{.todo .TODO} Other special types
-
-## Literal
-
-## Final
-
-## NamedTuple
-
-## Counter
-
-## IO
-
-# [TODO]{.todo .TODO} Type classes
-
-## Iterator
-
-## Sized
-
-## Generator
-
-## Iterable
-
-## Collection
-
-## AbstractSet
-
-# [TODO]{.todo .TODO} Generic Types
-
-## Covariant and contravariant types
