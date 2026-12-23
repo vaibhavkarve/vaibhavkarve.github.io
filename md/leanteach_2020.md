@@ -1,5 +1,6 @@
 ---
 title: "Axiomatic Geometry in Lean"
+description: "A Summer 2020 Illinois Geometry Lab project on teaching axiomatic geometry with the Lean theorem prover."
 toc-depth: 1
 ---
 

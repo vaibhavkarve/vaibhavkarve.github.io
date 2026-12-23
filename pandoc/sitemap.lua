@@ -15,7 +15,7 @@ for _, path in ipairs(arg) do
 end
 
 table.sort(dirs)
-print('---\ntitle: Sitemap\n---\n')
+print('---\ntitle: Sitemap\ndescription: "All the pages on this website."\n---\n')
 for _, dir in ipairs(dirs) do
   local indent = ''
   if dir ~= '' then

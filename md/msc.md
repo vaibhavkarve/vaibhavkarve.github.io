@@ -1,5 +1,6 @@
 ---
 title: "Mathematics Subject Classification"
+description: "Vaibhav Karve's research interests, listed by the 2020 Mathematics Subject Classification."
 toc-depth: 2
 ---
 

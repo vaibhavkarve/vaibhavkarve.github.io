@@ -24,7 +24,10 @@ render() {
     mkdir -p "$(dirname "$site/$out")"
     # "../" once for each directory level, so that pages in subfolders find the CSS.
     root=$(dirname "$out" | sed 's|[^/.][^/]*|..|g; s|^\.$||; s|\(.\)$|\1/|')
-    pandoc --defaults pandoc/defaults.yaml --variable root="$root" --output "$site/$out" "$@"
+    # GitHub Pages shows 404.html for a missing page at any depth.
+    [ "$out" != 404.html ] || root=/
+    pandoc --defaults pandoc/defaults.yaml --variable root="$root" \
+        --variable url="https://vaibhavkarve.github.io/$out" --output "$site/$out" "$@"
 }
 
 (cd md && find . -type f ! -name '*.md' ! -name '*~' ! -name '.*' | sed 's|^\./||') |
@@ -46,5 +49,5 @@ for page in $pages; do
 done
 
 echo "sitemap"
-# shellcheck disable=SC2086 # page names contain no spaces
-(cd md && pandoc lua ../pandoc/sitemap.lua $pages) | render sitemap.html --variable home=true
+# shellcheck disable=SC2046 # page names contain no spaces
+(cd md && pandoc lua ../pandoc/sitemap.lua $(echo "$pages" | grep -vx 404.md)) | render sitemap.html --variable home=true

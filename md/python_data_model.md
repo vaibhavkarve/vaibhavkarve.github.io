@@ -1,5 +1,6 @@
 ---
 title: "Python's Data Model"
+description: "Notes on Python's data model: objects, containers and the standard type hierarchy."
 toc-depth: 4
 ---
 

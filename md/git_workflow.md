@@ -1,6 +1,7 @@
 ---
 title: "Git workflow"
 subtitle: "This is documentation on how to use Git (Gitlab) commands."
+description: "How to use Git and GitLab from the command line."
 toc-depth: 2
 ---
 

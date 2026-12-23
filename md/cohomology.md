@@ -1,5 +1,6 @@
 ---
 title: "Cohomology"
+description: "Reading group notes on Bott and Tu's Differential Forms in Algebraic Topology."
 toc-depth: 4
 ---
 
