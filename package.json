@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "description": "Linters for the website. The site itself is built by build.sh and does not need Node.",
+  "scripts": {
+    "lint": "npm run lint:md && npm run lint:css && npm run lint:html",
+    "lint:md": "markdownlint-cli2",
+    "lint:css": "stylelint 'md/css/*.css'",
+    "lint:html": "./lint-html.sh"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.25.0",
+    "stylelint": "18.3.0",
+    "stylelint-config-recommended": "19.1.0",
+    "vnu-jar": "26.12.22"
+  }
+}

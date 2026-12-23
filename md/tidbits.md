@@ -97,7 +97,7 @@ where $\alpha_x = \sqrt{D(x)}$.
 
 # Stern sequence
 
-Bruce Reznick has some notes on these at [link](https://faculty.math.illinois.edu/~reznick/595-ch1.pdf).
+Bruce Reznick has some [notes on these](https://faculty.math.illinois.edu/~reznick/595-ch1.pdf).
 
 ``` lean
 def s : ℕ → ℕ
@@ -162,7 +162,7 @@ Original idea
 
 Notation
 
-:   
+:
 
     $\mathbb{P}$
     :   the sphere

@@ -10,7 +10,7 @@ Book
 :   Open logic project [link to built pdf](http://builds.openlogicproject.org/open-logic-complete.pdf) (chapters 14 and 15)
 
 Wikipedia
-:   First order logic [link](https://en.wikipedia.org/wiki/First-order_logic)
+:   [First order logic](https://en.wikipedia.org/wiki/First-order_logic)
 
 # Basic concepts
 

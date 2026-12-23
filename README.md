@@ -1,4 +1,5 @@
 # vaibhavskarve.github.io
+
 A website that will host my CV and info to latest projects.
 
 The website can be accessed at: [vaibhavkarve.github.io](https://vaibhavkarve.github.io "vaibhavkarve.github.io").
@@ -30,3 +31,16 @@ home-link: false       # leave out to show the Home link
 ```
 
 Page layout is in `pandoc/template.html` and Pandoc's options are in `pandoc/defaults.yaml`.
+
+## Checks
+
+GitHub Actions runs these on every pull request and on every push to `master`:
+
+- **Lint:** the build script, the justfile, the workflows, the Markdown, the CSS and the generated HTML.
+- **Build:** `build.sh` must produce exactly the HTML that is committed. If this fails, run `just htmls` and commit the result.
+- **Links:** every link between the site's own pages, files and sections must work.
+
+Links to other websites are checked once a week, because they can break without any change here.
+
+To run the Markdown, CSS and HTML checks on your computer, install [Node.js](https://nodejs.org/) and Java, then run `npm ci` and `npm run lint`.
+To check the links, install [lychee](https://lychee.cli.rs/) and run `lychee --offline --include-fragments .`

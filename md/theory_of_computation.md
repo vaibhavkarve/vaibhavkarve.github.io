@@ -29,7 +29,7 @@ HW
     that start and end with different letters.
 
 Solution
-:   ![](img/theory_of_computation_hw_1_sol.png)
+:   ![](img/theory_of_computation_hw_1_sol.png){alt="Diagram of a DFA. From the start state q0, reading a leads to q1 and reading b leads to q2. From q1, a stays and b leads to an accept state, where b stays and a returns to q1. From q2, b stays and a leads to a second accept state, where a stays and b returns to q2."}
 
 Regular languages are closed under:
 

@@ -147,7 +147,7 @@ samp {
 }
 pre {
     white-space: pre-wrap;
-    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 q {
     quotes: "\201C" "\201D" "\2018" "\2019";
@@ -280,7 +280,6 @@ div.banner{
 }
 p#subtitle{
 	font-size: 2em;
-    visible: false;
 }
 
 .subtitle{

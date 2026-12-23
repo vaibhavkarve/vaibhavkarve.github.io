@@ -2,3 +2,4 @@
 .git-credentials
 #*
 .#*
+node_modules/
