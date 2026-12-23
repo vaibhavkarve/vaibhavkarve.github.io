@@ -7,5 +7,9 @@ exclude_path = ["(^|/)igl2020-docs/", "(^|/)md/", "(^|/)pandoc/", "(^|/)node_mod
 
 exclude = ["^http://localhost"]
 
-max_retries = 3
-timeout = 30
+# Some sites, such as Google Scholar and Stack Exchange, refuse automated
+# visitors with 403 or 429 although the link works in a browser.
+accept = ["200..=299", "403", "429"]
+
+max_retries = 2
+timeout = 20
