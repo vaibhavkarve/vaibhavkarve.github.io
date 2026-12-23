@@ -1,198 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<!-- 2024-02-04 Sun 21:01 -->
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Theory of Computation</title>
 <meta name="author" content="Vaibhav Karve" />
-<meta name="generator" content="Org Mode" />
-<style>
-  #content { max-width: 60em; margin: auto; }
-  .title  { text-align: center;
-             margin-bottom: .2em; }
-  .subtitle { text-align: center;
-              font-size: medium;
-              font-weight: bold;
-              margin-top:0; }
-  .todo   { font-family: monospace; color: red; }
-  .done   { font-family: monospace; color: green; }
-  .priority { font-family: monospace; color: orange; }
-  .tag    { background-color: #eee; font-family: monospace;
-            padding: 2px; font-size: 80%; font-weight: normal; }
-  .timestamp { color: #bebebe; }
-  .timestamp-kwd { color: #5f9ea0; }
-  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
-  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
-  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
-  .underline { text-decoration: underline; }
-  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
-  p.verse { margin-left: 3%; }
-  pre {
-    border: 1px solid #e6e6e6;
-    border-radius: 3px;
-    background-color: #f2f2f2;
-    padding: 8pt;
-    font-family: monospace;
-    overflow: auto;
-    margin: 1.2em;
-  }
-  pre.src {
-    position: relative;
-    overflow: auto;
-  }
-  pre.src:before {
-    display: none;
-    position: absolute;
-    top: -8px;
-    right: 12px;
-    padding: 3px;
-    color: #555;
-    background-color: #f2f2f299;
-  }
-  pre.src:hover:before { display: inline; margin-top: 14px;}
-  /* Languages per Org manual */
-  pre.src-asymptote:before { content: 'Asymptote'; }
-  pre.src-awk:before { content: 'Awk'; }
-  pre.src-authinfo::before { content: 'Authinfo'; }
-  pre.src-C:before { content: 'C'; }
-  /* pre.src-C++ doesn't work in CSS */
-  pre.src-clojure:before { content: 'Clojure'; }
-  pre.src-css:before { content: 'CSS'; }
-  pre.src-D:before { content: 'D'; }
-  pre.src-ditaa:before { content: 'ditaa'; }
-  pre.src-dot:before { content: 'Graphviz'; }
-  pre.src-calc:before { content: 'Emacs Calc'; }
-  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
-  pre.src-fortran:before { content: 'Fortran'; }
-  pre.src-gnuplot:before { content: 'gnuplot'; }
-  pre.src-haskell:before { content: 'Haskell'; }
-  pre.src-hledger:before { content: 'hledger'; }
-  pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
-  pre.src-latex:before { content: 'LaTeX'; }
-  pre.src-ledger:before { content: 'Ledger'; }
-  pre.src-lisp:before { content: 'Lisp'; }
-  pre.src-lilypond:before { content: 'Lilypond'; }
-  pre.src-lua:before { content: 'Lua'; }
-  pre.src-matlab:before { content: 'MATLAB'; }
-  pre.src-mscgen:before { content: 'Mscgen'; }
-  pre.src-ocaml:before { content: 'Objective Caml'; }
-  pre.src-octave:before { content: 'Octave'; }
-  pre.src-org:before { content: 'Org mode'; }
-  pre.src-oz:before { content: 'OZ'; }
-  pre.src-plantuml:before { content: 'Plantuml'; }
-  pre.src-processing:before { content: 'Processing.js'; }
-  pre.src-python:before { content: 'Python'; }
-  pre.src-R:before { content: 'R'; }
-  pre.src-ruby:before { content: 'Ruby'; }
-  pre.src-sass:before { content: 'Sass'; }
-  pre.src-scheme:before { content: 'Scheme'; }
-  pre.src-screen:before { content: 'Gnu Screen'; }
-  pre.src-sed:before { content: 'Sed'; }
-  pre.src-sh:before { content: 'shell'; }
-  pre.src-sql:before { content: 'SQL'; }
-  pre.src-sqlite:before { content: 'SQLite'; }
-  /* additional languages in org.el's org-babel-load-languages alist */
-  pre.src-forth:before { content: 'Forth'; }
-  pre.src-io:before { content: 'IO'; }
-  pre.src-J:before { content: 'J'; }
-  pre.src-makefile:before { content: 'Makefile'; }
-  pre.src-maxima:before { content: 'Maxima'; }
-  pre.src-perl:before { content: 'Perl'; }
-  pre.src-picolisp:before { content: 'Pico Lisp'; }
-  pre.src-scala:before { content: 'Scala'; }
-  pre.src-shell:before { content: 'Shell Script'; }
-  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
-  /* additional language identifiers per "defun org-babel-execute"
-       in ob-*.el */
-  pre.src-cpp:before  { content: 'C++'; }
-  pre.src-abc:before  { content: 'ABC'; }
-  pre.src-coq:before  { content: 'Coq'; }
-  pre.src-groovy:before  { content: 'Groovy'; }
-  /* additional language identifiers from org-babel-shell-names in
-     ob-shell.el: ob-shell is the only babel language using a lambda to put
-     the execution function name together. */
-  pre.src-bash:before  { content: 'bash'; }
-  pre.src-csh:before  { content: 'csh'; }
-  pre.src-ash:before  { content: 'ash'; }
-  pre.src-dash:before  { content: 'dash'; }
-  pre.src-ksh:before  { content: 'ksh'; }
-  pre.src-mksh:before  { content: 'mksh'; }
-  pre.src-posh:before  { content: 'posh'; }
-  /* Additional Emacs modes also supported by the LaTeX listings package */
-  pre.src-ada:before { content: 'Ada'; }
-  pre.src-asm:before { content: 'Assembler'; }
-  pre.src-caml:before { content: 'Caml'; }
-  pre.src-delphi:before { content: 'Delphi'; }
-  pre.src-html:before { content: 'HTML'; }
-  pre.src-idl:before { content: 'IDL'; }
-  pre.src-mercury:before { content: 'Mercury'; }
-  pre.src-metapost:before { content: 'MetaPost'; }
-  pre.src-modula-2:before { content: 'Modula-2'; }
-  pre.src-pascal:before { content: 'Pascal'; }
-  pre.src-ps:before { content: 'PostScript'; }
-  pre.src-prolog:before { content: 'Prolog'; }
-  pre.src-simula:before { content: 'Simula'; }
-  pre.src-tcl:before { content: 'tcl'; }
-  pre.src-tex:before { content: 'TeX'; }
-  pre.src-plain-tex:before { content: 'Plain TeX'; }
-  pre.src-verilog:before { content: 'Verilog'; }
-  pre.src-vhdl:before { content: 'VHDL'; }
-  pre.src-xml:before { content: 'XML'; }
-  pre.src-nxml:before { content: 'XML'; }
-  /* add a generic configuration mode; LaTeX export needs an additional
-     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
-  pre.src-conf:before { content: 'Configuration File'; }
-
-  table { border-collapse:collapse; }
-  caption.t-above { caption-side: top; }
-  caption.t-bottom { caption-side: bottom; }
-  td, th { vertical-align:top;  }
-  th.org-right  { text-align: center;  }
-  th.org-left   { text-align: center;   }
-  th.org-center { text-align: center; }
-  td.org-right  { text-align: right;  }
-  td.org-left   { text-align: left;   }
-  td.org-center { text-align: center; }
-  dt { font-weight: bold; }
-  .footpara { display: inline; }
-  .footdef  { margin-bottom: 1em; }
-  .figure { padding: 1em; }
-  .figure p { text-align: center; }
-  .equation-container {
-    display: table;
-    text-align: center;
-    width: 100%;
-  }
-  .equation {
-    vertical-align: middle;
-  }
-  .equation-label {
-    display: table-cell;
-    text-align: right;
-    vertical-align: middle;
-  }
-  .inlinetask {
-    padding: 10px;
-    border: 2px solid gray;
-    margin: 10px;
-    background: #ffffcc;
-  }
-  #org-div-home-and-up
-   { text-align: right; font-size: 70%; white-space: nowrap; }
-  textarea { overflow-x: auto; }
-  .linenr { font-size: smaller }
-  .code-highlighted { background-color: #ffff00; }
-  .org-info-js_info-navigation { border-style: none; }
-  #org-info-js_console-label
-    { font-size: 10px; font-weight: bold; white-space: nowrap; }
-  .org-info-js_search-highlight
-    { background-color: #ffff00; color: #000000; font-weight: bold; }
-  .org-svg { }
-</style>
+<meta name="generator" content="pandoc" />
+<link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
@@ -201,122 +15,93 @@
 <br />
 <span class="subtitle"><a href="index.html">Home</a></span>
 </h1>
-<div id="table-of-contents" role="doc-toc">
+<nav id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
-<div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8d1b658">1. Finite automata</a></li>
-<li><a href="#orgd6815eb">2. Regular expressions</a></li>
-<li><a href="#org7e5ebca">3. Turing Machines</a></li>
-<li><a href="#org32af56a">4. Decidability</a></li>
-<li><a href="#org39d0382">5. Halting problem</a></li>
-<li><a href="#orgb054824">6. Time complexity</a></li>
-<li><a href="#org533c96b">7. Space complexity</a>
+<li><a href="#finite-automata" id="toc-finite-automata"><span class="toc-section-number">1</span> Finite automata</a></li>
+<li><a href="#regular-expressions" id="toc-regular-expressions"><span class="toc-section-number">2</span> Regular expressions</a></li>
+<li><a href="#turing-machines" id="toc-turing-machines"><span class="toc-section-number">3</span> Turing Machines</a></li>
+<li><a href="#decidability" id="toc-decidability"><span class="toc-section-number">4</span> Decidability</a></li>
+<li><a href="#halting-problem" id="toc-halting-problem"><span class="toc-section-number">5</span> Halting problem</a></li>
+<li><a href="#time-complexity" id="toc-time-complexity"><span class="toc-section-number">6</span> Time complexity</a></li>
+<li><a href="#space-complexity" id="toc-space-complexity"><span class="toc-section-number">7</span> Space complexity</a>
 <ul>
-<li><a href="#org6142209">7.1. Space classes</a></li>
+<li><a href="#space-classes" id="toc-space-classes"><span class="toc-section-number">7.1</span> Space classes</a></li>
+</ul></li>
 </ul>
-</li>
-</ul>
-</div>
-</div>
-<p>
-Notes taken from Reading Group
-</p>
-
-<dl class="org-dl">
-<dt>Reference</dt><dd>Book by Michael Sipser &#x2013; Introduction to theory of
-computation</dd>
+</nav>
+<p>Notes taken from Reading Group</p>
+<dl>
+<dt>Reference</dt>
+<dd>
+Book by Michael Sipser – Introduction to theory of
+computation
+</dd>
 </dl>
-
-<div id="outline-container-org8d1b658" class="outline-2">
-<h2 id="org8d1b658"><span class="section-number-2">1.</span> Finite automata</h2>
-<div class="outline-text-2" id="text-1">
-<p>
-Part 1 will be Computability. Part 2 will be Complexity.
-</p>
-
-<p>
-Finite state machine (Q, Σ, δ, q₀, F) a.k.a deterministic automaton
-</p>
-<ul class="org-ul">
+<h2 data-number="1" id="finite-automata"><span class="header-section-number">1</span> Finite automata</h2>
+<p>Part 1 will be Computability. Part 2 will be Complexity.</p>
+<p>Finite state machine (Q, Σ, δ, q₀, F) a.k.a deterministic automaton</p>
+<ul>
 <li>Q = finite set of states</li>
 <li>Σ = finite alphabet</li>
 <li>δ : Q × Σ → Q</li>
 <li>q₀ = start state</li>
 <li>F = final state</li>
 </ul>
-
-
-<p>
-A subset X ⊆ Σ* which has an automata M that accepts X is called a
-<span class="underline">regular language</span>.
-</p>
-
-<dl class="org-dl">
-<dt>HW</dt><dd>construct automata that accepts Σ = {a, b} and X = all strings
-that start and end with different letters.</dd>
-<dt>Solution</dt><dd><img src="img/theory_of_computation_hw_1_sol.png" alt="theory_of_computation_hw_1_sol.png" /></dd>
+<p>A subset X ⊆ Σ* which has an automata M that accepts X is called a
+<u>regular language</u>.</p>
+<dl>
+<dt>HW</dt>
+<dd>
+construct automata that accepts Σ = {a, b} and X = all strings
+that start and end with different letters.
+</dd>
+<dt>Solution</dt>
+<dd>
+<img src="img/theory_of_computation_hw_1_sol.png" />
+</dd>
 </dl>
-
-<p>
-Regular languages are closed under:
-</p>
-<ul class="org-ul">
+<p>Regular languages are closed under:</p>
+<ul>
 <li>Complementation (under Σ*)</li>
 <li>Union and Intersection</li>
 <li>Concatenation</li>
-<li>Kleene Star (i.e. unbounded concatenation)</li>
+<li>Kleene Star (i.e. unbounded concatenation)</li>
 </ul>
-
-<p>
-Philosophically, DFAs are "memoryless".
-</p>
-
-<p>
-<span class="underline">Nondeterministic automaton</span> (Q, Σ, δ, q₀, F)
-</p>
-<ul class="org-ul">
+<p>Philosophically, DFAs are “memoryless”.</p>
+<p><u>Nondeterministic automaton</u> (Q, Σ, δ, q₀, F)</p>
+<ul>
 <li>δ : Q × Σ<sub>ε</sub> → P(Q)</li>
 </ul>
-<p>
-where,
-</p>
-<ul class="org-ul">
+<p>where,</p>
+<ul>
 <li>ε = empty string</li>
 <li>Σ<sub>ε</sub> = Σ ∪ ε</li>
 <li>P(Q) = power set of Q</li>
 </ul>
-
-<p>
-In a "run" pick some possible paths that can be taken. Accept if any
-run with a given input ends in an accept state.
-</p>
-
-<dl class="org-dl">
-<dt>Theorem</dt><dd>For every NFA, there is an equivalent DFA. Equivalent
-means they accept the same</dd>
-<dt>Proof idea</dt><dd>Given δ : Q × Σ<sub>ε</sub> → P(Q), construct δ' : P(Q) × Σ<sub>ε</sub> →
-P(Q).  Then δ' is a transition function for a
-DFA. Need to show that δ' being partial function on
-P(Q) is not going to be an issue.</dd>
+<p>In a “run” pick some possible paths that can be taken. Accept if any
+run with a given input ends in an accept state.</p>
+<dl>
+<dt>Theorem</dt>
+<dd>
+For every NFA, there is an equivalent DFA. Equivalent
+means they accept the same
+</dd>
+<dt>Proof idea</dt>
+<dd>
+Given δ : Q × Σ<sub>ε</sub> → P(Q), construct δ’ : P(Q) × Σ<sub>ε</sub> →
+P(Q). Then δ’ is a transition function for a
+DFA. Need to show that δ’ being partial function on
+P(Q) is not going to be an issue.
+</dd>
 </dl>
-</div>
-</div>
-
-<div id="outline-container-orgd6815eb" class="outline-2">
-<h2 id="orgd6815eb"><span class="section-number-2">2.</span> Regular expressions</h2>
-<div class="outline-text-2" id="text-2">
-<p>
-They are another way to represent a regular language.  ∅ is the
+<h2 data-number="2" id="regular-expressions"><span class="header-section-number">2</span> Regular expressions</h2>
+<p>They are another way to represent a regular language. ∅ is the
 language that contains no symbols. ε is the language that only
 contains the empty string. These are to different languages and are
-accepted by two different DFAs.
-</p>
-
-<p>
-Regular expression can contain:
-</p>
-<ol class="org-ol">
+accepted by two different DFAs.</p>
+<p>Regular expression can contain:</p>
+<ol type="1">
 <li>∅, ε</li>
 <li>Any character in Σ</li>
 <li>Parentheses, for grouping.</li>
@@ -324,80 +109,40 @@ Regular expression can contain:
 <li>Union, ∪ or |</li>
 <li>Kleene star * (binds tighter than all other symbols)</li>
 </ol>
-
-<p>
-Any finite language is regular &#x2013; we can just list out all the
-elements.
-</p>
-
-<p>
-Regular language ↔ ∃ a DFA that accepts it ↔ there is a 
-</p>
-
-<p>
-<span class="underline">Pumping lemma</span> is a necessary but not sufficient condition for a
-language to be regular.
-</p>
-
-<p>
-Examples of non-regular language:
-</p>
-<ol class="org-ol">
+<p>Any finite language is regular – we can just list out all the
+elements.</p>
+<p>Regular language ↔︎ ∃ a DFA that accepts it ↔︎ there is a</p>
+<p><u>Pumping lemma</u> is a necessary but not sufficient condition for a
+language to be regular.</p>
+<p>Examples of non-regular language:</p>
+<ol type="1">
 <li>L = {1ⁿ where n is prime}</li>
 <li>L = {1ⁿ where n is composite}</li>
 </ol>
-
-<p>
-Pushdown automata (PDA) are automata with stacks (read from top of
+<p>Pushdown automata (PDA) are automata with stacks (read from top of
 stack and then shove any number of symbols on top). Change of state
-can depend on the input (top element of stack).
-</p>
-
-<p>
-A language recognized by a PDA is called <b>context-free</b>. PDAs have
-arbitrarily large memory (unlike DFAs) but they don't have arbitrary
-access!
-</p>
-
-<p>
-Context-free grammars (CFG) are another way to write context-free
+can depend on the input (top element of stack).</p>
+<p>A language recognized by a PDA is called <strong>context-free</strong>. PDAs have
+arbitrarily large memory (unlike DFAs) but they don’t have arbitrary
+access!</p>
+<p>Context-free grammars (CFG) are another way to write context-free
 languages. What makes a CFG context free is that its rules are for
 replacing a single variable at a time in a way that is independent of
-other surrounding characters.
-</p>
-
-<p>
-CFGs are <b>not</b> closed under intersection and complementation!
-Non-example of CFG is: {aⁿbⁿcⁿ : n ∈ ℕ}.
-</p>
-</div>
-</div>
-
-<div id="outline-container-org7e5ebca" class="outline-2">
-<h2 id="org7e5ebca"><span class="section-number-2">3.</span> Turing Machines</h2>
-<div class="outline-text-2" id="text-3">
-<p>
-Similar to DFA but has unlimited and unrestricted memory. The stack is
+other surrounding characters.</p>
+<p>CFGs are <strong>not</strong> closed under intersection and complementation!
+Non-example of CFG is: {aⁿbⁿcⁿ : n ∈ ℕ}.</p>
+<h2 data-number="3" id="turing-machines"><span class="header-section-number">3</span> Turing Machines</h2>
+<p>Similar to DFA but has unlimited and unrestricted memory. The stack is
 no longer losing information when we pop values. The memory is modeled
 as an infinite tape. The tape is more central to these machines than
-the state descriptors.
-</p>
-
-<p>
-In most formal definitions we state that the pointer can move one cell
+the state descriptors.</p>
+<p>In most formal definitions we state that the pointer can move one cell
 to the left or right. But in fact, this is equivalent to a pointer
-that can move to any arbitrary position.
-</p>
-
-<p>
-A Turing Machine might accept, reject or go on forever. Halting or not
-halting is what determines the decidability of a problem.
-</p>
-
-<p>
-TM := (Q, Σ, Γ, δ, q₀, q<sub>accept</sub>, q<sub>reject</sub>)
-</p>
-<ul class="org-ul">
+that can move to any arbitrary position.</p>
+<p>A Turing Machine might accept, reject or go on forever. Halting or not
+halting is what determines the decidability of a problem.</p>
+<p>TM := (Q, Σ, Γ, δ, q₀, q<sub>accept</sub>, q<sub>reject</sub>)</p>
+<ul>
 <li>Q = Set of states</li>
 <li>Σ = Alphabet for input strings</li>
 <li>Γ = Alphabet for writing to the tape. Σ ⊂ Γ. Blank symbol ∈ Γ-Σ.</li>
@@ -405,127 +150,66 @@ TM := (Q, Σ, Γ, δ, q₀, q<sub>accept</sub>, q<sub>reject</sub>)
 <li>q₀ ∈ Q is initial state</li>
 <li>q<sub>accept</sub> ∈ Q is accept state</li>
 <li>q<sub>reject</sub> ∈ Q is accept state. q<sub>accept</sub> ≠ q<sub>reject</sub>.</li>
-
+</ul>
+<ol type="1">
 <li>If a string ends run in q<sub>accept</sub>, then TM accepts string.</li>
 <li>If no run halts then, the TM neither accepts not rejects.</li>
 <li>If all runs that halt end in a q<sub>reject</sub>, then string is rejected.</li>
-</ul>
-
-<p>
-Note that Q, Σ, Γ all should be <b><b>finite</b></b> sets.
-</p>
-
-<p>
-For non-deterministic TM,
-δ : Q × Γ → P(Q×Γ×{L, R})
-</p>
-</div>
-</div>
-
-<div id="outline-container-org32af56a" class="outline-2">
-<h2 id="org32af56a"><span class="section-number-2">4.</span> Decidability</h2>
-<div class="outline-text-2" id="text-4">
-<p>
-If a TM accepts a language then the language is <i>recognizable</i>. (<b>Recursively enumerable</b>)
-</p>
-
-<p>
-A TM that always halts is called a <i>decider</i>. A language that is
-recognized by a decider is said to be <i>Decidable</i>. (<b>Recursive</b>)
-</p>
-
-<p>
-Decidable ⇒ Recognizable (converse not true).
-</p>
-
-<p>
-A language that is recognizable but not decidable is the Halting
-problem.
-</p>
-
-<p>
-Call a language L ⊆ Σ* <i>decidable</i> if there is a TM M such that for
-all w ∈ Σ*,
-</p>
-<ol class="org-ol">
+</ol>
+<p>Note that Q, Σ, Γ all should be <strong>finite</strong> sets.</p>
+<p>For non-deterministic TM,
+δ : Q × Γ → P(Q×Γ×{L, R})</p>
+<h2 data-number="4" id="decidability"><span class="header-section-number">4</span> Decidability</h2>
+<p>If a TM accepts a language then the language is <em>recognizable</em>. (<strong>Recursively enumerable</strong>)</p>
+<p>A TM that always halts is called a <em>decider</em>. A language that is
+recognized by a decider is said to be <em>Decidable</em>. (<strong>Recursive</strong>)</p>
+<p>Decidable ⇒ Recognizable (converse not true).</p>
+<p>A language that is recognizable but not decidable is the Halting
+problem.</p>
+<p>Call a language L ⊆ Σ* <em>decidable</em> if there is a TM M such that for
+all w ∈ Σ*,</p>
+<ol type="1">
 <li>M accepts w iff w ∈ L, and</li>
 <li>M rejects w iff w ∉ L, and</li>
 <li>M never loops on any run infinitely.</li>
 </ol>
-
-<p>
-Examples:
-</p>
-<ul class="org-ul">
+<p>Examples:</p>
+<ul>
 <li>Multiplication is turing recognizable and decidable.</li>
 <li>The language {⟨A, w⟩ | A is a DFA that accepts input w} is decidable</li>
 </ul>
-
-<p>
-Decidability is equivalent for deterministic and non-deterministic
-TMs.  But the complexity questions are not equivalent.
-</p>
-
-<p>
-Not all languages that <span class="underline">Turing-recongnizable</span> are decidable.
-</p>
-</div>
-</div>
-
-<div id="outline-container-org39d0382" class="outline-2">
-<h2 id="org39d0382"><span class="section-number-2">5.</span> Halting problem</h2>
-<div class="outline-text-2" id="text-5">
-<dl class="org-dl">
-<dt>Halting problem</dt><dd>The language HALT = {⟨M, w⟩ | M is a TM that accepts input w} is undecidable.</dd>
-<dt>Proof</dt><dd>By contradiction.</dd>
+<p>Decidability is equivalent for deterministic and non-deterministic
+TMs. But the complexity questions are not equivalent.</p>
+<p>Not all languages that <u>Turing-recongnizable</u> are decidable.</p>
+<h2 data-number="5" id="halting-problem"><span class="header-section-number">5</span> Halting problem</h2>
+<dl>
+<dt>Halting problem</dt>
+<dd>
+The language HALT = {⟨M, w⟩ | M is a TM that accepts input w} is undecidable.
+</dd>
+<dt>Proof</dt>
+<dd>
+By contradiction.
+</dd>
 </dl>
-
-<p>
-HALT is turing-recognizable.
-</p>
-</div>
-</div>
-<div id="outline-container-orgb054824" class="outline-2">
-<h2 id="orgb054824"><span class="section-number-2">6.</span> Time complexity</h2>
-<div class="outline-text-2" id="text-6">
-<p>
-Let g : ℝ⁺ → ℝ⁺. Then O(g(n)) is the set of functions f : ℝ⁺ → ℝ⁺ for
-which ∃ M ∈ ℝ⁺ such that f(x) ≤ Mg(x) for all sufficiently large x.
-</p>
-
-<p>
-f ∈ Θ(g) ↔ f ∈ O(g) ∧ g ∈ O(f). So Θ is more precise than O.
-Because for example, O(n²) ⊂ O(n³).
-</p>
-
-<p>
-P ⊂ NP ⊂ PSPACE ⊂ EXPTIME P ≠ EXPTIME. Therefore, at least one other
-the inclusions above must be strict.
-</p>
-</div>
-</div>
-<div id="outline-container-org533c96b" class="outline-2">
-<h2 id="org533c96b"><span class="section-number-2">7.</span> Space complexity</h2>
-<div class="outline-text-2" id="text-7">
-<p>
-Let M be a halting Turing machine. The space complexity of M is the
+<p>HALT is turing-recognizable.</p>
+<h2 data-number="6" id="time-complexity"><span class="header-section-number">6</span> Time complexity</h2>
+<p>Let g : ℝ⁺ → ℝ⁺. Then O(g(n)) is the set of functions f : ℝ⁺ → ℝ⁺ for
+which ∃ M ∈ ℝ⁺ such that f(x) ≤ Mg(x) for all sufficiently large x.</p>
+<p>f ∈ Θ(g) ↔︎ f ∈ O(g) ∧ g ∈ O(f). So Θ is more precise than O.
+Because for example, O(n²) ⊂ O(n³).</p>
+<p>P ⊂ NP ⊂ PSPACE ⊂ EXPTIME P ≠ EXPTIME. Therefore, at least one other
+the inclusions above must be strict.</p>
+<h2 data-number="7" id="space-complexity"><span class="header-section-number">7</span> Space complexity</h2>
+<p>Let M be a halting Turing machine. The space complexity of M is the
 function f : ℕ → ℕ where f(n) is the max number of tape cells M scans
 on any input of length n (if non-deterministic, then max over all
-branches).
-</p>
-
-<p>
-Problems that require lots of space are usually harder than problems
-that require lots of time.
-</p>
-</div>
-<div id="outline-container-org6142209" class="outline-3">
-<h3 id="org6142209"><span class="section-number-3">7.1.</span> Space classes</h3>
-<div class="outline-text-3" id="text-7-1">
-<p>
-Let f : ℕ → ℝ⁺.
-</p>
-<ul class="org-ul">
+branches).</p>
+<p>Problems that require lots of space are usually harder than problems
+that require lots of time.</p>
+<h3 data-number="7.1" id="space-classes"><span class="header-section-number">7.1</span> Space classes</h3>
+<p>Let f : ℕ → ℝ⁺.</p>
+<ul>
 <li>SPACE(f(n)) := {Languages decided by O(f(n)) space TM}</li>
 <li>NSPACE(f(n)) := {Languages decided by O(f(n)) space non-det TM.}</li>
 <li>TIME(f(n)) := {Languages decided by O(f(n)) time}</li>
@@ -534,25 +218,18 @@ Let f : ℕ → ℝ⁺.
 <li>L = {uses log space for det TM}</li>
 <li>NL = {uses log space for non-det TM}</li>
 </ul>
-
-<p>
-Results:
-</p>
-<ul class="org-ul">
+<p>Results:</p>
+<ul>
 <li>SAT ∈ SPACE(n) ⊂ PSPACE</li>
 <li>NL ⊆ P</li>
-<li id="Savitch's theorem">NSPACE(f(n)) ⊆ SPACE(f(n)²)</li>
-<li id="Corollary">PSPACE = NPSPACE</li>
-<li id="Inclusion chain">P ⊆ NP ⊆ PSPACE ⊆ EXPSPACE. But we know that P ⊂ EXPSPACE.</li>
-<li id="Also">co-PSPACE = PSPACE</li>
+<li>Savitch’s theorem: NSPACE(f(n)) ⊆ SPACE(f(n)²)</li>
+<li>Corollary: PSPACE = NPSPACE</li>
+<li>Inclusion chain: P ⊆ NP ⊆ PSPACE ⊆ EXPSPACE. But we know that P ⊂ EXPSPACE.</li>
+<li>Also: co-PSPACE = PSPACE</li>
 </ul>
 </div>
-</div>
-</div>
-</div>
 <div id="postamble" class="status">
-<p class="author">Author: Vaibhav Karve</p>
-<p class="date">Created: 2024-02-04 Sun 21:01</p>
+<p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

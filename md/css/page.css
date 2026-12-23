@@ -1,0 +1,43 @@
+/* Layout of the generated pages. Loaded before stylesheet.css, which sets the
+   fonts and colors and wins wherever the two overlap. */
+#content { max-width: 60em; margin: auto; }
+.title { text-align: center; margin-bottom: .2em; }
+.subtitle { text-align: center; margin-top: 0; }
+.subtitle a + a { margin-left: 1.5em; }
+
+/* Headings */
+.header-section-number::after,
+.toc-section-number::after { content: "."; }
+.todo { font-family: monospace; }
+
+/* Code */
+pre { overflow: auto; margin: 1.2em; }
+pre > code { font-size: 100%; padding: 0; }
+div.sourceCode { overflow: visible; margin: 0; }
+pre.sourceCode { margin: 1.2em; }
+
+/* Tables: lines above, below and under the header row */
+table { border-collapse: collapse; border-top: 2px solid gray; border-bottom: 2px solid gray; }
+thead { border-bottom: 1px solid gray; }
+td, th { vertical-align: top; padding: 6px; }
+th { text-align: center; }
+
+/* Lists */
+li > p:only-child { margin: 0; }
+
+/* Definition lists, verse, centered blocks */
+dt { font-weight: bold; }
+dd > p { margin: 0; }
+.line-block { margin: 1em 3%; font-size: 1rem; }
+.center { text-align: center; }
+
+/* Figures */
+body { counter-reset: figure; }
+figure { margin: 0 auto; padding: 1em; text-align: center; }
+figcaption { color: #657b83; font-size: 90%; font-style: italic; margin: 1em 0; }
+figcaption::before { counter-increment: figure; content: "Figure " counter(figure) ": "; }
+
+/* Footnotes */
+section.footnotes { font-size: 1rem; font-style: normal; }
+
+#postamble p { font-size: 90%; margin: .2em; }
