@@ -25,6 +25,7 @@ try {
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
 </button>
@@ -45,11 +46,9 @@ try {
   button.hidden = false;
 }
 </script>
-<main id="content" class="content">
-<h1 class="title">Congestion Barcodes
-<br />
-<span class="subtitle"><a href="index.html">Home</a></span>
-</h1>
+<main id="content" class="content" tabindex="-1">
+<h1 class="title">Congestion Barcodes</h1>
+<nav class="subtitle" aria-label="Site"><a href="index.html">Home</a></nav>
 <p>This work presents a new method to quantify connectivity in
 transportation networks. Inspired by the field of topological data
 analysis, we propose a novel approach to explore the robustness of

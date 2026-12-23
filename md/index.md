@@ -6,7 +6,7 @@ home-link: false
 number-sections: false
 ---
 
-Name in Devanagari: वैभव कर्वे    Name in IPA: ʋəibʱəʋə kərʋeː
+Name in Devanagari: [वैभव कर्वे]{lang=und-Deva}    Name in IPA: [ʋəibʱəʋə kərʋeː]{lang=und-fonipa}
 
 I am a Senior Data Scientist at [SimSpace](https://simspace.com/). In 2021 I received my PhD from the
 [Department of Mathematics](https://math.illinois.edu) at the University of Illinois at Urbana-Champaign

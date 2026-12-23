@@ -6,6 +6,7 @@ template: pandoc/template.html
 filters:
   - pandoc/links.lua
   - pandoc/tables.lua
+  - pandoc/lang.lua
 
 # "#" in a Markdown file is a section (<h2>), since the page title is the <h1>.
 shift-heading-level-by: 1

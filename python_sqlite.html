@@ -91,6 +91,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
 </button>
@@ -111,11 +112,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   button.hidden = false;
 }
 </script>
-<main id="content" class="content">
-<h1 class="title">How to use python’s sqlite3 for simple DB-management
-<br />
-<span class="subtitle"><a href="index.html">Home</a></span>
-</h1>
+<main id="content" class="content" tabindex="-1">
+<h1 class="title">How to use python’s sqlite3 for simple DB-management</h1>
+<nav class="subtitle" aria-label="Site"><a href="index.html">Home</a></nav>
 <p>Last updated: 2021-02-28</p>
 <ul>
 <li>Python documentation: <a href="https://docs.python.org/3/library/sqlite3.html" class="uri">https://docs.python.org/3/library/sqlite3.html</a></li>
