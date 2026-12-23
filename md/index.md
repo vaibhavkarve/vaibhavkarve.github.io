@@ -42,6 +42,41 @@ These publications are also listed at [UIUC math](https://math.illinois.edu/grad
   - On the pullback of real exterior forms
   - [Congestion barcodes](congestion_barcodes.md)
 
+# Software
+
+These are the packages I currently maintain.
+
+[normal-form](https://vaibhavkarve.github.io/normal-form/) (Python)
+:   Conjunctive normal forms and boolean satisfiability.
+    [Documentation](https://vaibhavkarve.github.io/normal-form/),
+    [GitHub](https://github.com/vaibhavkarve/normal-form),
+    [PyPI](https://pypi.org/project/normal-form/)
+
+[distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/) (Python)
+:   A calculator for random variables, to add, multiply and combine probability distributions like numbers.
+    [Documentation](https://vaibhavkarve.github.io/distribution-algebra/),
+    [GitHub](https://github.com/vaibhavkarve/distribution-algebra),
+    [PyPI](https://pypi.org/project/distribution-algebra/)
+
+[graphsat](https://github.com/vaibhavkarve/graphsat) (Python)
+:   Graph satisfiability, the subject of my [PhD research](satisfiability/index.md).
+    [GitHub](https://github.com/vaibhavkarve/graphsat)
+
+[multihypergraph](https://github.com/vaibhavkarve/multihypergraph) (Python)
+:   Graphs with multi-edges, hyper-edges and looped edges.
+    [GitHub](https://github.com/vaibhavkarve/multihypergraph),
+    [PyPI](https://pypi.org/project/multihypergraph/)
+
+[mutatest2](https://github.com/vaibhavkarve/mutatest2) (Python)
+:   Mutation testing, a fork of mutatest that supports newer versions of Python.
+    [Documentation of the original mutatest](https://mutatest.readthedocs.io/en/latest/),
+    [GitHub](https://github.com/vaibhavkarve/mutatest2),
+    [PyPI](https://pypi.org/project/mutatest2/)
+
+[orrery](https://github.com/vaibhavkarve/orrery) (Rust)
+:   A gravity simulator built on the Bevy game engine, in early development.
+    [GitHub](https://github.com/vaibhavkarve/orrery)
+
 # Teaching
 
 My ever-evolving [teaching philosophy](Teaching_Philosophy_Statement.pdf).
@@ -116,7 +151,6 @@ things I found interesting at different times and wished to keep a record of.
 - [6174 : Kaprekar's constant visualized](6174.md)
 - [My areas of interest according to the Mathematics Subject Classification](msc.md)
 - Plots and graphs I generated
-- First attempt at publishing package : multihypergraph on PyPI
 - [Recognizing patterns in New York traffic : 4 min video](https://mediaspace.illinois.edu/media/t/1_6n9da3ph/10797641)
   as part of UIUC Graduate College's Research Live! 2016 competition.
 - Slides from my talks
