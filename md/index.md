@@ -141,7 +141,7 @@ things I found interesting at different times and wished to keep a record of.
 - [Philosophy](philosophy.pdf)
 - [Python data model](python_data_model.md)
 - [Python multiprocessing](python_multiprocessing.md)
-- [Python sqlite3](python_sqlite.html)
+- [Python sqlite3](python_sqlite.md)
 - [Python's type theory](pytype.md)
 - [Satisfiability ala Knuth](taocp_sat.md)
 - [Theory of computation](theory_of_computation.md)
