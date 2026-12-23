@@ -15,9 +15,6 @@ Dissertation summary (2020)
 2sat result arXiv version (somewhat outdated)
 :   [The complete set of minimal simple graphs that support unsatisfiable 2-CNFs](https://arxiv.org/abs/1812.10849)
 
-GitLab
-:   [private repository](https://git.math.illinois.edu/hirani_group/home/-/tree/master/projects/sat)
-
 Slides from talk given at Theory of Computation reading group (UIUC Math)
 :   [GraphSAT and other decision problems](graphsat_and_other_decision_problems.pdf)
 

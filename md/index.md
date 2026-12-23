@@ -1,6 +1,6 @@
 ---
 title: "Vaibhav Karve"
-subtitle: "[CV](CV.pdf) [GitHub](https://github.com/vaibhavkarve) [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/) [GitLab](https://git.math.illinois.edu/vkarve2)"
+subtitle: "[CV](CV.pdf) [GitHub](https://github.com/vaibhavkarve) [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/)"
 description: "Vaibhav Karve is a data scientist with a PhD in mathematics. Research, teaching and notes on graph theory, logic, topology and Python."
 home-link: false
 number-sections: false
@@ -10,7 +10,7 @@ Name in Devanagari: वैभव कर्वे    Name in IPA: ʋəibʱəʋ�
 
 I am a Data Scientist at [SimSpace](https://simspace.com/). In 2021 I received my PhD from the
 [Department of Mathematics](https://math.illinois.edu) at the University of Illinois at Urbana-Champaign
-under the advisement of [Anil N. Hirani](https://faculty.math.illinois.edu/~hirani/).
+under the advisement of [Anil N. Hirani](https://hirani.web.illinois.edu/).
 
 My research interests lie in data science, graph theory, logic, algorithms
 and computational topology. I am currently writing my doctoral thesis,
