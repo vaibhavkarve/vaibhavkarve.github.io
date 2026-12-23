@@ -2,32 +2,52 @@
    fonts and colors and wins wherever the two overlap. */
 /* Colors, as light-dark(light theme, dark theme). The theme is the one set by the
    button on the page, or else the visitor's system setting. Text needs a
-   contrast of at least 4.5:1 with its background. */
+   contrast of at least 7:1 with both backgrounds (WCAG level AAA). */
 :root {
     color-scheme: light dark;
-    --background: light-dark(#fffff8, #1a2023);
-    --text: light-dark(#2f2f2f, #d9d7cf);
-    --muted: light-dark(#586e75, #a9bcc2);
-    --link: light-dark(#a84a86, #e08fc0);
-    --accent: light-dark(#2a7a7a, #7cc7c7);
-    --border: light-dark(#93a1a1, #56666c);
-    --shadow: light-dark(#93a1a1, #0b0e10);
-    --code-background: light-dark(#fdf6e3, #242c30);
-    --syntax-attribute: light-dark(#6a7300, #c3cf6b);
-    --syntax-comment: light-dark(#41767f, #8fb0b8);
-    --syntax-documentation: light-dark(#ba2121, #f0908a);
-    --syntax-error: light-dark(#c80000, #f0908a);
-    --syntax-keyword: light-dark(#007020, #7cc7c7);
-    --syntax-name: light-dark(#06287e, #a5b4f5);
-    --syntax-number: light-dark(#2a7a4d, #8fd19e);
-    --syntax-operator: light-dark(#666, #b3c1c4);
-    --syntax-preprocessor: light-dark(#8f5c00, #e0b060);
-    --syntax-special-string: light-dark(#a34d74, #e79bbb);
-    --syntax-string: light-dark(#4070a0, #7fb8e6);
-    --syntax-type: light-dark(#902000, #e8a27c);
+    --background: light-dark(#fffff8, #171c1f);
+    --text: light-dark(#262b2d, #e3e1d9);
+    --muted: light-dark(#2f5560, #a9c4cc);
+    --link: light-dark(#8b2c6d, #f0a6d3);
+    --accent: light-dark(#12595c, #86d3d1);
+    --border: light-dark(#8a9898, #5d6f76);
+    --code-background: light-dark(#f8f4e6, #20282c);
+    --syntax-attribute: light-dark(#4c5300, #c8d47a);
+    --syntax-comment: light-dark(#3e5257, #a3b8be);
+    --syntax-documentation: light-dark(#8f1d1d, #f5aaa4);
+    --syntax-error: light-dark(#a30000, #ffa8a0);
+    --syntax-keyword: light-dark(#005a2b, #86d6a0);
+    --syntax-name: light-dark(#06287e, #b3c0ff);
+    --syntax-number: light-dark(#5b3796, #cdb4f5);
+    --syntax-operator: light-dark(#4a5052, #c0cbce);
+    --syntax-preprocessor: light-dark(#6b4300, #e8bd74);
+    --syntax-special-string: light-dark(#7d2d55, #f0a9c6);
+    --syntax-string: light-dark(#1d4f86, #93c5ee);
+    --syntax-type: light-dark(#7c2a00, #f0b28f);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
+
+/* Keyboard focus */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: .2rem; }
+
+/* Shown only while it has keyboard focus */
+.skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    padding: .5rem 1rem;
+    background: var(--background);
+}
+.skip-link:not(:focus) { clip-path: inset(50%); }
+#content:focus { outline: none; }
+
+/* Underlined, because color alone does not set links apart from text. Lists of
+   links in the header and the table of contents need no underline. */
+a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+.subtitle a:not(:hover), nav a:not(:hover) { text-decoration: none; }
 
 #theme-toggle {
     position: absolute;
@@ -41,14 +61,15 @@
     line-height: 0;
 }
 #theme-toggle:hover { color: var(--accent); }
-#theme-toggle:focus-visible { outline: 2px solid var(--link); }
 
 #content { max-width: 60em; margin: auto; }
-.title { text-align: center; margin-bottom: .2em; }
-.subtitle { text-align: center; margin-top: 0; }
+.title { text-align: center; margin: 1.5rem 0 0; }
+.subtitle { text-align: center; margin: .5em 0; }
 .subtitle a + a { margin-left: 1.5em; }
 
-/* Headings */
+/* Headings. The selector outweighs the margins in stylesheet.css. */
+main > :is(h2, h3, h4, h5, h6), nav > h2 { margin: 1.8em 0 .5em; }
+main > :is(h2, h3, h4, h5, h6) + :is(h3, h4, h5, h6) { margin-top: 1em; }
 .header-section-number::after,
 .toc-section-number::after { content: "."; }
 .todo { font-family: monospace; }
@@ -74,8 +95,8 @@ code span.pp { color: var(--syntax-preprocessor); }
 code span.ss { color: var(--syntax-special-string); }
 
 /* Tables: lines above, below and under the header row */
-table { border-collapse: collapse; border-top: 2px solid gray; border-bottom: 2px solid gray; }
-thead { border-bottom: 1px solid gray; }
+table { border-collapse: collapse; border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); }
+thead { border-bottom: 1px solid var(--border); }
 td, th { vertical-align: top; padding: 6px; }
 th { text-align: center; }
 
@@ -94,7 +115,7 @@ li > p:only-child { margin: 0; }
 /* Definition lists, verse, centered blocks */
 dt { font-weight: bold; }
 dd > p { margin: 0; }
-.line-block { margin: 1em 3%; font-size: 1rem; }
+.line-block { margin: 1em 3%; }
 .center { text-align: center; }
 
 /* Images: keep the shape when a wide image is scaled down to fit */
@@ -103,11 +124,15 @@ img { height: auto; }
 /* Figures */
 body { counter-reset: figure; }
 figure { margin: 0 auto; padding: 1em; text-align: center; }
-figcaption { color: var(--muted); font-size: 90%; font-style: italic; margin: 1em 0; }
-figcaption a { text-decoration: underline; }
+figcaption { color: var(--muted); font-size: 95%; margin: 1em 0; }
 figcaption::before { counter-increment: figure; content: "Figure " counter(figure) ": "; }
 
 /* Footnotes */
-section.footnotes { font-size: 1rem; font-style: normal; }
+section.footnotes { font-size: 1.0625rem; font-style: normal; }
 
 #postamble p { font-size: 90%; margin: .2em; }
+
+@media print {
+    :root:root { color-scheme: light; }
+    #theme-toggle, .skip-link { display: none; }
+}
