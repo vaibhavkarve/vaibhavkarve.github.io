@@ -1,0 +1,15 @@
+globs:
+  - README.md
+  - md/**/*.md
+
+config:
+  # Rules that do not fit Pandoc Markdown or how these pages are written.
+  line-length: false
+  single-title: false # "#" is a section; the page title is in the header
+  list-marker-space: false
+  no-emphasis-as-heading: false # "**Proof**"
+  code-block-style: false # mistakes nested definition lists for code
+  table-column-style: false
+  no-alt-text: false # does not know {alt="..."}; the HTML check covers this
+  no-inline-html:
+    allowed_elements: [iframe]
