@@ -74,6 +74,7 @@ denote this projection map by <span class="math inline">\(\pi\)</span>.</p>
 c)\wedge d \longmapsto (ab),(bc),(ac),(d)\]</span></p>
 <p>Here, <span class="math inline">\((d)\)</span> should be interpreted as a loop at the vertex <span class="math inline">\(d\)</span>.</p>
 <p>Table summarizing the effect of <span class="math inline">\(\pi\)</span>:</p>
+<div class="table-wrapper">
 <table>
 <thead>
 <tr>
@@ -112,6 +113,7 @@ c)\wedge d \longmapsto (ab),(bc),(ac),(d)\]</span></p>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 data-number="1.3" id="graphsat"><span class="header-section-number">1.3</span> GraphSAT</h3>
 <p>A multi-hypergraph <span class="math inline">\(G\)</span> is <em>satisfiable</em> if the set <span class="math inline">\(\pi^{-1}(G)\)</span>
 is nonempty and every element of <span class="math inline">\(\pi^{-1}(G)\)</span> is
@@ -179,6 +181,7 @@ type-checker).</p></li>
 <p>The package consists of several different modules.</p>
 <ol type="1">
 <li><p>Modules that act only on Cnfs –</p>
+<div class="table-wrapper">
 <table>
 <tbody>
 <tr>
@@ -194,8 +197,10 @@ type-checker).</p></li>
 <td>Functions for propositional calculus – conjunction, disjunction and negation.</td>
 </tr>
 </tbody>
-</table></li>
+</table>
+</div></li>
 <li><p>Modules that act only on graphs –</p>
+<div class="table-wrapper">
 <table>
 <tbody>
 <tr>
@@ -211,8 +216,10 @@ type-checker).</p></li>
 <td>Constructors and functions for Graph and MHGraph morphisms.</td>
 </tr>
 </tbody>
-</table></li>
+</table>
+</div></li>
 <li><p>Modules concerning SAT and GraphSAT –</p>
+<div class="table-wrapper">
 <table>
 <tbody>
 <tr>
@@ -228,9 +235,11 @@ type-checker).</p></li>
 <td>Functions for working with graph-satisfiability and various graph parts.</td>
 </tr>
 </tbody>
-</table></li>
+</table>
+</div></li>
 <li><p>Modules that implement and compute local graph rewriting, rule reduction
 etc.</p>
+<div class="table-wrapper">
 <table>
 <tbody>
 <tr>
@@ -242,7 +251,8 @@ etc.</p>
 <td>An implementation of the Local graph rewriting algorithm.</td>
 </tr>
 </tbody>
-</table></li>
+</table>
+</div></li>
 <li><p>Finally, the test suite for each module is located in the <code>test/</code>
 folder.</p></li>
 </ol>
