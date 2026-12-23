@@ -126,7 +126,7 @@ changed `A.txt`, `B.txt` and `C.txt`.
       `A.txt` after staging, you can always re-stage it by typing `git add A.txt`.
 
 2.  Once all files have been staged, we are ready to commit our changes
-    by running `git commit dumbidea`:
+    by running `git commit`:
 
     - This is a local commit! This will only commit on our local
       machine and will not affect what is present on GitHub. Think of
@@ -142,7 +142,7 @@ changed `A.txt`, `B.txt` and `C.txt`.
     to undo just the commit but keep all the edits you might have made
     to the file:
 
-    - Run `git reset HEAD~1`
+    - Run `git reset --soft HEAD~1`
     - This takes you back to how things were two steps ago i.e. files
       are staged but not committed.
     - (To undo this undo-ing, simply repeat the previous step.)

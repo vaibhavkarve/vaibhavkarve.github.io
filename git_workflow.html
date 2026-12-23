@@ -159,7 +159,7 @@ recorded history for the files at this point.”</li>
 <code>A.txt</code> after staging, you can always re-stage it by typing <code>git add A.txt</code>.</li>
 </ul></li>
 <li><p>Once all files have been staged, we are ready to commit our changes
-by running <code>git commit dumbidea</code>:</p>
+by running <code>git commit</code>:</p>
 <ul>
 <li>This is a local commit! This will only commit on our local
 machine and will not affect what is present on GitHub. Think of
@@ -175,7 +175,7 @@ depending on whether you wish to do a soft or hard undo).</li>
 to undo just the commit but keep all the edits you might have made
 to the file:</p>
 <ul>
-<li>Run <code>git reset HEAD~1</code></li>
+<li>Run <code>git reset --soft HEAD~1</code></li>
 <li>This takes you back to how things were two steps ago i.e. files
 are staged but not committed.</li>
 <li>(To undo this undo-ing, simply repeat the previous step.)</li>
