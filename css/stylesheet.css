@@ -163,7 +163,7 @@ dfn {
     font-style: italic;
 }
 mark {
-    background: #3f9f9f;
+    background: #2a7a7a;
     color: #fffff8;
 }
 code,
@@ -204,7 +204,7 @@ img {
 	max-height: 100%;
 }
 .figure p {
-	color: #657b83;
+	color: #586e75;
 	text-align: center;
 	font-size: 90%;
 	font-style: italic;
@@ -288,13 +288,13 @@ div.banner{
 	font-family: 'Quicksand', sans-serif;
     /* font-weight: bold; */
 	text-align: left;
-	color: #657b83;
+	color: #586e75;
 	padding-bottom: 1em;
 	margin-bottom: .5em;
 	border-bottom: 1px dashed #93a1a1;
 }
 #name{
-	color: #657b83;
+	color: #586e75;
 	text-decoration: none;
 	font-size: 30px;
 }
@@ -304,7 +304,7 @@ div.banner{
 /*   } */
 /* } */
 #name:hover {
-    color: #3f9f9f;
+    color: #2a7a7a;
 }
 p#subtitle{
 	font-size: 2em;
@@ -348,14 +348,14 @@ code {
 }
 a {
     text-decoration: none;
-    color: #b65793;
+    color: #a84a86;
 }
 a:visited {
-    color: #b65793;
+    color: #a84a86;
 }
 a:hover {
     text-decoration: underline;
-    color: #3f9f9f;
+    color: #2a7a7a;
 }
 h1,
 h2,
@@ -363,7 +363,7 @@ h3,
 h4,
 h5,
 h6 {
-    color: #657b83;
+    color: #586e75;
 }
 .title{
 	text-align: center;
@@ -372,7 +372,7 @@ h6 {
 }
 pre {
     background-color: #fdf6e3;
-    color: #657b83;
+    color: #586e75;
     border: 1pt solid #93a1a1;
     padding: 1em;
     box-shadow: 2pt 2pt 4pt #93a1a1;
@@ -411,7 +411,7 @@ h1, h3, h4, h5, h6, ul  {
 }
 .tag {
     background-color: #93a1a1;
-    color: #3f9f9f;
+    color: #2a7a7a;
     padding: 0 0.2em;
 }
 .org-ref-bib-h1,
@@ -442,15 +442,15 @@ h1, h3, h4, h5, h6, ul  {
 }
 
 #footer a {
-	color: #657b83;
+	color: #586e75;
 }
 
 #footer a:hover {
-	color: #3f9f9f;
+	color: #2a7a7a;
 }
 
 #license-note {
-	color: #657b83;
+	color: #586e75;
 	text-align: center;
 	font-size: 75%;
 	padding-top: 3em;
@@ -473,7 +473,7 @@ h1, h3, h4, h5, h6, ul  {
     -webkit-border-radius: 0.2em;
     -moz-border-radius: 0.2em;
     border-radius: 0.2em;
-    background-color: #2aa198;
+    background-color: #1f7a73;
 }
 .NEXT {
     -webkit-border-radius: 0.2em;

@@ -26,5 +26,6 @@ Laboratory's 2017 program. It was an offshoot of the much larger
 Below is a short video that visualizes the topology of traffic.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/xZFWk8LBXEE"
+title="Video: the topology of traffic"
 frameborder="0" allow="accelerometer; autoplay; clipboard-write;
 encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
