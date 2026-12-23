@@ -18,14 +18,14 @@ thesis_sink := "md/satisfiability/thesis.pdf"
 list:
 	@just --list
 
-# Locally update html files using markdown files as source.
+# Build the website in _site/ from the Markdown files.
 htmls:
 	./build.sh
 
 
-# Locally update the website and stage it for a commit
+# Copy in the latest pdf documents, build the website and stage the sources for a commit
 website: pdfs htmls
-	git add md *.pdf */*.pdf *.html */*.html css img
+	git add md
 	# To update the website, please git commit and push manually.
 
 # Locally update all the pdf documents linked on the website.
@@ -45,4 +45,4 @@ leandocs:
 
 # Preview the website at http://localhost:8000
 serve: htmls
-	python3 -m http.server 8000
+	python3 -m http.server --directory _site 8000

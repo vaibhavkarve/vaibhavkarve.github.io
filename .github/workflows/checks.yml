@@ -34,70 +34,37 @@ jobs:
       - name: CSS
         if: always()
         run: npm run lint:css
-      - name: HTML
-        if: always()
-        run: npm run lint:html
 
   build:
     name: Build
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
-    env:
-      PANDOC_VERSION: "3.9"
-    outputs:
-      publish: ${{ steps.pages.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
-      - name: Install Pandoc
-        run: |
-          curl -fsSL --retry 3 -o /tmp/pandoc.deb \
-            "https://github.com/jgm/pandoc/releases/download/$PANDOC_VERSION/pandoc-$PANDOC_VERSION-1-amd64.deb"
-          sudo dpkg -i /tmp/pandoc.deb
-      - run: ./build.sh
-      - name: Check that the committed HTML is up to date
-        run: |
-          git add --all
-          if ! git diff --cached --stat --exit-code; then
-            echo "::error::The generated files differ from the committed ones. Run 'just htmls' and commit the result."
-            git diff --cached
-            exit 1
-          fi
-      # Publishing starts once Settings > Pages > Source is "GitHub Actions".
-      # Until then, GitHub publishes the files committed to master by itself.
-      - name: See whether this run publishes the site
-        id: pages
-        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
-          echo "Pages source: $source"
-          if [ "$source" = workflow ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Put the site together
-        if: steps.pages.outputs.publish == 'true'
-        run: |
-          ./build.sh _site
-          cp -R igl2020-docs _site/
+      - uses: ./.github/actions/build
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: HTML
+        run: npm run lint:html
+      - name: Internal links
+        if: always()
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --include-fragments --no-progress --no-ignore --root-dir ${{ github.workspace }}/_site _site
+      # Kept out of the build, because the checks above do not cover these docs.
+      - name: Add the Lean docs
+        run: cp -R igl2020-docs _site/
       - uses: actions/upload-pages-artifact@v5
-        if: steps.pages.outputs.publish == 'true'
+        if: github.ref == 'refs/heads/master'
         with:
           path: _site
 
-  links:
-    name: Internal links
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
-        with:
-          args: --offline --include-fragments --no-progress --root-dir ${{ github.workspace }} .
-
   publish:
     name: Publish
-    needs: [lint, build, links]
-    if: needs.build.outputs.publish == 'true'
+    needs: [lint, build]
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       pages: write
