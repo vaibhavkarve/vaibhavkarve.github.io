@@ -201,7 +201,7 @@ In practice, both methods are used in conjunction.
 
 If polyhedron associated with formulation $A$ strictly contains the
 polyhedron associated with formulation $B$, then we say that formulation
-$A$ is stronger and $B$ is weaker.
+$B$ is stronger and $A$ is weaker.
 
 - Strong formulations have constraints close to the integral points in the
   feasible region, i.e. they have no gaps between integer points and
