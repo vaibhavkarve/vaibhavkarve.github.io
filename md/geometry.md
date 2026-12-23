@@ -25,7 +25,7 @@ An *affine space* is:
    \overrightarrow{AC} + \overrightarrow{CB}$. This is essentially the law of vector
   addition.
 
-$\Theta$ identifies vectors in $E$ with orderd pairs of points in
+$\Theta$ identifies vectors in $E$ with ordered pairs of points in
 the affine space $\mathcal{E}$.
 
 Dimension of $\mathcal{E}$ is the dimension of $E$.
@@ -110,8 +110,8 @@ is convex.
 ### Thales' theorem
 
 This theorem states that projections are affine
-maps. Equivalently, any transversal cutting accross three fixed
-parallel lines will have "segements" cut by the parallel lines
+maps. Equivalently, any transversal cutting across three fixed
+parallel lines will have "segments" cut by the parallel lines
 in a fixed ratio.
 
 ### Others
@@ -122,6 +122,6 @@ Other notable (classical) geometry theorems include:
 - Desargues' theorem
 - Menelaüs' theorem
 - Ceva's theorem
-- (not so clasiscal) The fundamental theorem of affine geometry
+- (not so classical) The fundamental theorem of affine geometry
 
 # [TODO]{.todo .TODO} Euclidean geometry, generalities

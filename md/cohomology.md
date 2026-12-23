@@ -12,14 +12,14 @@ Context
 
 # Categories
 
-Let $A$ be a ring. Category $Mod_A$ is the catergory with objects being
-left $A$-modules and morphims are $A$-linear maps.
+Let $A$ be a ring. Category $Mod_A$ is the category with objects being
+left $A$-modules and morphisms are $A$-linear maps.
 
 [Example of functor]{.underline}: π₀ : Top → Set is the functor that gives the
 connected components of a topological space X. It sends X ↦ X/\~ where
 x\~y iff ∃ a path from x to y.
 
-[Natural transformations]{.underline}: Let C and D be to categories. Let F : C → D
+[Natural transformations]{.underline}: Let C and D be two categories. Let F : C → D
 be a functor. Let G : D → C be another functor. Then a *natural
 transformation* is a map α : F → G such that for every f : x ↦ y,
 

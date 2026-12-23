@@ -110,7 +110,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><a href="#call-signatures-for-functions" id="toc-call-signatures-for-functions"><span class="toc-section-number">4.1</span> Call signatures for functions</a></li>
 <li><a href="#callable" id="toc-callable"><span class="toc-section-number">4.2</span> Callable</a></li>
 <li><a href="#map-reduce-filter" id="toc-map-reduce-filter"><span class="toc-section-number">4.3</span> Map, reduce, filter</a></li>
-<li><a href="#polymosphism-via-single-dispatch-a.k.a.-overloaded-functions" id="toc-polymosphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="toc-section-number">4.4</span> Polymosphism via single-dispatch a.k.a. overloaded functions</a></li>
+<li><a href="#polymorphism-via-single-dispatch-a.k.a.-overloaded-functions" id="toc-polymorphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="toc-section-number">4.4</span> Polymorphism via single-dispatch a.k.a. overloaded functions</a></li>
 </ul></li>
 <li><a href="#todo-other-special-types" id="toc-todo-other-special-types"><span class="toc-section-number">5</span> <span class="todo TODO">TODO</span> Other special types</a>
 <ul>
@@ -157,7 +157,7 @@ code.</li>
 <p>Using type hints is optional. But I have found it to be an extremely useful
 feature. I frequently find myself wishing for more features in the typing module
 – not less.</p>
-<p>These are just my notes on Python’s type thoery. Do not use it as a fool-proof
+<p>These are just my notes on Python’s type theory. Do not use it as a fool-proof
 reference. For proper documentation, one can refer to <a href="https://docs.python.org/3/library/typing.html">typing module docs</a> or PEP 483.</p>
 <h3 data-number="1.2" id="types-vs-types"><span class="header-section-number">1.2</span> Types vs Types</h3>
 <p>There are two meanings for types in python now. One is the type of an object
@@ -171,7 +171,7 @@ an object in these notes.</p>
 understand is that <em>every</em> python object has a type, whether we specify it
 explicitly or not.</p>
 <h2 data-number="2" id="types-that-are-built-in-in-python"><span class="header-section-number">2</span> Types that are built-in in python</h2>
-<p>Python comes with some buil-in types.</p>
+<p>Python comes with some built-in types.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>a: <span class="bu">int</span>   <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b: <span class="bu">float</span> <span class="op">=</span> <span class="fl">1.0</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>c: <span class="bu">str</span>   <span class="op">=</span> <span class="st">&#39;one&#39;</span></span>
@@ -231,7 +231,7 @@ can have:</p>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>safe_log(<span class="op">-</span><span class="dv">5</span>)  <span class="co"># Fails in typechecking as well as in runtime</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>safe_log(<span class="dv">5</span>)   <span class="co"># Fails in typechecking only. Computes correctly at runtime.</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="op">-</span><span class="dv">5</span>))  <span class="co"># Passes typecking. Raises ValueError and meaningful error message at runtime.</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="op">-</span><span class="dv">5</span>))  <span class="co"># Passes typechecking. Raises ValueError and meaningful error message at runtime.</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="dv">5</span>))   <span class="co"># Passes typechecking. Computes correctly at runtime.</span></span></code></pre></div>
 <h3 data-number="2.3" id="type-coercion"><span class="header-section-number">2.3</span> Type coercion</h3>
 <p>Type coercion refers to the process by which the typechecker
@@ -283,10 +283,10 @@ about subtypes in the later sections).</p>
 <p><code>Any</code> is the precise reason why type hints are optional in
 python. When the type-checker can’t figure out the type of a
 variable on its own (and when no type hints are provided by the
-user), python simply defaults to usign <code>Any</code> as the variable’s type.</p>
+user), python simply defaults to using <code>Any</code> as the variable’s type.</p>
 <h3 data-number="3.3" id="optional-and-union"><span class="header-section-number">3.3</span> Optional and Union</h3>
 <p><code>Union</code> represents what in type-theory jargon are called sum-types.</p>
-<p>One freqently needs the union of a given type with
+<p>One frequently needs the union of a given type with
 <code>None</code>. Python’s <code>typing</code> module therefore comes with the handy
 <code>Optional</code> type-constructor. The following code block illustrates
 the use of both of these.</p>
@@ -334,7 +334,7 @@ exceptions and errors are inherited from the base class <code>Exception</code>.
 <h3 data-number="4.1" id="call-signatures-for-functions"><span class="header-section-number">4.1</span> Call signatures for functions</h3>
 <h3 data-number="4.2" id="callable"><span class="header-section-number">4.2</span> Callable</h3>
 <h3 data-number="4.3" id="map-reduce-filter"><span class="header-section-number">4.3</span> Map, reduce, filter</h3>
-<h3 data-number="4.4" id="polymosphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="header-section-number">4.4</span> Polymosphism via single-dispatch a.k.a. overloaded functions</h3>
+<h3 data-number="4.4" id="polymorphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="header-section-number">4.4</span> Polymorphism via single-dispatch a.k.a. overloaded functions</h3>
 <h2 data-number="5" id="todo-other-special-types"><span class="header-section-number">5</span> <span class="todo TODO">TODO</span> Other special types</h2>
 <h3 data-number="5.1" id="literal"><span class="header-section-number">5.1</span> Literal</h3>
 <h3 data-number="5.2" id="final"><span class="header-section-number">5.2</span> Final</h3>

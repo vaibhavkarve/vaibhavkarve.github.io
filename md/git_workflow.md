@@ -75,7 +75,7 @@ Always start by running the command `git fetch`.
     - Run the command `git branch dumbidea` to create a branch called
       `dumbidea`. (Use a more descriptive name though).
     - To check if this worked, run `git branch` to create a list of
-      branches with an asterix next to the branch you are currently
+      branches with an asterisk next to the branch you are currently
       on.
     - Note that the default branch is called `master`.
     - (You can undo this step by running `git branch -d dumbidea`. This
@@ -135,7 +135,7 @@ changed `A.txt`, `B.txt` and `C.txt`.
     - You will be prompted with a message window where you should type
       out your commit message in as meaningful a way as possible.
     - Check that your commit was successful by running `git status`. You should now see a message that says `your branch is 1 commit ahead of origin/master`.
-    - (If you wish to undo this commit, look at the next to steps
+    - (If you wish to undo this commit, look at the next two steps
       depending on whether you wish to do a soft or hard undo).
 
 3.  If you decide that you committed the file too soon and would like
@@ -180,7 +180,7 @@ branch.
 ## Merge
 
 1.  Once you are completely confident that `dumbidea` is actually
-    not-so-dumb-afterall, you can decide to merge it into the `master`
+    not so dumb after all, you can decide to merge it into the `master`
     branch.
 
     - Switch to master branch by running `git checkout master`.
@@ -207,7 +207,7 @@ branch.
 
       - Replace the block of text specified above with either the
         version in `master` branch, the version in `dumbidea` branch,
-        or a mixure of both versions.
+        or a mixture of both versions.
       - Make sure to completely remove the `<<<<<<<`, `=======` and `>>>>>>>`
         lines.
       - After resolving each section in each conflicted file, run `git add` on each file to mark it as resolved and to stage it.

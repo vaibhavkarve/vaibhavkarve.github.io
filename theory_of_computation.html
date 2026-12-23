@@ -98,7 +98,7 @@ P(Q) is not going to be an issue.
 <h2 data-number="2" id="regular-expressions"><span class="header-section-number">2</span> Regular expressions</h2>
 <p>They are another way to represent a regular language. ∅ is the
 language that contains no symbols. ε is the language that only
-contains the empty string. These are to different languages and are
+contains the empty string. These are two different languages and are
 accepted by two different DFAs.</p>
 <p>Regular expression can contain:</p>
 <ol type="1">
@@ -149,11 +149,11 @@ halting is what determines the decidability of a problem.</p>
 <li>δ : Q × Γ → Q × Γ × {L, R} is the transition function</li>
 <li>q₀ ∈ Q is initial state</li>
 <li>q<sub>accept</sub> ∈ Q is accept state</li>
-<li>q<sub>reject</sub> ∈ Q is accept state. q<sub>accept</sub> ≠ q<sub>reject</sub>.</li>
+<li>q<sub>reject</sub> ∈ Q is reject state. q<sub>accept</sub> ≠ q<sub>reject</sub>.</li>
 </ul>
 <ol type="1">
 <li>If a string ends run in q<sub>accept</sub>, then TM accepts string.</li>
-<li>If no run halts then, the TM neither accepts not rejects.</li>
+<li>If no run halts then, the TM neither accepts nor rejects.</li>
 <li>If all runs that halt end in a q<sub>reject</sub>, then string is rejected.</li>
 </ol>
 <p>Note that Q, Σ, Γ all should be <strong>finite</strong> sets.</p>
@@ -180,7 +180,7 @@ all w ∈ Σ*,</p>
 </ul>
 <p>Decidability is equivalent for deterministic and non-deterministic
 TMs. But the complexity questions are not equivalent.</p>
-<p>Not all languages that <u>Turing-recongnizable</u> are decidable.</p>
+<p>Not all languages that <u>Turing-recognizable</u> are decidable.</p>
 <h2 data-number="5" id="halting-problem"><span class="header-section-number">5</span> Halting problem</h2>
 <dl>
 <dt>Halting problem</dt>

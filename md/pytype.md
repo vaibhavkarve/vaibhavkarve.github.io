@@ -29,7 +29,7 @@ Using type hints is optional. But I have found it to be an extremely useful
 feature. I frequently find myself wishing for more features in the typing module
 -- not less.
 
-These are just my notes on Python's type thoery. Do not use it as a fool-proof
+These are just my notes on Python's type theory. Do not use it as a fool-proof
 reference. For proper documentation, one can refer to [typing module docs](https://docs.python.org/3/library/typing.html) or PEP 483.
 
 ## Types vs Types
@@ -50,7 +50,7 @@ explicitly or not.
 
 # Types that are built-in in python
 
-Python comes with some buil-in types.
+Python comes with some built-in types.
 
 ``` python
 a: int   = 1
@@ -131,7 +131,7 @@ def safe_log(p: PositiveInt) -> float:
 safe_log(-5)  # Fails in typechecking as well as in runtime
 safe_log(5)   # Fails in typechecking only. Computes correctly at runtime.
 
-safe_log(make_positive_int(-5))  # Passes typecking. Raises ValueError and meaningful error message at runtime.
+safe_log(make_positive_int(-5))  # Passes typechecking. Raises ValueError and meaningful error message at runtime.
 safe_log(make_positive_int(5))   # Passes typechecking. Computes correctly at runtime.
 ```
 
@@ -201,13 +201,13 @@ about subtypes in the later sections).
 `Any` is the precise reason why type hints are optional in
 python. When the type-checker can't figure out the type of a
 variable on its own (and when no type hints are provided by the
-user), python simply defaults to usign `Any` as the variable's type.
+user), python simply defaults to using `Any` as the variable's type.
 
 ## Optional and Union
 
 `Union` represents what in type-theory jargon are called sum-types.
 
-One freqently needs the union of a given type with
+One frequently needs the union of a given type with
 `None`. Python's `typing` module therefore comes with the handy
 `Optional` type-constructor. The following code block illustrates
 the use of both of these.
@@ -269,7 +269,7 @@ print(madeup_example(5))
 
 ## Map, reduce, filter
 
-## Polymosphism via single-dispatch a.k.a. overloaded functions
+## Polymorphism via single-dispatch a.k.a. overloaded functions
 
 # [TODO]{.todo .TODO} Other special types
 
