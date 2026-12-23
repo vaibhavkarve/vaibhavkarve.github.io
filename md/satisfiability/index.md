@@ -6,7 +6,7 @@ toc-depth: 1
 
 This is the subject of my PhD research --- a novel graph decision problem.
 
-Dissertation summary (work in progress)
+Dissertation summary (2020)
 :   [pdf](../dissertation_summary.pdf)
 
 2sat result publication
@@ -94,8 +94,8 @@ Cnfs, graphs, hypergraphs, and multi-hypergraphs. The package implements
 local graph-rewriting, graph-satchecking, calculation of graph
 disjunctions, as well as checking of new reduction rules.
 
-This package is written in Python v3.9, and is publicly available under an
-the GNU-GPL-v3.0 license. It is set to be released on the [Python Packaging Index](https://pypi.org/) as an open-source scientific package written in the literate
+This package needs Python 3.11.5 or newer, and is publicly available on GitHub under
+the GNU-GPL-v3.0 license. It is an open-source scientific package written in the literate
 programming style. We specifically chose to write this package as a
 literate program, despite the verbosity of this style, with the goal to
 create reproducible computational research and ensure that all the
