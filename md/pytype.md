@@ -98,7 +98,7 @@ PositiveInt = NewType('PositiveInt', int)  # This is the same as declaring Posit
 def make_positive_int(a: int) -> PositiveInt:
     if a > 0:
         return PositiveInt(a)
-    raise ValueError, 'arg was not positive.'
+    raise ValueError('arg was not positive.')
 ```
 
 ## Why use `NewType`?
@@ -125,8 +125,8 @@ can have:
 # define a new type
 from math import log
 
-def safe_logarithm(p: PositiveInt) -> float:
-    return math.log(p)
+def safe_log(p: PositiveInt) -> float:
+    return log(p)
 
 safe_log(-5)  # Fails in typechecking as well as in runtime
 safe_log(5)   # Fails in typechecking only. Computes correctly at runtime.
@@ -220,7 +220,7 @@ a: List[Union[int, str]] = [1, 2, 'a', 3, 'b']
 def unsafe_division(a: int, b: int) -> Union[float, Exception]:
    """Divide in an unsafe manner."""
    if not b:
-       raise ValueError, 'Field axioms do not allow this.'
+       raise ValueError('Field axioms do not allow this.')
    return a/b
 
 def optional_division(a: int, b: int) -> Optional[float]:
