@@ -14,13 +14,22 @@
 pre { overflow: auto; margin: 1.2em; }
 pre > code { font-size: 100%; padding: 0; }
 div.sourceCode { overflow: visible; margin: 0; }
-pre.sourceCode { margin: 1.2em; }
+pre.sourceCode { margin: 1.2em; overflow: auto; }
 
 /* Tables: lines above, below and under the header row */
 table { border-collapse: collapse; border-top: 2px solid gray; border-bottom: 2px solid gray; }
 thead { border-bottom: 1px solid gray; }
 td, th { vertical-align: top; padding: 6px; }
 th { text-align: center; }
+
+.table-wrapper { max-width: 100%; overflow-x: auto; }
+
+/* Narrow screens: long links break, and wide videos and formulas fit or scroll */
+a, :not(pre) > code { overflow-wrap: anywhere; }
+td a, td code { overflow-wrap: normal; } /* tables scroll instead */
+iframe { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
+iframe.kmsembed { aspect-ratio: 640 / 394; }
+mjx-container[display="true"] { overflow: auto hidden; }
 
 /* Lists */
 li > p:only-child { margin: 0; }
