@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>$pagetitle$</title>
+<meta name="author" content="Vaibhav Karve" />
+<meta name="generator" content="pandoc" />
+$if(highlighting-css)$
+<style>
+$highlighting-css$
+</style>
+$endif$
+<link rel="stylesheet" type="text/css" href="$root$css/page.css" />
+<link rel="stylesheet" type="text/css" href="$root$css/stylesheet.css" />
+$if(math)$
+$math$
+$endif$
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">$title$
+$if(subtitle)$
+<br />
+<span class="subtitle">$subtitle$</span>
+$endif$
+$if(home)$
+<br />
+<span class="subtitle"><a href="$root$index.html">Home</a></span>
+$endif$
+</h1>
+$if(toc)$
+<nav id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+$table-of-contents$
+</nav>
+$endif$
+$body$
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: <a href="$root$index.html">Vaibhav Karve</a></p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

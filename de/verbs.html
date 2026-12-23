@@ -1,726 +1,412 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<!-- 2024-02-04 Sun 21:01 -->
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>German Verbs</title>
-<meta name="author" content="[[file:../index.html][Vaibhav Karve]]" />
-<meta name="generator" content="Org Mode" />
+<meta name="author" content="Vaibhav Karve" />
+<meta name="generator" content="pandoc" />
 <style>
-  #content { max-width: 60em; margin: auto; }
-  .title  { text-align: center;
-             margin-bottom: .2em; }
-  .subtitle { text-align: center;
-              font-size: medium;
-              font-weight: bold;
-              margin-top:0; }
-  .todo   { font-family: monospace; color: red; }
-  .done   { font-family: monospace; color: green; }
-  .priority { font-family: monospace; color: orange; }
-  .tag    { background-color: #eee; font-family: monospace;
-            padding: 2px; font-size: 80%; font-weight: normal; }
-  .timestamp { color: #bebebe; }
-  .timestamp-kwd { color: #5f9ea0; }
-  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
-  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
-  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
-  .underline { text-decoration: underline; }
-  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
-  p.verse { margin-left: 3%; }
-  pre {
-    border: 1px solid #e6e6e6;
-    border-radius: 3px;
-    background-color: #f2f2f2;
-    padding: 8pt;
-    font-family: monospace;
-    overflow: auto;
-    margin: 1.2em;
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
   }
-  pre.src {
-    position: relative;
-    overflow: auto;
-  }
-  pre.src:before {
-    display: none;
-    position: absolute;
-    top: -8px;
-    right: 12px;
-    padding: 3px;
-    color: #555;
-    background-color: #f2f2f299;
-  }
-  pre.src:hover:before { display: inline; margin-top: 14px;}
-  /* Languages per Org manual */
-  pre.src-asymptote:before { content: 'Asymptote'; }
-  pre.src-awk:before { content: 'Awk'; }
-  pre.src-authinfo::before { content: 'Authinfo'; }
-  pre.src-C:before { content: 'C'; }
-  /* pre.src-C++ doesn't work in CSS */
-  pre.src-clojure:before { content: 'Clojure'; }
-  pre.src-css:before { content: 'CSS'; }
-  pre.src-D:before { content: 'D'; }
-  pre.src-ditaa:before { content: 'ditaa'; }
-  pre.src-dot:before { content: 'Graphviz'; }
-  pre.src-calc:before { content: 'Emacs Calc'; }
-  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
-  pre.src-fortran:before { content: 'Fortran'; }
-  pre.src-gnuplot:before { content: 'gnuplot'; }
-  pre.src-haskell:before { content: 'Haskell'; }
-  pre.src-hledger:before { content: 'hledger'; }
-  pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
-  pre.src-latex:before { content: 'LaTeX'; }
-  pre.src-ledger:before { content: 'Ledger'; }
-  pre.src-lisp:before { content: 'Lisp'; }
-  pre.src-lilypond:before { content: 'Lilypond'; }
-  pre.src-lua:before { content: 'Lua'; }
-  pre.src-matlab:before { content: 'MATLAB'; }
-  pre.src-mscgen:before { content: 'Mscgen'; }
-  pre.src-ocaml:before { content: 'Objective Caml'; }
-  pre.src-octave:before { content: 'Octave'; }
-  pre.src-org:before { content: 'Org mode'; }
-  pre.src-oz:before { content: 'OZ'; }
-  pre.src-plantuml:before { content: 'Plantuml'; }
-  pre.src-processing:before { content: 'Processing.js'; }
-  pre.src-python:before { content: 'Python'; }
-  pre.src-R:before { content: 'R'; }
-  pre.src-ruby:before { content: 'Ruby'; }
-  pre.src-sass:before { content: 'Sass'; }
-  pre.src-scheme:before { content: 'Scheme'; }
-  pre.src-screen:before { content: 'Gnu Screen'; }
-  pre.src-sed:before { content: 'Sed'; }
-  pre.src-sh:before { content: 'shell'; }
-  pre.src-sql:before { content: 'SQL'; }
-  pre.src-sqlite:before { content: 'SQLite'; }
-  /* additional languages in org.el's org-babel-load-languages alist */
-  pre.src-forth:before { content: 'Forth'; }
-  pre.src-io:before { content: 'IO'; }
-  pre.src-J:before { content: 'J'; }
-  pre.src-makefile:before { content: 'Makefile'; }
-  pre.src-maxima:before { content: 'Maxima'; }
-  pre.src-perl:before { content: 'Perl'; }
-  pre.src-picolisp:before { content: 'Pico Lisp'; }
-  pre.src-scala:before { content: 'Scala'; }
-  pre.src-shell:before { content: 'Shell Script'; }
-  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
-  /* additional language identifiers per "defun org-babel-execute"
-       in ob-*.el */
-  pre.src-cpp:before  { content: 'C++'; }
-  pre.src-abc:before  { content: 'ABC'; }
-  pre.src-coq:before  { content: 'Coq'; }
-  pre.src-groovy:before  { content: 'Groovy'; }
-  /* additional language identifiers from org-babel-shell-names in
-     ob-shell.el: ob-shell is the only babel language using a lambda to put
-     the execution function name together. */
-  pre.src-bash:before  { content: 'bash'; }
-  pre.src-csh:before  { content: 'csh'; }
-  pre.src-ash:before  { content: 'ash'; }
-  pre.src-dash:before  { content: 'dash'; }
-  pre.src-ksh:before  { content: 'ksh'; }
-  pre.src-mksh:before  { content: 'mksh'; }
-  pre.src-posh:before  { content: 'posh'; }
-  /* Additional Emacs modes also supported by the LaTeX listings package */
-  pre.src-ada:before { content: 'Ada'; }
-  pre.src-asm:before { content: 'Assembler'; }
-  pre.src-caml:before { content: 'Caml'; }
-  pre.src-delphi:before { content: 'Delphi'; }
-  pre.src-html:before { content: 'HTML'; }
-  pre.src-idl:before { content: 'IDL'; }
-  pre.src-mercury:before { content: 'Mercury'; }
-  pre.src-metapost:before { content: 'MetaPost'; }
-  pre.src-modula-2:before { content: 'Modula-2'; }
-  pre.src-pascal:before { content: 'Pascal'; }
-  pre.src-ps:before { content: 'PostScript'; }
-  pre.src-prolog:before { content: 'Prolog'; }
-  pre.src-simula:before { content: 'Simula'; }
-  pre.src-tcl:before { content: 'tcl'; }
-  pre.src-tex:before { content: 'TeX'; }
-  pre.src-plain-tex:before { content: 'Plain TeX'; }
-  pre.src-verilog:before { content: 'Verilog'; }
-  pre.src-vhdl:before { content: 'VHDL'; }
-  pre.src-xml:before { content: 'XML'; }
-  pre.src-nxml:before { content: 'XML'; }
-  /* add a generic configuration mode; LaTeX export needs an additional
-     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
-  pre.src-conf:before { content: 'Configuration File'; }
-
-  table { border-collapse:collapse; }
-  caption.t-above { caption-side: top; }
-  caption.t-bottom { caption-side: bottom; }
-  td, th { vertical-align:top;  }
-  th.org-right  { text-align: center;  }
-  th.org-left   { text-align: center;   }
-  th.org-center { text-align: center; }
-  td.org-right  { text-align: right;  }
-  td.org-left   { text-align: left;   }
-  td.org-center { text-align: center; }
-  dt { font-weight: bold; }
-  .footpara { display: inline; }
-  .footdef  { margin-bottom: 1em; }
-  .figure { padding: 1em; }
-  .figure p { text-align: center; }
-  .equation-container {
-    display: table;
-    text-align: center;
-    width: 100%;
-  }
-  .equation {
-    vertical-align: middle;
-  }
-  .equation-label {
-    display: table-cell;
-    text-align: right;
-    vertical-align: middle;
-  }
-  .inlinetask {
-    padding: 10px;
-    border: 2px solid gray;
-    margin: 10px;
-    background: #ffffcc;
-  }
-  #org-div-home-and-up
-   { text-align: right; font-size: 70%; white-space: nowrap; }
-  textarea { overflow-x: auto; }
-  .linenr { font-size: smaller }
-  .code-highlighted { background-color: #ffff00; }
-  .org-info-js_info-navigation { border-style: none; }
-  #org-info-js_console-label
-    { font-size: 10px; font-weight: bold; white-space: nowrap; }
-  .org-info-js_search-highlight
-    { background-color: #ffff00; color: #000000; font-weight: bold; }
-  .org-svg { }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
 </style>
+<link rel="stylesheet" type="text/css" href="../css/page.css" />
 <link rel="stylesheet" type="text/css" href="../css/stylesheet.css" />
 </head>
 <body>
 <div id="content" class="content">
 <h1 class="title">German Verbs
 <br />
-<span class="subtitle"><a href="index.html">Home</a></span>
+<span class="subtitle"><a href="../index.html">Home</a></span>
 </h1>
-<div id="table-of-contents" role="doc-toc">
+<nav id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
-<div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgbfab94f">1. In emacs</a></li>
-<li><a href="#orgdbc4ac3">2. German has only 1 present tense</a></li>
-<li><a href="#orgdb7b978">3. Present tense</a>
+<li><a href="#in-emacs" id="toc-in-emacs"><span class="toc-section-number">1</span> In emacs</a></li>
+<li><a href="#german-has-only-1-present-tense" id="toc-german-has-only-1-present-tense"><span class="toc-section-number">2</span> German has only 1 present tense</a></li>
+<li><a href="#present-tense" id="toc-present-tense"><span class="toc-section-number">3</span> Present tense</a>
 <ul>
-<li><a href="#org88b9362">3.1. Usually</a></li>
-<li><a href="#org21bbba9">3.2. To be = <i>sein</i> (irregular verb)</a></li>
-<li><a href="#org805d06a">3.3. To have = <i>haben</i> (irregular verb)</a></li>
-<li><a href="#orgbe0db6e">3.4. Regular verb examples</a></li>
+<li><a href="#usually" id="toc-usually"><span class="toc-section-number">3.1</span> Usually</a></li>
+<li><a href="#to-be-sein-irregular-verb" id="toc-to-be-sein-irregular-verb"><span class="toc-section-number">3.2</span> To be = <em>sein</em> (irregular verb)</a></li>
+<li><a href="#to-have-haben-irregular-verb" id="toc-to-have-haben-irregular-verb"><span class="toc-section-number">3.3</span> To have = <em>haben</em> (irregular verb)</a></li>
+<li><a href="#regular-verb-examples" id="toc-regular-verb-examples"><span class="toc-section-number">3.4</span> Regular verb examples</a></li>
+</ul></li>
 </ul>
-</li>
-</ul>
-</div>
-</div>
-
-<div id="outline-container-orgbfab94f" class="outline-2">
-<h2 id="orgbfab94f"><span class="section-number-2">1.</span> In emacs</h2>
-<div class="outline-text-2" id="text-1">
-<p>
-to input German, use
-</p>
-<div class="org-src-container">
-<pre class="src src-emacs-lisp">(set-input-method "german-postfix")
-</pre>
-</div>
-<p>
-Results in the following key sequences:
-</p>
-<p class="verse">
-ae  → ä<br />
+</nav>
+<h2 data-number="1" id="in-emacs"><span class="header-section-number">1</span> In emacs</h2>
+<p>to input German, use</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>(set-input-method <span class="st">&quot;german-postfix&quot;</span>)</span></code></pre></div>
+<p>Results in the following key sequences:</p>
+<div class="line-block">ae → ä<br />
 aee → ae<br />
-oe  → ö<br />
+oe → ö<br />
 oee → oe<br />
-ue  → ü (not after a/e/q)<br />
+ue → ü (not after a/e/q)<br />
 uee → ue<br />
-sz  → ß<br />
+sz → ß<br />
 szz → sz<br />
-E= → €<br />
-</p>
-</div>
-</div>
-
-
-<div id="outline-container-orgdbc4ac3" class="outline-2">
-<h2 id="orgdbc4ac3"><span class="section-number-2">2.</span> German has only 1 present tense</h2>
-<div class="outline-text-2" id="text-2">
-<p>
-<i>ich sage</i> is equivalent to all 3 of these English forms &#x2013;
-</p>
-<ul class="org-ul">
+E= → €</div>
+<h2 data-number="2" id="german-has-only-1-present-tense"><span class="header-section-number">2</span> German has only 1 present tense</h2>
+<p><em>ich sage</em> is equivalent to all 3 of these English forms –</p>
+<ul>
 <li>I say</li>
 <li>I am saying</li>
 <li>I do say</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-orgdb7b978" class="outline-2">
-<h2 id="orgdb7b978"><span class="section-number-2">3.</span> Present tense</h2>
-<div class="outline-text-2" id="text-3">
-</div>
-<div id="outline-container-org88b9362" class="outline-3">
-<h3 id="org88b9362"><span class="section-number-3">3.1.</span> Usually</h3>
-<div class="outline-text-3" id="text-3-1">
-<ul class="org-ul">
-<li>Drop the <b>-en</b> or <b>-n</b> from the infinitive (root verb)</li>
-<li>Then add the personal endings <b>-e</b>, <b>-(e)st</b>, <b>(e)t</b>, <b>–en</b>, <b>-(e)t</b>, <b>–en</b>) to the
+<h2 data-number="3" id="present-tense"><span class="header-section-number">3</span> Present tense</h2>
+<h3 data-number="3.1" id="usually"><span class="header-section-number">3.1</span> Usually</h3>
+<ul>
+<li>Drop the <strong>-en</strong> or <strong>-n</strong> from the infinitive (root verb)</li>
+<li>Then add the personal endings <strong>-e</strong>, <strong>-(e)st</strong>, <strong>(e)t</strong>, <strong>–en</strong>, <strong>-(e)t</strong>, <strong>–en</strong>) to the
 remaining infinitive stem.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org21bbba9" class="outline-3">
-<h3 id="org21bbba9"><span class="section-number-3">3.2.</span> To be = <i>sein</i> (irregular verb)</h3>
-<div class="outline-text-3" id="text-3-2">
-<p>
-The verb <i>sein</i>'s table is irregular. Commonly used, so just memorize it.
-</p>
-
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
+<h3 data-number="3.2" id="to-be-sein-irregular-verb"><span class="header-section-number">3.2</span> To be = <em>sein</em> (irregular verb)</h3>
+<p>The verb <em>sein</em>’s table is irregular. Commonly used, so just memorize it.</p>
+<table>
 <thead>
 <tr>
-<th scope="col" class="org-left">Person</th>
-<th scope="col" class="org-left">English (Singular)</th>
-<th scope="col" class="org-left">English (Plural)</th>
-<th scope="col" class="org-left">German (Singular)</th>
-<th scope="col" class="org-left">German (Plural)</th>
+<th>Person</th>
+<th>English (Singular)</th>
+<th>English (Plural)</th>
+<th>German (Singular)</th>
+<th>German (Plural)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="org-left">1st person</td>
-<td class="org-left">I am</td>
-<td class="org-left">We are</td>
-<td class="org-left"><i>ich bin</i></td>
-<td class="org-left"><i>wir sind</i></td>
+<td>1st person</td>
+<td>I am</td>
+<td>We are</td>
+<td><em>ich bin</em></td>
+<td><em>wir sind</em></td>
 </tr>
-
 <tr>
-<td class="org-left">2nd person</td>
-<td class="org-left">You are</td>
-<td class="org-left">You are</td>
-<td class="org-left"><i>du bist</i></td>
-<td class="org-left"><i>ihr seid</i></td>
+<td>2nd person</td>
+<td>You are</td>
+<td>You are</td>
+<td><em>du bist</em></td>
+<td><em>ihr seid</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd person</td>
-<td class="org-left">He/She/It is</td>
-<td class="org-left">They are</td>
-<td class="org-left"><i>er/sie/es ist</i></td>
-<td class="org-left"><i>sie sind</i></td>
+<td>3rd person</td>
+<td>He/She/It is</td>
+<td>They are</td>
+<td><em>er/sie/es ist</em></td>
+<td><em>sie sind</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd person &amp; Polite</td>
-<td class="org-left">He/She/It is</td>
-<td class="org-left">They are</td>
-<td class="org-left"><i>Sie sind</i></td>
-<td class="org-left"><i>Sie sind</i></td>
+<td>3rd person &amp; Polite</td>
+<td>He/She/It is</td>
+<td>They are</td>
+<td><em>Sie sind</em></td>
+<td><em>Sie sind</em></td>
 </tr>
 </tbody>
 </table>
-</div>
-</div>
-
-<div id="outline-container-org805d06a" class="outline-3">
-<h3 id="org805d06a"><span class="section-number-3">3.3.</span> To have = <i>haben</i> (irregular verb)</h3>
-<div class="outline-text-3" id="text-3-3">
-<p>
-This verb is also irregular. Commonly used, so just memorize it.
-</p>
-
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
+<h3 data-number="3.3" id="to-have-haben-irregular-verb"><span class="header-section-number">3.3</span> To have = <em>haben</em> (irregular verb)</h3>
+<p>This verb is also irregular. Commonly used, so just memorize it.</p>
+<table>
 <thead>
 <tr>
-<th scope="col" class="org-left">Person</th>
-<th scope="col" class="org-left">English (Singular)</th>
-<th scope="col" class="org-left">English (Plural)</th>
-<th scope="col" class="org-left">German (Singular)</th>
-<th scope="col" class="org-left">German (Plural)</th>
+<th>Person</th>
+<th>English (Singular)</th>
+<th>English (Plural)</th>
+<th>German (Singular)</th>
+<th>German (Plural)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="org-left">1st person</td>
-<td class="org-left">I have</td>
-<td class="org-left">We have</td>
-<td class="org-left"><i>ich habe</i></td>
-<td class="org-left"><i>wir haben</i></td>
+<td>1st person</td>
+<td>I have</td>
+<td>We have</td>
+<td><em>ich habe</em></td>
+<td><em>wir haben</em></td>
 </tr>
-
 <tr>
-<td class="org-left">2nd person</td>
-<td class="org-left">You have</td>
-<td class="org-left">You have</td>
-<td class="org-left"><i>du hast</i></td>
-<td class="org-left"><i>ihr habt</i></td>
+<td>2nd person</td>
+<td>You have</td>
+<td>You have</td>
+<td><em>du hast</em></td>
+<td><em>ihr habt</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd person</td>
-<td class="org-left">He/She/It have</td>
-<td class="org-left">They have</td>
-<td class="org-left"><i>er/sie/es hat</i></td>
-<td class="org-left"><i>sie haben</i></td>
+<td>3rd person</td>
+<td>He/She/It have</td>
+<td>They have</td>
+<td><em>er/sie/es hat</em></td>
+<td><em>sie haben</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd person &amp; Polite</td>
-<td class="org-left">He/She/It have</td>
-<td class="org-left">They have</td>
-<td class="org-left"><i>Sie haben</i></td>
-<td class="org-left"><i>Sie haben</i></td>
+<td>3rd person &amp; Polite</td>
+<td>He/She/It have</td>
+<td>They have</td>
+<td><em>Sie haben</em></td>
+<td><em>Sie haben</em></td>
 </tr>
 </tbody>
 </table>
-</div>
-</div>
-
-<div id="outline-container-orgbe0db6e" class="outline-3">
-<h3 id="orgbe0db6e"><span class="section-number-3">3.4.</span> Regular verb examples</h3>
-<div class="outline-text-3" id="text-3-4">
-<p>
-Below are verb tables for regular verbs. Each table is very similar, with
-only slight differences due to last letter of root verb.
-</p>
-</div>
-
-<div id="outline-container-orga40f244" class="outline-4">
-<h4 id="orga40f244"><span class="section-number-4">3.4.1.</span> <i>gehen</i> = to go</h4>
-<div class="outline-text-4" id="text-3-4-1">
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
+<h3 data-number="3.4" id="regular-verb-examples"><span class="header-section-number">3.4</span> Regular verb examples</h3>
+<p>Below are verb tables for regular verbs. Each table is very similar, with
+only slight differences due to last letter of root verb.</p>
+<h4 data-number="3.4.1" id="gehen-to-go"><span class="header-section-number">3.4.1</span> <em>gehen</em> = to go</h4>
+<table>
 <thead>
 <tr>
-<th scope="col" class="org-left">Person</th>
-<th scope="col" class="org-left">Eng (Sing.)</th>
-<th scope="col" class="org-left">Eng (Plu.)</th>
-<th scope="col" class="org-left">German (Sing.)</th>
-<th scope="col" class="org-left">German (Plu.)</th>
+<th>Person</th>
+<th>Eng (Sing.)</th>
+<th>Eng (Plu.)</th>
+<th>German (Sing.)</th>
+<th>German (Plu.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="org-left">1st</td>
-<td class="org-left">I &#x2026;</td>
-<td class="org-left">We &#x2026;</td>
-<td class="org-left"><i>ich gehe</i></td>
-<td class="org-left"><i>wir gehen</i></td>
+<td>1st</td>
+<td>I …</td>
+<td>We …</td>
+<td><em>ich gehe</em></td>
+<td><em>wir gehen</em></td>
 </tr>
-
 <tr>
-<td class="org-left">2nd</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left"><i>du gehst</i></td>
-<td class="org-left"><i>ihr geht</i></td>
+<td>2nd</td>
+<td>You …</td>
+<td>You …</td>
+<td><em>du gehst</em></td>
+<td><em>ihr geht</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>er/sie/es geht</i></td>
-<td class="org-left"><i>sie gehen</i></td>
+<td>3rd</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>er/sie/es geht</em></td>
+<td><em>sie gehen</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd &amp; Polite</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>Sie gehen</i></td>
-<td class="org-left"><i>Sie gehen</i></td>
+<td>3rd &amp; Polite</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>Sie gehen</em></td>
+<td><em>Sie gehen</em></td>
 </tr>
 </tbody>
 </table>
-</div>
-</div>
-
-<div id="outline-container-orgb2de600" class="outline-4">
-<h4 id="orgb2de600"><span class="section-number-4">3.4.2.</span> <i>sitzen</i> = to sit</h4>
-<div class="outline-text-4" id="text-3-4-2">
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
+<h4 data-number="3.4.2" id="sitzen-to-sit"><span class="header-section-number">3.4.2</span> <em>sitzen</em> = to sit</h4>
+<table>
 <thead>
 <tr>
-<th scope="col" class="org-left">Person</th>
-<th scope="col" class="org-left">Eng (Sing.)</th>
-<th scope="col" class="org-left">Eng (Plu.)</th>
-<th scope="col" class="org-left">German (Sing.)</th>
-<th scope="col" class="org-left">German (Plu.)</th>
+<th>Person</th>
+<th>Eng (Sing.)</th>
+<th>Eng (Plu.)</th>
+<th>German (Sing.)</th>
+<th>German (Plu.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="org-left">1st</td>
-<td class="org-left">I &#x2026;</td>
-<td class="org-left">We &#x2026;</td>
-<td class="org-left"><i>ich sitze</i></td>
-<td class="org-left"><i>wir sitzen</i></td>
+<td>1st</td>
+<td>I …</td>
+<td>We …</td>
+<td><em>ich sitze</em></td>
+<td><em>wir sitzen</em></td>
 </tr>
-
 <tr>
-<td class="org-left">2nd</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left"><i>du sitzt*</i></td>
-<td class="org-left"><i>ihr sitzt</i></td>
+<td>2nd</td>
+<td>You …</td>
+<td>You …</td>
+<td><em>du sitzt*</em></td>
+<td><em>ihr sitzt</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>er/sie/es sitzt</i></td>
-<td class="org-left"><i>sie sitzen</i></td>
+<td>3rd</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>er/sie/es sitzt</em></td>
+<td><em>sie sitzen</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd &amp; Polite</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>Sie sitzen</i></td>
-<td class="org-left"><i>Sie sitzen</i></td>
+<td>3rd &amp; Polite</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>Sie sitzen</em></td>
+<td><em>Sie sitzen</em></td>
 </tr>
 </tbody>
 </table>
-
-<ul class="org-ul">
-<li>= if the infinitive stem ends in <b>-s</b>, <b>-ß</b>, <b>-x</b>, or <b>-z</b>, then the <b>-s</b> in</li>
+<p>* = if the infinitive stem ends in <strong>-s</strong>, <strong>-ß</strong>, <strong>-x</strong>, or <strong>-z</strong>, then the <strong>-s</strong> in
+<strong>du</strong>-ending is omitted.</p>
+<p>Other exaples of this:</p>
+<ul>
+<li><em>du faxt</em> = you are faxing (still? Really?)</li>
+<li><em>du gießt</em> = you are pouring (🍺?)</li>
 </ul>
-<p>
-<b>du</b>-ending is omitted.
-</p>
-
-<p>
-Other exaples of this:
-</p>
-<ul class="org-ul">
-<li><i>du faxt</i> = you are faxing (still? Really?)</li>
-<li><i>du gießt</i> = you are pouring (🍺?)</li>
-</ul>
-</div>
-</div>
-
-<div id="outline-container-org7c1a3eb" class="outline-4">
-<h4 id="org7c1a3eb"><span class="section-number-4">3.4.3.</span> <i>finden</i> = to find</h4>
-<div class="outline-text-4" id="text-3-4-3">
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
+<h4 data-number="3.4.3" id="finden-to-find"><span class="header-section-number">3.4.3</span> <em>finden</em> = to find</h4>
+<table>
 <thead>
 <tr>
-<th scope="col" class="org-left">Person</th>
-<th scope="col" class="org-left">Eng (Sing.)</th>
-<th scope="col" class="org-left">Eng (Plu.)</th>
-<th scope="col" class="org-left">German (Sing.)</th>
-<th scope="col" class="org-left">German (Plu.)</th>
+<th>Person</th>
+<th>Eng (Sing.)</th>
+<th>Eng (Plu.)</th>
+<th>German (Sing.)</th>
+<th>German (Plu.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="org-left">1st</td>
-<td class="org-left">I &#x2026;</td>
-<td class="org-left">We &#x2026;</td>
-<td class="org-left"><i>ich finde</i></td>
-<td class="org-left"><i>wir finden</i></td>
+<td>1st</td>
+<td>I …</td>
+<td>We …</td>
+<td><em>ich finde</em></td>
+<td><em>wir finden</em></td>
 </tr>
-
 <tr>
-<td class="org-left">2nd</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left"><i>du findest</i></td>
-<td class="org-left"><i>ihr findet</i></td>
+<td>2nd</td>
+<td>You …</td>
+<td>You …</td>
+<td><em>du findest</em></td>
+<td><em>ihr findet</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>er/sie/es findet</i></td>
-<td class="org-left"><i>sie finden</i></td>
+<td>3rd</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>er/sie/es findet</em></td>
+<td><em>sie finden</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd &amp; Polite</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>Sie finden</i></td>
-<td class="org-left"><i>Sie finden</i></td>
+<td>3rd &amp; Polite</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>Sie finden</em></td>
+<td><em>Sie finden</em></td>
 </tr>
 </tbody>
 </table>
-
-<p>
-A bunch of extra "e"s are inserted in the table above since the verb ends
-in <i>d/t</i>, making the words easier to pronounce.
-</p>
-
-<p>
-Other examples of this:
-</p>
-<ul class="org-ul">
-<li><i>du arbeitest</i> = you work</li>
-<li><i>er arbeitet</i> = he works</li>
-<li><i>ihr arbeitet</i> = you (all) work</li>
-<li><i>du öffnest</i> = you open</li>
-<li><i>er öffnet</i> = he opens</li>
-<li><i>ihr öffnet</i> = you (all) open</li>
+<p>A bunch of extra “e”s are inserted in the table above since the verb ends
+in <em>d/t</em>, making the words easier to pronounce.</p>
+<p>Other examples of this:</p>
+<ul>
+<li><em>du arbeitest</em> = you work</li>
+<li><em>er arbeitet</em> = he works</li>
+<li><em>ihr arbeitet</em> = you (all) work</li>
+<li><em>du öffnest</em> = you open</li>
+<li><em>er öffnet</em> = he opens</li>
+<li><em>ihr öffnet</em> = you (all) open</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-orge25ffa8" class="outline-4">
-<h4 id="orge25ffa8"><span class="section-number-4">3.4.4.</span> <i>handeln</i> = to act</h4>
-<div class="outline-text-4" id="text-3-4-4">
-<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
-
-
-<colgroup>
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-
-<col  class="org-left" />
-</colgroup>
+<h4 data-number="3.4.4" id="handeln-to-act"><span class="header-section-number">3.4.4</span> <em>handeln</em> = to act</h4>
+<table>
 <thead>
 <tr>
-<th scope="col" class="org-left">Person</th>
-<th scope="col" class="org-left">Eng (Sing.)</th>
-<th scope="col" class="org-left">Eng (Plu.)</th>
-<th scope="col" class="org-left">German (Sing.)</th>
-<th scope="col" class="org-left">German (Plu.)</th>
+<th>Person</th>
+<th>Eng (Sing.)</th>
+<th>Eng (Plu.)</th>
+<th>German (Sing.)</th>
+<th>German (Plu.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="org-left">1st</td>
-<td class="org-left">I &#x2026;</td>
-<td class="org-left">We &#x2026;</td>
-<td class="org-left"><i>ich handele</i></td>
-<td class="org-left"><i>wir handeln*</i></td>
+<td>1st</td>
+<td>I …</td>
+<td>We …</td>
+<td><em>ich handele</em></td>
+<td><em>wir handeln*</em></td>
 </tr>
-
 <tr>
-<td class="org-left">2nd</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left">You &#x2026;</td>
-<td class="org-left"><i>du handelst</i></td>
-<td class="org-left"><i>ihr handelt</i></td>
+<td>2nd</td>
+<td>You …</td>
+<td>You …</td>
+<td><em>du handelst</em></td>
+<td><em>ihr handelt</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>er/sie/es handelt</i></td>
-<td class="org-left"><i>sie handeln*</i></td>
+<td>3rd</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>er/sie/es handelt</em></td>
+<td><em>sie handeln*</em></td>
 </tr>
-
 <tr>
-<td class="org-left">3rd &amp; Polite</td>
-<td class="org-left">He/She/It &#x2026;</td>
-<td class="org-left">They &#x2026;</td>
-<td class="org-left"><i>Sie handeln*</i></td>
-<td class="org-left"><i>Sie handeln*</i></td>
+<td>3rd &amp; Polite</td>
+<td>He/She/It …</td>
+<td>They …</td>
+<td><em>Sie handeln*</em></td>
+<td><em>Sie handeln*</em></td>
 </tr>
 </tbody>
 </table>
-
-<ul class="org-ul">
-<li>= infinitive root ends in just <b>-n</b> instead of <b>-en</b>. Therefore, the
-wir/sie/Sie forms end in <b>-n</b>.</li>
+<p>* = infinitive root ends in just <strong>-n</strong> instead of <strong>-en</strong>. Therefore, the
+wir/sie/Sie forms end in <strong>-n</strong>.</p>
+<p>Other examples of this:</p>
+<ul>
+<li><em>wir ändern</em> = we change</li>
+<li><em>Sie ändern</em> = they change</li>
 </ul>
-
-<p>
-Other examples of this:
-</p>
-<ul class="org-ul">
-<li><i>wir ändern</i> = we change</li>
-<li><i>Sie ändern</i> = they change</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: <a href="../index.html">Vaibhav Karve</a></p>
-<p class="date">Created: 2024-02-04 Sun 21:01</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

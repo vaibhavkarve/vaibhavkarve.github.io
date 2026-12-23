@@ -1,706 +1,358 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<!-- 2024-02-04 Sun 21:01 -->
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Python's Type theory</title>
+<title>Python’s Type theory</title>
 <meta name="author" content="Vaibhav Karve" />
-<meta name="generator" content="Org Mode" />
+<meta name="generator" content="pandoc" />
 <style>
-  #content { max-width: 60em; margin: auto; }
-  .title  { text-align: center;
-             margin-bottom: .2em; }
-  .subtitle { text-align: center;
-              font-size: medium;
-              font-weight: bold;
-              margin-top:0; }
-  .todo   { font-family: monospace; color: red; }
-  .done   { font-family: monospace; color: green; }
-  .priority { font-family: monospace; color: orange; }
-  .tag    { background-color: #eee; font-family: monospace;
-            padding: 2px; font-size: 80%; font-weight: normal; }
-  .timestamp { color: #bebebe; }
-  .timestamp-kwd { color: #5f9ea0; }
-  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
-  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
-  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
-  .underline { text-decoration: underline; }
-  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
-  p.verse { margin-left: 3%; }
-  pre {
-    border: 1px solid #e6e6e6;
-    border-radius: 3px;
-    background-color: #f2f2f2;
-    padding: 8pt;
-    font-family: monospace;
-    overflow: auto;
-    margin: 1.2em;
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
   }
-  pre.src {
-    position: relative;
-    overflow: auto;
-  }
-  pre.src:before {
-    display: none;
-    position: absolute;
-    top: -8px;
-    right: 12px;
-    padding: 3px;
-    color: #555;
-    background-color: #f2f2f299;
-  }
-  pre.src:hover:before { display: inline; margin-top: 14px;}
-  /* Languages per Org manual */
-  pre.src-asymptote:before { content: 'Asymptote'; }
-  pre.src-awk:before { content: 'Awk'; }
-  pre.src-authinfo::before { content: 'Authinfo'; }
-  pre.src-C:before { content: 'C'; }
-  /* pre.src-C++ doesn't work in CSS */
-  pre.src-clojure:before { content: 'Clojure'; }
-  pre.src-css:before { content: 'CSS'; }
-  pre.src-D:before { content: 'D'; }
-  pre.src-ditaa:before { content: 'ditaa'; }
-  pre.src-dot:before { content: 'Graphviz'; }
-  pre.src-calc:before { content: 'Emacs Calc'; }
-  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
-  pre.src-fortran:before { content: 'Fortran'; }
-  pre.src-gnuplot:before { content: 'gnuplot'; }
-  pre.src-haskell:before { content: 'Haskell'; }
-  pre.src-hledger:before { content: 'hledger'; }
-  pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
-  pre.src-latex:before { content: 'LaTeX'; }
-  pre.src-ledger:before { content: 'Ledger'; }
-  pre.src-lisp:before { content: 'Lisp'; }
-  pre.src-lilypond:before { content: 'Lilypond'; }
-  pre.src-lua:before { content: 'Lua'; }
-  pre.src-matlab:before { content: 'MATLAB'; }
-  pre.src-mscgen:before { content: 'Mscgen'; }
-  pre.src-ocaml:before { content: 'Objective Caml'; }
-  pre.src-octave:before { content: 'Octave'; }
-  pre.src-org:before { content: 'Org mode'; }
-  pre.src-oz:before { content: 'OZ'; }
-  pre.src-plantuml:before { content: 'Plantuml'; }
-  pre.src-processing:before { content: 'Processing.js'; }
-  pre.src-python:before { content: 'Python'; }
-  pre.src-R:before { content: 'R'; }
-  pre.src-ruby:before { content: 'Ruby'; }
-  pre.src-sass:before { content: 'Sass'; }
-  pre.src-scheme:before { content: 'Scheme'; }
-  pre.src-screen:before { content: 'Gnu Screen'; }
-  pre.src-sed:before { content: 'Sed'; }
-  pre.src-sh:before { content: 'shell'; }
-  pre.src-sql:before { content: 'SQL'; }
-  pre.src-sqlite:before { content: 'SQLite'; }
-  /* additional languages in org.el's org-babel-load-languages alist */
-  pre.src-forth:before { content: 'Forth'; }
-  pre.src-io:before { content: 'IO'; }
-  pre.src-J:before { content: 'J'; }
-  pre.src-makefile:before { content: 'Makefile'; }
-  pre.src-maxima:before { content: 'Maxima'; }
-  pre.src-perl:before { content: 'Perl'; }
-  pre.src-picolisp:before { content: 'Pico Lisp'; }
-  pre.src-scala:before { content: 'Scala'; }
-  pre.src-shell:before { content: 'Shell Script'; }
-  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
-  /* additional language identifiers per "defun org-babel-execute"
-       in ob-*.el */
-  pre.src-cpp:before  { content: 'C++'; }
-  pre.src-abc:before  { content: 'ABC'; }
-  pre.src-coq:before  { content: 'Coq'; }
-  pre.src-groovy:before  { content: 'Groovy'; }
-  /* additional language identifiers from org-babel-shell-names in
-     ob-shell.el: ob-shell is the only babel language using a lambda to put
-     the execution function name together. */
-  pre.src-bash:before  { content: 'bash'; }
-  pre.src-csh:before  { content: 'csh'; }
-  pre.src-ash:before  { content: 'ash'; }
-  pre.src-dash:before  { content: 'dash'; }
-  pre.src-ksh:before  { content: 'ksh'; }
-  pre.src-mksh:before  { content: 'mksh'; }
-  pre.src-posh:before  { content: 'posh'; }
-  /* Additional Emacs modes also supported by the LaTeX listings package */
-  pre.src-ada:before { content: 'Ada'; }
-  pre.src-asm:before { content: 'Assembler'; }
-  pre.src-caml:before { content: 'Caml'; }
-  pre.src-delphi:before { content: 'Delphi'; }
-  pre.src-html:before { content: 'HTML'; }
-  pre.src-idl:before { content: 'IDL'; }
-  pre.src-mercury:before { content: 'Mercury'; }
-  pre.src-metapost:before { content: 'MetaPost'; }
-  pre.src-modula-2:before { content: 'Modula-2'; }
-  pre.src-pascal:before { content: 'Pascal'; }
-  pre.src-ps:before { content: 'PostScript'; }
-  pre.src-prolog:before { content: 'Prolog'; }
-  pre.src-simula:before { content: 'Simula'; }
-  pre.src-tcl:before { content: 'tcl'; }
-  pre.src-tex:before { content: 'TeX'; }
-  pre.src-plain-tex:before { content: 'Plain TeX'; }
-  pre.src-verilog:before { content: 'Verilog'; }
-  pre.src-vhdl:before { content: 'VHDL'; }
-  pre.src-xml:before { content: 'XML'; }
-  pre.src-nxml:before { content: 'XML'; }
-  /* add a generic configuration mode; LaTeX export needs an additional
-     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
-  pre.src-conf:before { content: 'Configuration File'; }
-
-  table { border-collapse:collapse; }
-  caption.t-above { caption-side: top; }
-  caption.t-bottom { caption-side: bottom; }
-  td, th { vertical-align:top;  }
-  th.org-right  { text-align: center;  }
-  th.org-left   { text-align: center;   }
-  th.org-center { text-align: center; }
-  td.org-right  { text-align: right;  }
-  td.org-left   { text-align: left;   }
-  td.org-center { text-align: center; }
-  dt { font-weight: bold; }
-  .footpara { display: inline; }
-  .footdef  { margin-bottom: 1em; }
-  .figure { padding: 1em; }
-  .figure p { text-align: center; }
-  .equation-container {
-    display: table;
-    text-align: center;
-    width: 100%;
-  }
-  .equation {
-    vertical-align: middle;
-  }
-  .equation-label {
-    display: table-cell;
-    text-align: right;
-    vertical-align: middle;
-  }
-  .inlinetask {
-    padding: 10px;
-    border: 2px solid gray;
-    margin: 10px;
-    background: #ffffcc;
-  }
-  #org-div-home-and-up
-   { text-align: right; font-size: 70%; white-space: nowrap; }
-  textarea { overflow-x: auto; }
-  .linenr { font-size: smaller }
-  .code-highlighted { background-color: #ffff00; }
-  .org-info-js_info-navigation { border-style: none; }
-  #org-info-js_console-label
-    { font-size: 10px; font-weight: bold; white-space: nowrap; }
-  .org-info-js_search-highlight
-    { background-color: #ffff00; color: #000000; font-weight: bold; }
-  .org-svg { }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
 </style>
+<link rel="stylesheet" type="text/css" href="css/page.css" />
 <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
 </head>
 <body>
 <div id="content" class="content">
-<h1 class="title">Python's Type theory
+<h1 class="title">Python’s Type theory
 <br />
-<span class="subtitle"><code>Python -&gt; Tuple[TypeTheory, typing]</code> <a href="index.html">Home</a></span>
+<span class="subtitle"><code>Python -&gt; Tuple[TypeTheory, typing]</code></span>
+<br />
+<span class="subtitle"><a href="index.html">Home</a></span>
 </h1>
-<div id="table-of-contents" role="doc-toc">
+<nav id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
-<div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc8cc0dc">1. Context</a>
+<li><a href="#context" id="toc-context"><span class="toc-section-number">1</span> Context</a>
 <ul>
-<li><a href="#orgc9f742e">1.1. Opening remarks</a></li>
-<li><a href="#org18c89f4">1.2. Types vs Types</a></li>
-<li><a href="#org1d82f6f">1.3. So, what is type theory?</a></li>
-</ul>
-</li>
-<li><a href="#org10ad140">2. Types that are built-in in python</a>
+<li><a href="#opening-remarks" id="toc-opening-remarks"><span class="toc-section-number">1.1</span> Opening remarks</a></li>
+<li><a href="#types-vs-types" id="toc-types-vs-types"><span class="toc-section-number">1.2</span> Types vs Types</a></li>
+<li><a href="#so-what-is-type-theory" id="toc-so-what-is-type-theory"><span class="toc-section-number">1.3</span> So, what is type theory?</a></li>
+</ul></li>
+<li><a href="#types-that-are-built-in-in-python" id="toc-types-that-are-built-in-in-python"><span class="toc-section-number">2</span> Types that are built-in in python</a>
 <ul>
-<li><a href="#orged38412">2.1. Subtypes and NewType</a></li>
-<li><a href="#org0a3fc6a">2.2. Why use <code>NewType</code>?</a></li>
-<li><a href="#orgda87b0a">2.3. Type coercion</a></li>
-</ul>
-</li>
-<li><a href="#orgb4376d5">3. Importing more Types</a>
+<li><a href="#subtypes-and-newtype" id="toc-subtypes-and-newtype"><span class="toc-section-number">2.1</span> Subtypes and NewType</a></li>
+<li><a href="#why-use-newtype" id="toc-why-use-newtype"><span class="toc-section-number">2.2</span> Why use <code>NewType</code>?</a></li>
+<li><a href="#type-coercion" id="toc-type-coercion"><span class="toc-section-number">2.3</span> Type coercion</a></li>
+</ul></li>
+<li><a href="#importing-more-types" id="toc-importing-more-types"><span class="toc-section-number">3</span> Importing more Types</a>
 <ul>
-<li><a href="#orgee55065">3.1. Basic data-structures</a></li>
-<li><a href="#org9fc3df9">3.2. Understanding <code>Any</code></a></li>
-<li><a href="#org78289f6">3.3. Optional and Union</a></li>
-<li><a href="#org5d68b35">3.4. The <code>cast</code> function</a></li>
-</ul>
-</li>
-<li><a href="#orgfd66a58">4. <span class="todo TODO">TODO</span> Function types</a>
+<li><a href="#basic-data-structures" id="toc-basic-data-structures"><span class="toc-section-number">3.1</span> Basic data-structures</a></li>
+<li><a href="#understanding-any" id="toc-understanding-any"><span class="toc-section-number">3.2</span> Understanding <code>Any</code></a></li>
+<li><a href="#optional-and-union" id="toc-optional-and-union"><span class="toc-section-number">3.3</span> Optional and Union</a></li>
+<li><a href="#the-cast-function" id="toc-the-cast-function"><span class="toc-section-number">3.4</span> The <code>cast</code> function</a></li>
+</ul></li>
+<li><a href="#todo-function-types" id="toc-todo-function-types"><span class="toc-section-number">4</span> <span class="todo TODO">TODO</span> Function types</a>
 <ul>
-<li><a href="#org89088f1">4.1. Call signatures for functions</a></li>
-<li><a href="#orgc61a903">4.2. Callable</a></li>
-<li><a href="#org8691f8c">4.3. Map, reduce, filter</a></li>
-<li><a href="#org0a46454">4.4. Polymosphism via single-dispatch a.k.a. overloaded functions</a></li>
-</ul>
-</li>
-<li><a href="#org33ab243">5. <span class="todo TODO">TODO</span> Other special types</a>
+<li><a href="#call-signatures-for-functions" id="toc-call-signatures-for-functions"><span class="toc-section-number">4.1</span> Call signatures for functions</a></li>
+<li><a href="#callable" id="toc-callable"><span class="toc-section-number">4.2</span> Callable</a></li>
+<li><a href="#map-reduce-filter" id="toc-map-reduce-filter"><span class="toc-section-number">4.3</span> Map, reduce, filter</a></li>
+<li><a href="#polymosphism-via-single-dispatch-a.k.a.-overloaded-functions" id="toc-polymosphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="toc-section-number">4.4</span> Polymosphism via single-dispatch a.k.a. overloaded functions</a></li>
+</ul></li>
+<li><a href="#todo-other-special-types" id="toc-todo-other-special-types"><span class="toc-section-number">5</span> <span class="todo TODO">TODO</span> Other special types</a>
 <ul>
-<li><a href="#orga1f3d5c">5.1. Literal</a></li>
-<li><a href="#orgc153594">5.2. Final</a></li>
-<li><a href="#org59afda8">5.3. NamedTuple</a></li>
-<li><a href="#org35265b1">5.4. Counter</a></li>
-<li><a href="#org29fe769">5.5. IO</a></li>
-</ul>
-</li>
-<li><a href="#org30aeeb4">6. <span class="todo TODO">TODO</span> Type classes</a>
+<li><a href="#literal" id="toc-literal"><span class="toc-section-number">5.1</span> Literal</a></li>
+<li><a href="#final" id="toc-final"><span class="toc-section-number">5.2</span> Final</a></li>
+<li><a href="#namedtuple" id="toc-namedtuple"><span class="toc-section-number">5.3</span> NamedTuple</a></li>
+<li><a href="#counter" id="toc-counter"><span class="toc-section-number">5.4</span> Counter</a></li>
+<li><a href="#io" id="toc-io"><span class="toc-section-number">5.5</span> IO</a></li>
+</ul></li>
+<li><a href="#todo-type-classes" id="toc-todo-type-classes"><span class="toc-section-number">6</span> <span class="todo TODO">TODO</span> Type classes</a>
 <ul>
-<li><a href="#org57367b0">6.1. Iterator</a></li>
-<li><a href="#orga7ca96f">6.2. Sized</a></li>
-<li><a href="#org5a7c033">6.3. Generator</a></li>
-<li><a href="#org9c81880">6.4. Iterable</a></li>
-<li><a href="#org0892dc9">6.5. Collection</a></li>
-<li><a href="#org1432148">6.6. AbstractSet</a></li>
-</ul>
-</li>
-<li><a href="#org232f63b">7. <span class="todo TODO">TODO</span> Generic Types</a>
+<li><a href="#iterator" id="toc-iterator"><span class="toc-section-number">6.1</span> Iterator</a></li>
+<li><a href="#sized" id="toc-sized"><span class="toc-section-number">6.2</span> Sized</a></li>
+<li><a href="#generator" id="toc-generator"><span class="toc-section-number">6.3</span> Generator</a></li>
+<li><a href="#iterable" id="toc-iterable"><span class="toc-section-number">6.4</span> Iterable</a></li>
+<li><a href="#collection" id="toc-collection"><span class="toc-section-number">6.5</span> Collection</a></li>
+<li><a href="#abstractset" id="toc-abstractset"><span class="toc-section-number">6.6</span> AbstractSet</a></li>
+</ul></li>
+<li><a href="#todo-generic-types" id="toc-todo-generic-types"><span class="toc-section-number">7</span> <span class="todo TODO">TODO</span> Generic Types</a>
 <ul>
-<li><a href="#org8ccf55f">7.1. Covariant and contravariant types</a></li>
+<li><a href="#covariant-and-contravariant-types" id="toc-covariant-and-contravariant-types"><span class="toc-section-number">7.1</span> Covariant and contravariant types</a></li>
+</ul></li>
 </ul>
-</li>
-</ul>
-</div>
-</div>
-
-<div id="outline-container-orgc8cc0dc" class="outline-2">
-<h2 id="orgc8cc0dc"><span class="section-number-2">1.</span> Context</h2>
-<div class="outline-text-2" id="text-1">
-</div>
-<div id="outline-container-orgc9f742e" class="outline-3">
-<h3 id="orgc9f742e"><span class="section-number-3">1.1.</span> Opening remarks</h3>
-<div class="outline-text-3" id="text-1-1">
-<p>
-Python added support for type hints in the <code>typing</code> module in Python version
-3.5.  Use this for:
-</p>
-<ul class="org-ul">
-<li>adding type hints (think of these as a <b>very</b> powerful form of adding comments
+</nav>
+<h2 data-number="1" id="context"><span class="header-section-number">1</span> Context</h2>
+<h3 data-number="1.1" id="opening-remarks"><span class="header-section-number">1.1</span> Opening remarks</h3>
+<p>Python added support for type hints in the <code>typing</code> module in Python version
+3.5. Use this for:</p>
+<ul>
+<li>adding type hints (think of these as a <strong>very</strong> powerful form of adding comments
 to your code).</li>
 <li>static typechecking (by an external tool like <code>mypy</code>).</li>
 <li>typechecking within an IDE (many editors and IDEs do this on the fly).</li>
 <li>a sanity check (to ensure that the code you are writing makes sense even
 without running it).</li>
 </ul>
-
-<p>
-Two key points to remember:
-</p>
-<ul class="org-ul">
+<p>Two key points to remember:</p>
+<ul>
 <li>type hints are an optional feature of python. So, it is not necessary that we
 add type hints to every single line of code.</li>
 <li>type hints are ignored during runtime and do not affect performance of the
 code.</li>
 </ul>
-
-<p>
-Using type hints is optional. But I have found it to be an extremely useful
+<p>Using type hints is optional. But I have found it to be an extremely useful
 feature. I frequently find myself wishing for more features in the typing module
-&#x2013; not less.
-</p>
-
-<p>
-These are just my notes on Python's type thoery. Do not use it as a fool-proof
-reference. For proper documentation, one can refer to <a href="https://docs.python.org/3/library/typing.html">typing module docs</a> or PEP
-483]].
-</p>
-</div>
-</div>
-
-<div id="outline-container-org18c89f4" class="outline-3">
-<h3 id="org18c89f4"><span class="section-number-3">1.2.</span> Types vs Types</h3>
-<div class="outline-text-3" id="text-1-2">
-<p>
-There are two meanings for types in python now.  One is the type of an object
-that is returned by calling the in-built <code>type()</code> function.  The other is the
+– not less.</p>
+<p>These are just my notes on Python’s type thoery. Do not use it as a fool-proof
+reference. For proper documentation, one can refer to <a href="https://docs.python.org/3/library/typing.html">typing module docs</a> or PEP 483.</p>
+<h3 data-number="1.2" id="types-vs-types"><span class="header-section-number">1.2</span> Types vs Types</h3>
+<p>There are two meanings for types in python now. One is the type of an object
+that is returned by calling the in-built <code>type()</code> function. The other is the
 type inferred by an external typechecker like <code>mypy</code>, and which can be displayed
-using the <code>reveal_type</code> function and then running the script through <code>mypy</code>.
-</p>
-
-<p>
-We will always refer to the second interpretation when we refer to the type of
-an object in these notes.
-</p>
-</div>
-</div>
-
-<div id="outline-container-org1d82f6f" class="outline-3">
-<h3 id="org1d82f6f"><span class="section-number-3">1.3.</span> So, what is type theory?</h3>
-<div class="outline-text-3" id="text-1-3">
-<p>
-Think of it as the math/rules that govern these types. A basic fact to
-understand is that <i>every</i> python object has a type, whether we specify it
-explicitly or not.
-</p>
-</div>
-</div>
-</div>
-
-<div id="outline-container-org10ad140" class="outline-2">
-<h2 id="org10ad140"><span class="section-number-2">2.</span> Types that are built-in in python</h2>
-<div class="outline-text-2" id="text-2">
-<p>
-Python comes with some buil-in types.
-</p>
-
-<div class="org-src-container">
-<pre class="src src-python" id="org7616343">a: int   = 1
-b: float = 1.0
-c: str   = 'one'
-d: bool  = True
-e: None  = None
-</pre>
-</div>
-
-
-<p>
-In addition, for every class that we define, we can refer to the type of its
-instances using the name of the class itself.
-</p>
-<div class="org-src-container">
-<pre class="src src-python" id="orgc5fb2cb">class MyClass:
-    pass
-m: MyClass = MyClass()
-</pre>
-</div>
-</div>
-
-<div id="outline-container-orged38412" class="outline-3">
-<h3 id="orged38412"><span class="section-number-3">2.1.</span> Subtypes and NewType</h3>
-<div class="outline-text-3" id="text-2-1">
-<p>
-So far, we have talked about types without specifically defining what a type
-is. We will continue to <i>not</i> define them. However, we will say that one way to
+using the <code>reveal_type</code> function and then running the script through <code>mypy</code>.</p>
+<p>We will always refer to the second interpretation when we refer to the type of
+an object in these notes.</p>
+<h3 data-number="1.3" id="so-what-is-type-theory"><span class="header-section-number">1.3</span> So, what is type theory?</h3>
+<p>Think of it as the math/rules that govern these types. A basic fact to
+understand is that <em>every</em> python object has a type, whether we specify it
+explicitly or not.</p>
+<h2 data-number="2" id="types-that-are-built-in-in-python"><span class="header-section-number">2</span> Types that are built-in in python</h2>
+<p>Python comes with some buil-in types.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>a: <span class="bu">int</span>   <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b: <span class="bu">float</span> <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>c: <span class="bu">str</span>   <span class="op">=</span> <span class="st">&#39;one&#39;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>d: <span class="bu">bool</span>  <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>e: <span class="va">None</span>  <span class="op">=</span> <span class="va">None</span></span></code></pre></div>
+<p>In addition, for every class that we define, we can refer to the type of its
+instances using the name of the class itself.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MyClass:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>m: MyClass <span class="op">=</span> MyClass()</span></code></pre></div>
+<h3 data-number="2.1" id="subtypes-and-newtype"><span class="header-section-number">2.1</span> Subtypes and NewType</h3>
+<p>So far, we have talked about types without specifically defining what a type
+is. We will continue to <em>not</em> define them. However, we will say that one way to
 think about a type is simply as a set of values (sometimes these values are
 called terms, or even instances). So, <code>bool</code> can be thought of as the set
-<code>{True, False}</code>, and <code>int</code> can be thought of as <code>{1, 2, 3, ...}</code>, and so on.
-</p>
-
-<p>
-This analogy is also handy when trying to understand Subtypes. A type <code>A</code> is a
+<code>{True, False}</code>, and <code>int</code> can be thought of as <code>{1, 2, 3, ...}</code>, and so on.</p>
+<p>This analogy is also handy when trying to understand Subtypes. A type <code>A</code> is a
 subtype of a type <code>B</code> if the set of values corresponding to <code>A</code> is a subset of
 the set of values corresponding to <code>B</code>. This is often written (in type-theory
-texts, but not in python itself) as <code>A &lt;: B</code>.
-</p>
-
-<p>
-For example, <code>int &lt;: float</code>. In other words, every <code>int</code> is also a <code>float</code>.  It
+texts, but not in python itself) as <code>A &lt;: B</code>.</p>
+<p>For example, <code>int &lt;: float</code>. In other words, every <code>int</code> is also a <code>float</code>. It
 may come as a surprise to some python users that in python, the following is
-also true: <code>bool &lt;: int</code>.  This is because <code>bool</code> inherits from <code>int</code> and
-<code>False</code>, <code>True</code> are just aliases of <code>0</code> and <code>1</code> respectively.
-</p>
-
-<p>
-The <code>typing</code> library lets us define subtypes using the <code>NewType</code> function as
-follows:
-</p>
-
-<div class="org-src-container">
-<pre class="src src-python" id="org2751dc4"># define a new type
-PositiveInt = NewType('PositiveInt', int)  # This is the same as declaring PositiveInt &lt;: int
-
-# define a constructor function for the new type
-def make_positive_int(a: int) -&gt; PositiveInt:
-    if a &gt; 0:
-        return PositiveInt(a)
-    raise ValueError, 'arg was not positive.'
-</pre>
-</div>
-</div>
-</div>
-
-
-<div id="outline-container-org0a3fc6a" class="outline-3">
-<h3 id="org0a3fc6a"><span class="section-number-3">2.2.</span> Why use <code>NewType</code>?</h3>
-<div class="outline-text-3" id="text-2-2">
-<p>
-<code>NewType</code> offers a way to restrict the type of argument supplied
+also true: <code>bool &lt;: int</code>. This is because <code>bool</code> inherits from <code>int</code> and
+<code>False</code>, <code>True</code> are just aliases of <code>0</code> and <code>1</code> respectively.</p>
+<p>The <code>typing</code> library lets us define subtypes using the <code>NewType</code> function as
+follows:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define a new type</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>PositiveInt <span class="op">=</span> NewType(<span class="st">&#39;PositiveInt&#39;</span>, <span class="bu">int</span>)  <span class="co"># This is the same as declaring PositiveInt &lt;: int</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># define a constructor function for the new type</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_positive_int(a: <span class="bu">int</span>) <span class="op">-&gt;</span> PositiveInt:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> PositiveInt(a)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>, <span class="st">&#39;arg was not positive.&#39;</span></span></code></pre></div>
+<h3 data-number="2.2" id="why-use-newtype"><span class="header-section-number">2.2</span> Why use <code>NewType</code>?</h3>
+<p><code>NewType</code> offers a way to restrict the type of argument supplied
 to a function. Looking at the example above, we can see that
 <code>PositiveInt</code> is a subtype of <code>int</code>. This means that a function
 that accepts an <code>int</code> argument will also accept an argument of
 type <code>PositiveInt</code> without any hiccups. However, a function that
 accepts <code>PositiveInt</code> as an argument will not accept any
-run-of-the-mill <code>int</code> as its input (here, by "would not accept" we
+run-of-the-mill <code>int</code> as its input (here, by “would not accept” we
 mean that such an argument will not pass through the typechecker
-without an error).
-</p>
-
-<p>
-Our constructor function <code>make_positive_int</code> ensures that the only
+without an error).</p>
+<p>Our constructor function <code>make_positive_int</code> ensures that the only
 way to create a <code>PositiveInt</code> is to pass it through this
-function.
-</p>
-
-<p>
-This subtype and its constructor can then be used to create safer
+function.</p>
+<p>This subtype and its constructor can then be used to create safer
 functions that only accept the restricted type. For example, we
-can have:
-</p>
-
-<div class="org-src-container">
-<pre class="src src-python" id="org0928f30"># define a new type
-from math import log
-
-def safe_logarithm(p: PositiveInt) -&gt; float:
-    return math.log(p)
-
-safe_log(-5)  # Fails in typechecking as well as in runtime
-safe_log(5)   # Fails in typechecking only. Computes correctly at runtime.
-
-safe_log(make_positive_int(-5))  # Passes typecking. Raises ValueError and meaningful error message at runtime.
-safe_log(make_positive_int(5))   # Passes typechecking. Computes correctly at runtime.
-</pre>
-</div>
-</div>
-</div>
-
-<div id="outline-container-orgda87b0a" class="outline-3">
-<h3 id="orgda87b0a"><span class="section-number-3">2.3.</span> Type coercion</h3>
-<div class="outline-text-3" id="text-2-3">
-<p>
-Type coercion refers to the process by which the typechecker
+can have:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define a new type</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> log</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> safe_logarithm(p: PositiveInt) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> math.log(p)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>safe_log(<span class="op">-</span><span class="dv">5</span>)  <span class="co"># Fails in typechecking as well as in runtime</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>safe_log(<span class="dv">5</span>)   <span class="co"># Fails in typechecking only. Computes correctly at runtime.</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="op">-</span><span class="dv">5</span>))  <span class="co"># Passes typecking. Raises ValueError and meaningful error message at runtime.</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>safe_log(make_positive_int(<span class="dv">5</span>))   <span class="co"># Passes typechecking. Computes correctly at runtime.</span></span></code></pre></div>
+<h3 data-number="2.3" id="type-coercion"><span class="header-section-number">2.3</span> Type coercion</h3>
+<p>Type coercion refers to the process by which the typechecker
 changes the type of some of the variables to match function call
-signatures.
-</p>
-
-<div class="org-src-container">
-<pre class="src src-python" id="orga0b2f3a">a: int   = 2
-b: float = 3.0
-c = a + b
-</pre>
-</div>
-
-<p>
-In the above code example, if we ask the typechecker for the type of
+signatures.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a: <span class="bu">int</span>   <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b: <span class="bu">float</span> <span class="op">=</span> <span class="fl">3.0</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> a <span class="op">+</span> b</span></code></pre></div>
+<p>In the above code example, if we ask the typechecker for the type of
 <code>c</code>, then it will correctly guess that <code>c</code> is a <code>float</code>. How did it
 reach that conclusion? The answer is that the <code>+</code> operator is
 overloaded (details on how to write overloaded functions are given
 in a later section). Since one of the arguments is a <code>float</code>, python
-<i>coerces</i> <code>a</code> from an <code>int</code> into a <code>float</code> and then computes the sum
-of two <code>float</code>'s (which is also obviously a <code>float</code>).
-</p>
-
-<p>
-In general, typecheckers coerce type <code>A</code> into type <code>B</code> (if required)
-whenever they know that <code>A</code> is a subtype of <code>B</code>.
-</p>
-</div>
-</div>
-</div>
-
-<div id="outline-container-orgb4376d5" class="outline-2">
-<h2 id="orgb4376d5"><span class="section-number-2">3.</span> Importing more Types</h2>
-<div class="outline-text-2" id="text-3">
-<p>
-By importing from <code>typing</code>, we get access to some more types.
-</p>
-</div>
-
-<div id="outline-container-orgee55065" class="outline-3">
-<h3 id="orgee55065"><span class="section-number-3">3.1.</span> Basic data-structures</h3>
-<div class="outline-text-3" id="text-3-1">
-<div class="org-src-container">
-<pre class="src src-python" id="org7fb32b9">from typing import (Any, Dict, FrozenSet, List, Set, Tuple)
-
-a:  List[int]      = [1, 2]
-b:  List[str]      = ['one', 'two']
-c:  Dict[int, str] = {1: 'a', 2: 'b'}
-d:  Set[str]       = {'a', 'b', 'c'}
-e:  FrozenSet[str] = frozenset({'a', 'b', 'c'})
-
-f1: Tuple[str]           = ('a',)
-f2: Tuple[str, str]      = ('a', 'b')
-f3: Tuple[str, str, str] = ('a', 'b', 'c')
-f4: Tuple[str, ...]      = ('a', 'b', 'c')
-
-g1: Any       = 1
-g2: Any       = {'a', 'b'}
-g3: Any       = {1 : 'a', 2 : 'b'}
-g4: List[Any] = [1, 2, 'a', 'b']
-</pre>
-</div>
-</div>
-</div>
-
-<div id="outline-container-org9fc3df9" class="outline-3">
-<h3 id="org9fc3df9"><span class="section-number-3">3.2.</span> Understanding <code>Any</code></h3>
-<div class="outline-text-3" id="text-3-2">
-<p>
-<code>Any</code> is a sort of magic type. I like to think of <code>Any</code> as the
-type-theoretic counterpart of <code>object</code> in python's class
-hierarchy.
-</p>
-
-<p>
-Every object in python belongs to a class. And every class inherits
+<em>coerces</em> <code>a</code> from an <code>int</code> into a <code>float</code> and then computes the sum
+of two <code>float</code>’s (which is also obviously a <code>float</code>).</p>
+<p>In general, typecheckers coerce type <code>A</code> into type <code>B</code> (if required)
+whenever they know that <code>A</code> is a subtype of <code>B</code>.</p>
+<h2 data-number="3" id="importing-more-types"><span class="header-section-number">3</span> Importing more Types</h2>
+<p>By importing from <code>typing</code>, we get access to some more types.</p>
+<h3 data-number="3.1" id="basic-data-structures"><span class="header-section-number">3.1</span> Basic data-structures</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> typing <span class="im">import</span> (Any, Dict, FrozenSet, List, Set, Tuple)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>a:  List[<span class="bu">int</span>]      <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>b:  List[<span class="bu">str</span>]      <span class="op">=</span> [<span class="st">&#39;one&#39;</span>, <span class="st">&#39;two&#39;</span>]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>c:  Dict[<span class="bu">int</span>, <span class="bu">str</span>] <span class="op">=</span> {<span class="dv">1</span>: <span class="st">&#39;a&#39;</span>, <span class="dv">2</span>: <span class="st">&#39;b&#39;</span>}</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>d:  Set[<span class="bu">str</span>]       <span class="op">=</span> {<span class="st">&#39;a&#39;</span>, <span class="st">&#39;b&#39;</span>, <span class="st">&#39;c&#39;</span>}</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>e:  FrozenSet[<span class="bu">str</span>] <span class="op">=</span> <span class="bu">frozenset</span>({<span class="st">&#39;a&#39;</span>, <span class="st">&#39;b&#39;</span>, <span class="st">&#39;c&#39;</span>})</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>f1: Tuple[<span class="bu">str</span>]           <span class="op">=</span> (<span class="st">&#39;a&#39;</span>,)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>f2: Tuple[<span class="bu">str</span>, <span class="bu">str</span>]      <span class="op">=</span> (<span class="st">&#39;a&#39;</span>, <span class="st">&#39;b&#39;</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>f3: Tuple[<span class="bu">str</span>, <span class="bu">str</span>, <span class="bu">str</span>] <span class="op">=</span> (<span class="st">&#39;a&#39;</span>, <span class="st">&#39;b&#39;</span>, <span class="st">&#39;c&#39;</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>f4: Tuple[<span class="bu">str</span>, ...]      <span class="op">=</span> (<span class="st">&#39;a&#39;</span>, <span class="st">&#39;b&#39;</span>, <span class="st">&#39;c&#39;</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>g1: Any       <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>g2: Any       <span class="op">=</span> {<span class="st">&#39;a&#39;</span>, <span class="st">&#39;b&#39;</span>}</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>g3: Any       <span class="op">=</span> {<span class="dv">1</span> : <span class="st">&#39;a&#39;</span>, <span class="dv">2</span> : <span class="st">&#39;b&#39;</span>}</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>g4: List[Any] <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="st">&#39;a&#39;</span>, <span class="st">&#39;b&#39;</span>]</span></code></pre></div>
+<h3 data-number="3.2" id="understanding-any"><span class="header-section-number">3.2</span> Understanding <code>Any</code></h3>
+<p><code>Any</code> is a sort of magic type. I like to think of <code>Any</code> as the
+type-theoretic counterpart of <code>object</code> in python’s class
+hierarchy.</p>
+<p>Every object in python belongs to a class. And every class inherits
 methods from other classes. But what happens when we define a base
-class (a class that doesn't inherit from other classes)? Even in
+class (a class that doesn’t inherit from other classes)? Even in
 that case, python defaults to inheriting from a class called
 <code>object</code>. <code>Any</code> is similar. Every type is a subtype of <code>Any</code>, just
 as every class inherits from <code>object</code>. (I will have more to say
-about subtypes in the later sections).
-</p>
-
-<p>
-<code>Any</code> is the precise reason why type hints are optional in
-python. When the type-checker can't figure out the type of a
+about subtypes in the later sections).</p>
+<p><code>Any</code> is the precise reason why type hints are optional in
+python. When the type-checker can’t figure out the type of a
 variable on its own (and when no type hints are provided by the
-user), python simply defaults to usign <code>Any</code> as the variable's type.
-</p>
-</div>
-</div>
-
-<div id="outline-container-org78289f6" class="outline-3">
-<h3 id="org78289f6"><span class="section-number-3">3.3.</span> Optional and Union</h3>
-<div class="outline-text-3" id="text-3-3">
-<p>
-<code>Union</code> represents what in type-theory jargon are called sum-types.
-</p>
-
-<p>
-One freqently needs the union of a given type with
-<code>None</code>. Python's <code>typing</code> module therefore comes with the handy
+user), python simply defaults to usign <code>Any</code> as the variable’s type.</p>
+<h3 data-number="3.3" id="optional-and-union"><span class="header-section-number">3.3</span> Optional and Union</h3>
+<p><code>Union</code> represents what in type-theory jargon are called sum-types.</p>
+<p>One freqently needs the union of a given type with
+<code>None</code>. Python’s <code>typing</code> module therefore comes with the handy
 <code>Optional</code> type-constructor. The following code block illustrates
-the use of both of these.
-</p>
-
-<div class="org-src-container">
-<pre class="src src-python" id="org79cfab4">from typing import List, Optional, Union
-
-a: List[Union[int, str]] = [1, 2, 'a', 3, 'b']
-
-def unsafe_division(a: int, b: int) -&gt; Union[float, Exception]:
-   """Divide in an unsafe manner."""
-   if not b:
-       raise ValueError, 'Field axioms do not allow this.'
-   return a/b
-
-def optional_division(a: int, b: int) -&gt; Optional[float]:
-   """Return quotient is b is nonzero, else return None."""
-   return a/b if b else None
-</pre>
-</div>
-
-<p>
-Note that one might want to use either the unsafe or the optional
+the use of both of these.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> typing <span class="im">import</span> List, Optional, Union</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>a: List[Union[<span class="bu">int</span>, <span class="bu">str</span>]] <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="st">&#39;a&#39;</span>, <span class="dv">3</span>, <span class="st">&#39;b&#39;</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> unsafe_division(a: <span class="bu">int</span>, b: <span class="bu">int</span>) <span class="op">-&gt;</span> Union[<span class="bu">float</span>, <span class="pp">Exception</span>]:</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>   <span class="co">&quot;&quot;&quot;Divide in an unsafe manner.&quot;&quot;&quot;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> <span class="kw">not</span> b:</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>       <span class="cf">raise</span> <span class="pp">ValueError</span>, <span class="st">&#39;Field axioms do not allow this.&#39;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>   <span class="cf">return</span> a<span class="op">/</span>b</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> optional_division(a: <span class="bu">int</span>, b: <span class="bu">int</span>) <span class="op">-&gt;</span> Optional[<span class="bu">float</span>]:</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>   <span class="co">&quot;&quot;&quot;Return quotient is b is nonzero, else return None.&quot;&quot;&quot;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>   <span class="cf">return</span> a<span class="op">/</span>b <span class="cf">if</span> b <span class="cf">else</span> <span class="va">None</span></span></code></pre></div>
+<p>Note that one might want to use either the unsafe or the optional
 variant of division (depending on the context). Each approach has
 its own way of handling the exceptional case. The advantage of using
 type hints is that we get a good idea of how the function behaves
-just by looking at the call signature of the function!
-</p>
-
-<p>
-<b>Side note:</b> <code>Exception</code> is an in-built class in python. Almost all
+just by looking at the call signature of the function!</p>
+<p><strong>Side note:</strong> <code>Exception</code> is an in-built class in python. Almost all
 exceptions and errors are inherited from the base class <code>Exception</code>.
-(The ones that aren't are inherited from <code>BaseException</code>).
-</p>
-</div>
-</div>
-
-<div id="outline-container-org5d68b35" class="outline-3">
-<h3 id="org5d68b35"><span class="section-number-3">3.4.</span> The <code>cast</code> function</h3>
-<div class="outline-text-3" id="text-3-4">
-<p>
-This is a function that lets you do two things:
-</p>
-<ul class="org-ul">
+(The ones that aren’t are inherited from <code>BaseException</code>).</p>
+<h3 data-number="3.4" id="the-cast-function"><span class="header-section-number">3.4</span> The <code>cast</code> function</h3>
+<p>This is a function that lets you do two things:</p>
+<ul>
 <li>with <code>cast</code>, you can resolve ambiguities in the type (in case the typechecker needs some help).</li>
 <li>you can cheat the typechecker.</li>
 </ul>
-
-<div class="org-src-container">
-<pre class="src src-python" id="orgdf671b9">from typing import cast, Union
-
-def madeup_example(a: Union[int, str]) -&gt; int:
-    if hasattr(a, 'split'):
-        # must be a string
-        a_str = cast(str, a)
-        return ord(a_str[0])
-    # must be an integer
-    a_int = cast(int, a)
-    return a_int + 1
-
-print(madeup_example('abc'))
-print(madeup_example(5))
-</pre>
-</div>
-</div>
-</div>
-</div>
-
-
-<div id="outline-container-orgfd66a58" class="outline-2">
-<h2 id="orgfd66a58"><span class="section-number-2">4.</span> <span class="todo TODO">TODO</span> Function types</h2>
-<div class="outline-text-2" id="text-4">
-</div>
-<div id="outline-container-org89088f1" class="outline-3">
-<h3 id="org89088f1"><span class="section-number-3">4.1.</span> Call signatures for functions</h3>
-</div>
-<div id="outline-container-orgc61a903" class="outline-3">
-<h3 id="orgc61a903"><span class="section-number-3">4.2.</span> Callable</h3>
-</div>
-<div id="outline-container-org8691f8c" class="outline-3">
-<h3 id="org8691f8c"><span class="section-number-3">4.3.</span> Map, reduce, filter</h3>
-</div>
-<div id="outline-container-org0a46454" class="outline-3">
-<h3 id="org0a46454"><span class="section-number-3">4.4.</span> Polymosphism via single-dispatch a.k.a. overloaded functions</h3>
-</div>
-</div>
-<div id="outline-container-org33ab243" class="outline-2">
-<h2 id="org33ab243"><span class="section-number-2">5.</span> <span class="todo TODO">TODO</span> Other special types</h2>
-<div class="outline-text-2" id="text-5">
-</div>
-<div id="outline-container-orga1f3d5c" class="outline-3">
-<h3 id="orga1f3d5c"><span class="section-number-3">5.1.</span> Literal</h3>
-</div>
-<div id="outline-container-orgc153594" class="outline-3">
-<h3 id="orgc153594"><span class="section-number-3">5.2.</span> Final</h3>
-</div>
-<div id="outline-container-org59afda8" class="outline-3">
-<h3 id="org59afda8"><span class="section-number-3">5.3.</span> NamedTuple</h3>
-</div>
-<div id="outline-container-org35265b1" class="outline-3">
-<h3 id="org35265b1"><span class="section-number-3">5.4.</span> Counter</h3>
-</div>
-<div id="outline-container-org29fe769" class="outline-3">
-<h3 id="org29fe769"><span class="section-number-3">5.5.</span> IO</h3>
-</div>
-</div>
-<div id="outline-container-org30aeeb4" class="outline-2">
-<h2 id="org30aeeb4"><span class="section-number-2">6.</span> <span class="todo TODO">TODO</span> Type classes</h2>
-<div class="outline-text-2" id="text-6">
-</div>
-<div id="outline-container-org57367b0" class="outline-3">
-<h3 id="org57367b0"><span class="section-number-3">6.1.</span> Iterator</h3>
-</div>
-<div id="outline-container-orga7ca96f" class="outline-3">
-<h3 id="orga7ca96f"><span class="section-number-3">6.2.</span> Sized</h3>
-</div>
-<div id="outline-container-org5a7c033" class="outline-3">
-<h3 id="org5a7c033"><span class="section-number-3">6.3.</span> Generator</h3>
-</div>
-<div id="outline-container-org9c81880" class="outline-3">
-<h3 id="org9c81880"><span class="section-number-3">6.4.</span> Iterable</h3>
-</div>
-<div id="outline-container-org0892dc9" class="outline-3">
-<h3 id="org0892dc9"><span class="section-number-3">6.5.</span> Collection</h3>
-</div>
-<div id="outline-container-org1432148" class="outline-3">
-<h3 id="org1432148"><span class="section-number-3">6.6.</span> AbstractSet</h3>
-</div>
-</div>
-<div id="outline-container-org232f63b" class="outline-2">
-<h2 id="org232f63b"><span class="section-number-2">7.</span> <span class="todo TODO">TODO</span> Generic Types</h2>
-<div class="outline-text-2" id="text-7">
-</div>
-<div id="outline-container-org8ccf55f" class="outline-3">
-<h3 id="org8ccf55f"><span class="section-number-3">7.1.</span> Covariant and contravariant types</h3>
-</div>
-</div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> typing <span class="im">import</span> cast, Union</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> madeup_example(a: Union[<span class="bu">int</span>, <span class="bu">str</span>]) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">hasattr</span>(a, <span class="st">&#39;split&#39;</span>):</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="co"># must be a string</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        a_str <span class="op">=</span> cast(<span class="bu">str</span>, a)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">ord</span>(a_str[<span class="dv">0</span>])</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># must be an integer</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    a_int <span class="op">=</span> cast(<span class="bu">int</span>, a)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a_int <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(madeup_example(<span class="st">&#39;abc&#39;</span>))</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(madeup_example(<span class="dv">5</span>))</span></code></pre></div>
+<h2 data-number="4" id="todo-function-types"><span class="header-section-number">4</span> <span class="todo TODO">TODO</span> Function types</h2>
+<h3 data-number="4.1" id="call-signatures-for-functions"><span class="header-section-number">4.1</span> Call signatures for functions</h3>
+<h3 data-number="4.2" id="callable"><span class="header-section-number">4.2</span> Callable</h3>
+<h3 data-number="4.3" id="map-reduce-filter"><span class="header-section-number">4.3</span> Map, reduce, filter</h3>
+<h3 data-number="4.4" id="polymosphism-via-single-dispatch-a.k.a.-overloaded-functions"><span class="header-section-number">4.4</span> Polymosphism via single-dispatch a.k.a. overloaded functions</h3>
+<h2 data-number="5" id="todo-other-special-types"><span class="header-section-number">5</span> <span class="todo TODO">TODO</span> Other special types</h2>
+<h3 data-number="5.1" id="literal"><span class="header-section-number">5.1</span> Literal</h3>
+<h3 data-number="5.2" id="final"><span class="header-section-number">5.2</span> Final</h3>
+<h3 data-number="5.3" id="namedtuple"><span class="header-section-number">5.3</span> NamedTuple</h3>
+<h3 data-number="5.4" id="counter"><span class="header-section-number">5.4</span> Counter</h3>
+<h3 data-number="5.5" id="io"><span class="header-section-number">5.5</span> IO</h3>
+<h2 data-number="6" id="todo-type-classes"><span class="header-section-number">6</span> <span class="todo TODO">TODO</span> Type classes</h2>
+<h3 data-number="6.1" id="iterator"><span class="header-section-number">6.1</span> Iterator</h3>
+<h3 data-number="6.2" id="sized"><span class="header-section-number">6.2</span> Sized</h3>
+<h3 data-number="6.3" id="generator"><span class="header-section-number">6.3</span> Generator</h3>
+<h3 data-number="6.4" id="iterable"><span class="header-section-number">6.4</span> Iterable</h3>
+<h3 data-number="6.5" id="collection"><span class="header-section-number">6.5</span> Collection</h3>
+<h3 data-number="6.6" id="abstractset"><span class="header-section-number">6.6</span> AbstractSet</h3>
+<h2 data-number="7" id="todo-generic-types"><span class="header-section-number">7</span> <span class="todo TODO">TODO</span> Generic Types</h2>
+<h3 data-number="7.1" id="covariant-and-contravariant-types"><span class="header-section-number">7.1</span> Covariant and contravariant types</h3>
 </div>
 <div id="postamble" class="status">
-<p class="author">Author: Vaibhav Karve</p>
-<p class="date">Created: 2024-02-04 Sun 21:01</p>
+<p class="author">Author: <a href="index.html">Vaibhav Karve</a></p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

@@ -1,0 +1,129 @@
+---
+title: "Vaibhav Karve"
+subtitle: "[CV](CV.pdf) [GitHub](https://github.com/vaibhavkarve) [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/) [GitLab](https://git.math.illinois.edu/vkarve2)"
+home-link: false
+number-sections: false
+---
+
+Name in Devanagari: वैभव कर्वे    Name in IPA: ʋəibʱəʋə kərʋeː
+
+I am a Data Scientist at [SimSpace](https://simspace.com/). In 2021 I received my PhD from the
+[Department of Mathematics](https://math.illinois.edu) at the University of Illinois at Urbana-Champaign
+under the advisement of [Anil N. Hirani](https://faculty.math.illinois.edu/~hirani/).
+
+My research interests lie in data science, graph theory, logic, algorithms
+and computational topology. I am currently writing my doctoral thesis,
+titled *Graphical structure of unsatisfiable boolean formulae* which
+combines the tools of graph theory and topology to analyze boolean
+satisfiability -- a classic problem in logic and computer science.
+
+I am also looking to extend my doctoral work towards the upcoming and adjacent
+field of computer-assisted formalized mathematics and interactive theorem
+proving (in particular, with the Lean theorem prover).
+
+# Research
+
+- List of journal publications
+
+|      |                                                           |                                                                                                                                  |
+|------|-----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| 2021 | **Karve**, Hirani                                         | [GraphSAT -- a decision problem connecting satisfiability and graph theory](https://arxiv.org/abs/2105.11390)                    |
+| 2021 | **Karve**, Yager, Abolhelm, Work, Sowers                  | [Seasonal Disorder in Urban Traffic Patterns: A Low Rank Analysis](https://link.springer.com/article/10.1007/s42421-021-00033-4) |
+| 2020 | **Karve**, Hirani                                         | [The complete set of minimal simple graphs that support unsatisfiable 2-CNFs](https://doi.org/10.1016/j.dam.2019.12.017)         |
+| 2017 | Wu, Shindnes, **Karve**, Yager, Work, Chakraborty, Sowers | [Congestion Barcodes: Exploring the Topology of Urban Congestion Using Persistent Homology](https://arxiv.org/abs/1707.08557)    |
+
+These publications are also listed at [UIUC math](https://math.illinois.edu/graduate-papers) and [Google scholar](https://scholar.google.com/citations?hl=en&user=_JqNTooAAAAJ).
+
+- [Graph satisfiability](satisfiability/index.md)[^1]
+- [Model theory in Lean](igl2020.md)
+- [Axiomatic geometry in Lean](leanteach_2020.md)
+- [Manhattan traffic](manhattan_traffic.md)
+- Past projects
+  - On the pullback of real exterior forms
+  - [Congestion barcodes](congestion_barcodes.md)
+
+# Teaching
+
+My ever-evolving [teaching philosophy](Teaching_Philosophy_Statement.pdf).
+
+- Math490: Computational mathematics
+
+- Merit program @ Math UIUC
+
+- [Model theory in Lean @ Illinois Geometry Lab](igl2020.md)
+
+- [LeanTeach 2020 @ Illinois Geometry Lab + UniHigh Summer program](leanteach_2020.md)
+
+- Classical constructions @ Summer Illinois Math Camp, UIUC
+
+- Past courses
+
+  |             |     |                                                                          |
+  |-------------|-----|--------------------------------------------------------------------------|
+  | 2021 Spring | TA  | **Math 241** (*Merit*) Calculus III                                      |
+  | 2020 Fall   | RA  | supervisor: Anil N. Hirani                                               |
+  | 2020 Spring | TA  | **Math 490** Computational Mathematics                                   |
+  | 2019 Summer | RA  | Dabid G. Bourgin Fellow                                                  |
+  | 2019 Spring | TA  | **Math 490** Computational Mathematics                                   |
+  | 2019 Fall   | RA  | supervisor: Anil N. Hirani                                               |
+  | 2018 Spring | RA  | supervisor: Richard Sowers                                               |
+  | 2018 Fall   | TA  | **Math 285** (*Merit*) Intro to differential equations + Merit TA mentor |
+  | 2017 Summer | RA  | supervisor: Richard Sowers                                               |
+  | 2017 Spring | TA  | **Math 231** (*Merit*) Calculus II                                       |
+  | 2017 Fall   | TA  | **Math 241** (*Merit*) Calculus III + Merit TA mentoring                 |
+  | 2016 Spring | TA  | **Math 241** Calculus III                                                |
+  | 2016 Fall   | TA  | **Math 221** (*Merit*) Calculus I                                        |
+  | 2015 Fall   | TA  | **Math 241** Calculus III                                                |
+
+# Notes
+
+These are mostly notes I have taken as part of self-studying various
+things. They are not meant to be comprehensive notes -- just a collection of
+things I found interesting at different times and wished to keep a record of.
+
+- [Algebraic geometry](algebraic_geometry.pdf)
+- [Algebraic topology](algebraic_topology.pdf)
+- [Boolean satisfiability](boolean_satisfiability.md)
+- [Category theory and haskell](category_theory_and_haskell.pdf)
+- [Combinatorial vector fields](combinatorial_vector_fields.pdf)
+- [Coq](coq.pdf)
+- [Esperanto](esperanto.pdf)
+- [Geometry](geometry.md)
+- [Git workflow](git_workflow.md)
+- [Haskell](haskell.pdf)
+- [Homology](homology.pdf)
+- How I set up this website
+  - pages are written in Markdown and converted to HTML with [Pandoc](https://pandoc.org/),
+  - also set up the sitemap.
+- [Lambda calculus](lambda_calculus.pdf)
+- [Linear programming](linear_programming.md)
+- Logic
+- [Lua](lua.pdf)
+- [Mathematical tidbits](tidbits.md)
+- [Model theory](model_theory.md)
+- [Persistent homology](persistent_homology.pdf)
+- [Philosophy](philosophy.pdf)
+- [Python data model](python_data_model.md)
+- [Python multiprocessing](python_multiprocessing.md)
+- [Python sqlite3](python_sqlite.html)
+- [Python's type theory](pytype.md)
+- [Satisfiability ala Knuth](taocp_sat.md)
+- [Theory of computation](theory_of_computation.md)
+- [Type theory](type_theory.md)
+
+# Everything else
+
+- [6174 : Kaprekar's constant visualized](6174.md)
+- [My areas of interest according to the Mathematics Subject Classification](msc.md)
+- Plots and graphs I generated
+- First attempt at publishing package : multihypergraph on PyPI
+- [Recognizing patterns in New York traffic : 4 min video](https://mediaspace.illinois.edu/media/t/1_6n9da3ph/10797641)
+  as part of UIUC Graduate College's Research Live! 2016 competition.
+- Slides from my talks
+- Photos from conferences
+- My Klein bottle
+- [My Goodreads profile](https://goodreads.com/vaibhavkarve)
+
+# Footnotes
+
+[^1]: this work was funded in Fall 2020 by the [David G. Bourgin Mathematics Fellowship](https://math.illinois.edu/academics/graduate-program/funding/graduate-awards-and-fellowships/david-g-bourgin-mathematics).
