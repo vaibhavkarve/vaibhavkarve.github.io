@@ -69,11 +69,10 @@ We settled on formalizing Axiomatic Geometry of three types:
 Throughout the duration of the project, we create extensive notes on everything
 we learned, any problems we encountered and all the approaches we tried when
 attempting to solve those problems. These notes were collected in the form of a
-project wiki that is hosted at [IllinoisWiki LeanTeach 2020](https://wiki.illinois.edu/wiki/display/LT2020). This wiki serves as
-a lab-notebook + documentation.
+project wiki, which served as a lab-notebook + documentation.
 
 I-STEM education initiative featured a news article that mentioned our project
--- [Uni high students experience math research during IGL's summer program](https://www.istem.illinois.edu/news/uni.high.igl.research.20.html).
+-- [Uni high students experience math research during IGL's summer program](https://istem.illinois.edu/news/uni.high.igl.research.20.html).
 
 Below is a video recording of the project being presented as part of the IGL
 open house.

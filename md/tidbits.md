@@ -98,7 +98,7 @@ where $\alpha_x = \sqrt{D(x)}$.
 
 # Stern sequence
 
-Bruce Reznick has some [notes on these](https://faculty.math.illinois.edu/~reznick/595-ch1.pdf).
+Bruce Reznick has some [notes on these](https://reznick.web.illinois.edu/595-ch1.pdf).
 
 ``` lean
 def s : ℕ → ℕ
@@ -133,7 +133,7 @@ Type
 :   article
 
 Reference
-:   <https://www.math.utk.edu/~kens/Notices_article.pdf>
+:   <https://web.math.utk.edu/~kens/Notices_article.pdf>
 
 Key idea
 :   Triangulation → Circle packing → Conformal mapping →
