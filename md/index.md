@@ -124,6 +124,6 @@ things I found interesting at different times and wished to keep a record of.
 - My Klein bottle
 - [My Goodreads profile](https://goodreads.com/vaibhavkarve)
 
-# Footnotes
+# Footnotes {#footnotes-heading}
 
 [^1]: this work was funded in Fall 2020 by the [David G. Bourgin Mathematics Fellowship](https://math.illinois.edu/academics/graduate-program/funding/graduate-awards-and-fellowships/david-g-bourgin-mathematics).

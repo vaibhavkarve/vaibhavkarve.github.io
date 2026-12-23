@@ -1,0 +1,70 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Shell scripts
+        run: shellcheck ./*.sh
+      - name: Justfile
+        if: always()
+        run: pipx run --spec rust-just==1.60.0 just --summary
+      - name: Workflows
+        if: always()
+        run: pipx run --spec actionlint-py==1.7.12.25 actionlint
+      - name: Markdown
+        if: always()
+        run: npm run lint:md
+      - name: CSS
+        if: always()
+        run: npm run lint:css
+      - name: HTML
+        if: always()
+        run: npm run lint:html
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    env:
+      PANDOC_VERSION: "3.9"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Pandoc
+        run: |
+          curl -fsSL --retry 3 -o /tmp/pandoc.deb \
+            "https://github.com/jgm/pandoc/releases/download/$PANDOC_VERSION/pandoc-$PANDOC_VERSION-1-amd64.deb"
+          sudo dpkg -i /tmp/pandoc.deb
+      - run: ./build.sh
+      - name: Check that the committed HTML is up to date
+        run: |
+          git add --all
+          if ! git diff --cached --stat --exit-code; then
+            echo "::error::The generated files differ from the committed ones. Run 'just htmls' and commit the result."
+            git diff --cached
+            exit 1
+          fi
+
+  links:
+    name: Internal links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --include-fragments --no-progress .

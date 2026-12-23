@@ -21,8 +21,7 @@ summarized in the following [final poster](leanteach_poster.pdf), [project repor
 - Alex Dolcos (Frankel scholar)
 - Nicholas Phillips (Frankel scholar)
 
-
-![](img/leanteach2020_team.png)
+![](img/leanteach2020_team.png){alt="Screenshot of a Zoom call with the five members of the team"}
 
 # Project Goals
 
@@ -76,8 +75,8 @@ open house.
 
 <iframe id="kmsembed-1_mxgjcfr4" width="640" height="394"
 src="https://mediaspace.illinois.edu/embed/secure/iframe/entryId/1_mxgjcfr4/uiConfId/26883701"
-class="kmsembed" allowfullscreen webkitallowfullscreen
-mozAllowFullScreen allow="autoplay *; fullscreen *; encrypted-media *"
+class="kmsembed" allowfullscreen
+allow="autoplay *; fullscreen *; encrypted-media *"
 referrerPolicy="no-referrer-when-downgrade" sandbox="allow-forms
 allow-same-origin allow-scripts allow-top-navigation
 allow-pointer-lock allow-popups allow-modals allow-orientation-lock
