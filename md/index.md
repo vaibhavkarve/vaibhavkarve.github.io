@@ -21,6 +21,13 @@ satisfiability -- a classic problem in logic and computer science.
 I am also interested in computer-assisted formalized mathematics and interactive
 theorem proving, in particular with the Lean theorem prover.
 
+# Writing
+
+::: {.posts prefix="writing/" limit=3}
+:::
+
+[All posts](writing/index.md) and the [RSS feed](feed.xml)
+
 # Research
 
 - List of journal publications

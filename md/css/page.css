@@ -127,6 +127,16 @@ figure { margin: 0 auto; padding: 1em; text-align: center; }
 figcaption { color: var(--muted); font-size: 95%; margin: 1em 0; }
 figcaption::before { counter-increment: figure; content: "Figure " counter(figure) ": "; }
 
+/* Charts drawn as SVG in a page, so that they follow the theme */
+.chart { width: 100%; height: auto; font-size: .9rem; }
+.chart text { fill: var(--text); }
+.chart .label { font-weight: bold; }
+.chart .grid { stroke: var(--border); stroke-opacity: .35; }
+.chart .split { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .lose { fill: var(--link); }
+.chart .gain { fill: var(--border); }
+@media (max-width: 40rem) { .chart { font-size: 1.25rem; } }
+
 /* Footnotes */
 section.footnotes { font-size: 1.0625rem; font-style: normal; }
 

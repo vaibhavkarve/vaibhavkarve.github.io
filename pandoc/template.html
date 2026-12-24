@@ -18,6 +18,7 @@ $endif$
 <meta property="og:site_name" content="Vaibhav Karve" />
 <link rel="icon" href="$root$favicon.ico" sizes="32x32" />
 <link rel="icon" href="$root$favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="application/rss+xml" title="Vaibhav Karve" href="$root$feed.xml" />
 <script>
 // Apply the visitor's saved theme before the page is drawn.
 try {
@@ -62,6 +63,9 @@ $endif$
 <h1 class="title">$title$</h1>
 $if(subtitle)$
 <p class="subtitle">$subtitle$</p>
+$endif$
+$if(date)$
+<p class="subtitle"><time datetime="$date$">$date$</time></p>
 $endif$
 $if(home)$
 <nav class="subtitle" aria-label="Site"><a href="$root$index.html">Home</a></nav>

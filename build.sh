@@ -37,6 +37,9 @@ while IFS= read -r file; do
     cp "md/$file" "$site/$file"
 done
 
+echo "feed"
+pandoc lua pandoc/feed.lua > "$site/feed.xml"
+
 pages=$(cd md && find . -type f -name '*.md' ! -name '.*' | sed 's|^\./||' | LC_ALL=C sort)
 for page in $pages; do
     set --
