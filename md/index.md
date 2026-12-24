@@ -8,8 +8,9 @@ number-sections: false
 
 I am a Senior Data Scientist at [SimSpace](https://simspace.com/), where I lead
 projects that apply data science, mathematics and algorithms to cybersecurity. I have
-worked on cyber risk and cyber insurance, automated detection and triage of security
-alerts, and the scoring of live-fire exercises on cyber ranges. I have a PhD in
+worked on AI for offensive and defensive cyber operations, including safety and
+capability evaluations, as well as cyber risk and cyber insurance, automated detection
+and triage of security alerts, and the scoring of live-fire exercises on cyber ranges. I have a PhD in
 mathematics, and I write open-source Python packages for logic and probability.
 
 Some of my work:
