@@ -23,12 +23,12 @@ Each page starts with a header:
 ```yaml
 ---
 title: "Page title"
+date: 2026-01-31       # only for posts, see below
 subtitle: "Optional line under the title"
 description: "One sentence for search results and link previews"
 toc-depth: 2           # levels in the table of contents; leave out for no table
 number-sections: false # leave out to number the sections
 home-link: false       # leave out to show the Home link
-date: 2026-01-31       # only for posts, see below
 emphasis-lang: de      # the language of *emphasized* words, if it is not English
 ---
 ```
