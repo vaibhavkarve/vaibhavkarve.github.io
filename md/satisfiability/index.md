@@ -24,6 +24,85 @@ Slides for thesis defense
 PhD thesis
 :   [pdf](thesis.pdf)
 
+# In short
+
+**The problem.** Can a list of yes-or-no conditions all hold at once? This question,
+called *boolean satisfiability* or SAT, was the first problem proved to be NP-complete.
+Computers solve versions of it to check software and to plan schedules.
+
+**The idea.** Draw each yes-or-no variable as a point, and join the points that appear
+in the same condition. The drawing forgets the details of the conditions and keeps only
+how they are connected. We asked how much that shape alone can tell us. A graph is
+called satisfiable if *every* set of conditions with that shape can be satisfied.
+
+**The result.** When each condition involves two variables, the answer is complete. A
+graph fails exactly when one of four small graphs is hidden inside it, and a computer
+can check for them quickly. With three variables per condition, my thesis gives rules
+that simplify a graph without changing the answer, and a list of failing graphs found
+by computer search. The thesis leaves the full list open.
+
+```{=html}
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-labelledby="graphs-title" class="diagram">
+<title id="graphs-title">Drawings of the four graphs: the complete graph on four vertices, the butterfly, the bowtie, and the complete tripartite graph with parts of size 1, 1 and 3</title>
+<line x1="80" y1="20" x2="34" y2="100" class="edge" />
+<line x1="80" y1="20" x2="126" y2="100" class="edge" />
+<line x1="80" y1="20" x2="80" y2="74" class="edge" />
+<line x1="34" y1="100" x2="126" y2="100" class="edge" />
+<line x1="34" y1="100" x2="80" y2="74" class="edge" />
+<line x1="126" y1="100" x2="80" y2="74" class="edge" />
+<circle cx="80" cy="20" r="6" class="cell" />
+<circle cx="34" cy="100" r="6" class="cell" />
+<circle cx="126" cy="100" r="6" class="cell" />
+<circle cx="80" cy="74" r="6" class="cell" />
+<text x="80" y="146" text-anchor="middle" class="label">K<tspan dy="4" font-size="75%">4</tspan></text>
+<line x1="240" y1="66" x2="194" y2="32" class="edge" />
+<line x1="240" y1="66" x2="194" y2="100" class="edge" />
+<line x1="240" y1="66" x2="286" y2="32" class="edge" />
+<line x1="240" y1="66" x2="286" y2="100" class="edge" />
+<line x1="194" y1="32" x2="194" y2="100" class="edge" />
+<line x1="286" y1="32" x2="286" y2="100" class="edge" />
+<circle cx="240" cy="66" r="6" class="cell" />
+<circle cx="194" cy="32" r="6" class="cell" />
+<circle cx="194" cy="100" r="6" class="cell" />
+<circle cx="286" cy="32" r="6" class="cell" />
+<circle cx="286" cy="100" r="6" class="cell" />
+<text x="240" y="146" text-anchor="middle" class="label">Butterfly</text>
+<line x1="340" y1="34" x2="340" y2="98" class="edge" />
+<line x1="340" y1="34" x2="378" y2="66" class="edge" />
+<line x1="340" y1="98" x2="378" y2="66" class="edge" />
+<line x1="378" y1="66" x2="422" y2="66" class="edge" />
+<line x1="422" y1="66" x2="460" y2="34" class="edge" />
+<line x1="422" y1="66" x2="460" y2="98" class="edge" />
+<line x1="460" y1="34" x2="460" y2="98" class="edge" />
+<circle cx="340" cy="34" r="6" class="cell" />
+<circle cx="340" cy="98" r="6" class="cell" />
+<circle cx="378" cy="66" r="6" class="cell" />
+<circle cx="422" cy="66" r="6" class="cell" />
+<circle cx="460" cy="34" r="6" class="cell" />
+<circle cx="460" cy="98" r="6" class="cell" />
+<text x="400" y="146" text-anchor="middle" class="label">Bowtie</text>
+<line x1="508" y1="102" x2="612" y2="102" class="edge" />
+<line x1="508" y1="102" x2="560" y2="20" class="edge" />
+<line x1="508" y1="102" x2="560" y2="48" class="edge" />
+<line x1="508" y1="102" x2="560" y2="76" class="edge" />
+<line x1="612" y1="102" x2="560" y2="20" class="edge" />
+<line x1="612" y1="102" x2="560" y2="48" class="edge" />
+<line x1="612" y1="102" x2="560" y2="76" class="edge" />
+<circle cx="508" cy="102" r="6" class="cell" />
+<circle cx="612" cy="102" r="6" class="cell" />
+<circle cx="560" cy="20" r="6" class="cell" />
+<circle cx="560" cy="48" r="6" class="cell" />
+<circle cx="560" cy="76" r="6" class="cell" />
+<text x="560" y="146" text-anchor="middle" class="label">K<tspan dy="4" font-size="75%">1,1,3</tspan></text>
+</svg>
+<figcaption>The four graphs. A simple graph is unsatisfiable exactly when it contains one of them as a topological minor.</figcaption>
+</figure>
+```
+
+**The software.** I wrote [`graphsat`](https://github.com/vaibhavkarve/graphsat), an
+open-source Python package, to run the search and to check the steps.
+
 # Definitions
 
 ## SAT
