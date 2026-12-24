@@ -16,6 +16,14 @@ $if(url)$
 <meta property="og:url" content="$url$" />
 $endif$
 <meta property="og:site_name" content="Vaibhav Karve" />
+$if(image)$
+<meta property="og:image" content="https://vaibhavkarve.github.io/$image$" />
+<meta property="og:image:alt" content="$image-alt$" />
+$else$
+<meta property="og:image" content="https://vaibhavkarve.github.io/img/preview.png" />
+<meta property="og:image:alt" content="Vaibhav Karve: data science, mathematics and open-source software" />
+$endif$
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="$root$favicon.ico" sizes="32x32" />
 <link rel="icon" href="$root$favicon.svg" type="image/svg+xml" />
 <script>
