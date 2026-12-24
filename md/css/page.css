@@ -119,6 +119,23 @@ mjx-container[display="true"] { overflow: auto hidden; }
 .diagram .frame { fill: none; stroke: var(--border); }
 @media (max-width: 40rem) { .diagram { font-size: 1.25rem; } }
 
+/* The graph at the top of every page, drawn as SVG so that it follows the theme */
+.graph .face { fill: var(--accent); opacity: .12; }
+.graph .edge { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linejoin: round; }
+.graph .vertex { fill: var(--accent); }
+.graph .cut-vertex { fill: var(--link); }
+.graph-bold { display: block; width: min(24rem, 75%); margin: 1rem auto 0; }
+
+/* In the left margin on wide screens. On narrow ones, small enough to stay above the title. */
+.graph-faded {
+    position: absolute;
+    top: .5rem;
+    left: .75rem;
+    z-index: -1;
+    width: clamp(6.5rem, (100vw - 44rem) / 2 - 3rem, 16rem);
+    opacity: .3;
+}
+
 /* Lists */
 li > p:only-child { margin: 0; }
 .word-list ul { columns: 9rem; }
@@ -156,5 +173,5 @@ section.footnotes { font-size: 1.0625rem; font-style: normal; }
 
 @media print {
     :root:root { color-scheme: light; }
-    #theme-toggle, .skip-link { display: none; }
+    #theme-toggle, .skip-link, .graph-faded { display: none; }
 }
