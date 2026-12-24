@@ -25,11 +25,11 @@ Each page starts with a header:
 title: "Page title"
 subtitle: "Optional line under the title"
 description: "One sentence for search results and link previews"
+image: img/plot.png    # picture for link previews, 1200 by 630 pixels; leave out for the standard one
+image-alt: "A plot"    # describes that picture
 toc-depth: 2           # levels in the table of contents; leave out for no table
 number-sections: false # leave out to number the sections
 home-link: false       # leave out to show the Home link
-image: img/plot.png    # picture for link previews, 1200 by 630 pixels; leave out for the standard one
-image-alt: "A plot"    # describes that picture
 emphasis-lang: de      # the language of *emphasized* words, if it is not English
 ---
 ```
