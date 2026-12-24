@@ -19,6 +19,14 @@ rm -rf "$site"
 # Print the value of a key from a page's YAML header.
 header() { sed -n "2,/^---\$/s/^$1: *//p" "$2"; }
 
+# Print the public address of a page, without a final index.html.
+address() {
+    case $1 in
+        index.html | */index.html) echo "https://vaibhavkarve.github.io/${1%index.html}" ;;
+        *) echo "https://vaibhavkarve.github.io/$1" ;;
+    esac
+}
+
 # render PATH < MARKDOWN: write PATH in the site, using the page options in $@.
 render() {
     out=$1; shift
@@ -27,8 +35,9 @@ render() {
     root=$(dirname "$out" | sed 's|[^/.][^/]*|..|g; s|^\.$||; s|\(.\)$|\1/|')
     # GitHub Pages shows 404.html for a missing page at any depth.
     [ "$out" != 404.html ] || root=/
-    pandoc --defaults pandoc/defaults.yaml --variable root="$root" \
-        --variable url="https://vaibhavkarve.github.io/$out" --output "$site/$out" "$@"
+    # The missing-page notice has no address of its own.
+    [ "$out" = 404.html ] || set -- "$@" --variable url="$(address "$out")"
+    pandoc --defaults pandoc/defaults.yaml --variable root="$root" --output "$site/$out" "$@"
 }
 
 (cd md && find . -type f ! -name '*.md' ! -name '*~' ! -name '.*' | sed 's|^\./||') |
@@ -52,3 +61,13 @@ done
 echo "sitemap"
 # shellcheck disable=SC2046 # page names contain no spaces
 (cd md && pandoc lua ../pandoc/sitemap.lua $(echo "$pages" | grep -vx 404.md)) | render sitemap.html --variable home=true
+
+# The same list for search engines. See https://www.sitemaps.org/protocol.html
+{
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    for page in $pages; do
+        [ "$page" = 404.md ] || echo "  <url><loc>$(address "${page%.md}.html")</loc></url>"
+    done
+    echo '</urlset>'
+} > "$site/sitemap.xml"

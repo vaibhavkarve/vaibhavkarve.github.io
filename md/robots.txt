@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vaibhavkarve.github.io/sitemap.xml
+Sitemap: https://vaibhavkarve.github.io/distribution-algebra/sitemap.xml
+Sitemap: https://vaibhavkarve.github.io/normal-form/sitemap.xml

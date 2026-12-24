@@ -14,6 +14,7 @@ $endif$
 <meta property="og:type" content="website" />
 $if(url)$
 <meta property="og:url" content="$url$" />
+<link rel="canonical" href="$url$" />
 $endif$
 <meta property="og:site_name" content="Vaibhav Karve" />
 <link rel="icon" href="$root$favicon.ico" sizes="32x32" />
@@ -25,6 +26,32 @@ try {
   if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
 } catch { /* storage is blocked: follow the system setting */ }
 </script>
+$if(profile)$
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Vaibhav Karve",
+    "alternateName": "वैभव कर्वे",
+    "url": "$url$",
+    "description": "$description$",
+    "jobTitle": "Senior Data Scientist",
+    "worksFor": { "@type": "Organization", "name": "SimSpace", "url": "https://simspace.com/" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of Illinois at Urbana-Champaign" },
+      { "@type": "CollegeOrUniversity", "name": "Indian Institute of Science Education and Research, Kolkata" }
+    ],
+    "sameAs": [
+      "https://github.com/vaibhavkarve",
+      "https://www.linkedin.com/in/vaibhav-karve/",
+      "https://scholar.google.com/citations?user=_JqNTooAAAAJ"
+    ]
+  }
+}
+</script>
+$endif$
 $if(highlighting-css)$
 <style>
 $highlighting-css$
