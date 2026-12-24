@@ -6,9 +6,11 @@ home-link: false
 number-sections: false
 ---
 
-I am a Senior Data Scientist at [SimSpace](https://simspace.com/), where I lead data
-science projects in cybersecurity and cyber-risk. I have a PhD in mathematics, and I
-write open-source Python packages for logic and probability.
+I am a Senior Data Scientist at [SimSpace](https://simspace.com/), where I lead
+projects that apply data science, mathematics and algorithms to cybersecurity. I have
+worked on cyber risk and cyber insurance, automated detection and triage of security
+alerts, and the scoring of live-fire exercises on cyber ranges. I have a PhD in
+mathematics, and I write open-source Python packages for logic and probability.
 
 Some of my work:
 
