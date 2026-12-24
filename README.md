@@ -16,7 +16,7 @@ and live in `md/`. The build writes the finished website to `_site/`, which is n
 4. Commit the changes in `md/`. The website updates a few minutes after they reach `master`.
 
 Write math as `$x$` or `$$x$$`. Images, PDFs and CSS also go in `md/`, and the build copies them to `_site/`.
-The sitemap is generated from the page titles.
+The sitemap is generated from the page titles, along with `sitemap.xml` for search engines.
 
 Each page starts with a header:
 
@@ -30,6 +30,7 @@ image-alt: "A plot"    # describes that picture
 toc-depth: 2           # levels in the table of contents; leave out for no table
 number-sections: false # leave out to number the sections
 home-link: false       # leave out to show the Home link
+profile: true          # only on the home page: describes Vaibhav to search engines
 emphasis-lang: de      # the language of *emphasized* words, if it is not English
 ---
 ```

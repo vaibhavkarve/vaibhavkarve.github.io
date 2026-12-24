@@ -53,9 +53,6 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --offline --include-fragments --no-progress --no-ignore --root-dir ${{ github.workspace }}/_site _site
-      # Kept out of the build, because the checks above do not cover these docs.
-      - name: Add the Lean docs
-        run: cp -R igl2020-docs _site/
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/master'
         with:

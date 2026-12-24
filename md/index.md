@@ -3,6 +3,7 @@ title: "Vaibhav Karve"
 subtitle: "[CV](CV.pdf) [GitHub](https://github.com/vaibhavkarve) [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/)"
 description: "Vaibhav Karve is a data scientist with a PhD in mathematics. Research, teaching and notes on graph theory, logic, topology and Python."
 home-link: false
+profile: true
 number-sections: false
 ---
 
