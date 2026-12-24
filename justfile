@@ -36,13 +36,6 @@ pdfs:
 	-cp {{slides_source}} {{slides_sink}}
 	-cp {{thesis_source}} {{thesis_sink}}
 
-# Update the igl2020 Lean documentation from the lean-doc branch
-leandocs:
-	git fetch origin lean-doc
-	# find/ holds about 52,000 redirect pages that only the docs' search box uses.
-	git restore --source=FETCH_HEAD --staged --worktree igl2020-docs ':!igl2020-docs/find'
-	# To update the website, please git commit and push manually.
-
 # Preview the website at http://localhost:8000
 serve: htmls
 	python3 -m http.server --directory _site 8000
