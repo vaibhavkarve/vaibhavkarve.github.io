@@ -218,7 +218,7 @@ tells how it grew out of this research.
 - It translates between CNFs and multi-hypergraphs, and checks the satisfiability of a
   graph by brute force, with PySAT or with MiniSAT.
 
-- It implements vertex maps, vertex degree, homeomorphisms, homomorphisms, subgraphs, and
+- It implements vertex maps, vertex degree, homomorphisms, subgraphs, and
   isomorphisms. This allows us to encode local rewriting rules as well as
   parallelized grid-based searching for forbidden structures.
 
