@@ -115,34 +115,50 @@ These are mostly notes I have taken as part of self-studying various
 things. They are not meant to be comprehensive notes -- just a collection of
 things I found interesting at different times and wished to keep a record of.
 
-- [Algebraic geometry](algebraic_geometry.pdf)
-- [Algebraic topology](algebraic_topology.pdf)
-- [Boolean satisfiability](boolean_satisfiability.md)
-- [Category theory and haskell](category_theory_and_haskell.pdf)
-- [Combinatorial vector fields](combinatorial_vector_fields.pdf)
-- [Coq](coq.pdf)
-- [Esperanto](esperanto.pdf)
-- [Geometry](geometry.md)
+The longest and most complete ones are the [git workflow](git_workflow.md),
+[Python's type theory](pytype.md), the [Python data model](python_data_model.md),
+[linear programming](linear_programming.md) and the
+[theory of computation](theory_of_computation.md).
+
+## Programming
+
 - [Git workflow](git_workflow.md)
-- [Haskell](haskell.pdf)
-- [Homology](homology.pdf)
-- How I set up this website
-  - pages are written in Markdown and converted to HTML with [Pandoc](https://pandoc.org/),
-  - also set up the sitemap.
-- [Lambda calculus](lambda_calculus.pdf)
-- [Linear programming](linear_programming.md)
-- [Lua](lua.pdf)
-- [Mathematical tidbits](tidbits.md)
-- [Model theory](model_theory.md)
-- [Persistent homology](persistent_homology.pdf)
-- [Philosophy](philosophy.pdf)
+- [Haskell](haskell.pdf) (PDF)
+- [Lua](lua.pdf) (PDF)
 - [Python data model](python_data_model.md)
 - [Python multiprocessing](python_multiprocessing.md)
 - [Python sqlite3](python_sqlite.md)
 - [Python's type theory](pytype.md)
+- How I set up this website
+  - pages are written in Markdown and converted to HTML with [Pandoc](https://pandoc.org/),
+  - also set up the sitemap.
+
+## Logic and computation
+
+- [Boolean satisfiability](boolean_satisfiability.md)
+- [Category theory and Haskell](category_theory_and_haskell.pdf) (PDF)
+- [Coq](coq.pdf) (PDF)
+- [Lambda calculus](lambda_calculus.md)
+- [Model theory](model_theory.md)
 - [Satisfiability ala Knuth](taocp_sat.md)
 - [Theory of computation](theory_of_computation.md)
 - [Type theory](type_theory.md)
+
+## Geometry and topology
+
+- [Algebraic geometry](algebraic_geometry.pdf) (PDF)
+- [Algebraic topology](algebraic_topology.pdf) (PDF)
+- [Combinatorial vector fields](combinatorial_vector_fields.pdf) (PDF)
+- [Geometry](geometry.md)
+- [Homology](homology.pdf) (PDF)
+- [Persistent homology](persistent_homology.md)
+
+## Other notes
+
+- [Esperanto](esperanto.pdf) (PDF)
+- [Linear programming](linear_programming.md)
+- [Mathematical tidbits](tidbits.md)
+- [Philosophy](philosophy.pdf) (PDF)
 
 # Everything else
 
