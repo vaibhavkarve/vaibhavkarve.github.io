@@ -7,7 +7,7 @@ number-sections: false
 These are my positions as a graduate student at the University of Illinois at
 Urbana-Champaign. TA stands for teaching assistant and RA for research assistant.
 *Merit* marks sections of the Merit program. See also my
-[teaching philosophy](Teaching_Philosophy_Statement.pdf).
+[teaching philosophy](teaching_philosophy.md).
 
 | Term | Role | Course or supervisor |
 |---|---|---|

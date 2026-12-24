@@ -95,7 +95,7 @@ These are the packages I currently maintain.
 
 # Teaching
 
-My ever-evolving [teaching philosophy](Teaching_Philosophy_Statement.pdf).
+My ever-evolving [teaching philosophy](teaching_philosophy.md).
 
 - Math490: Computational mathematics
 
@@ -123,8 +123,8 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 ## Programming
 
 - [Git workflow](git_workflow.md)
-- [Haskell](haskell.pdf) (PDF)
-- [Lua](lua.pdf) (PDF)
+- [Haskell](haskell.md)
+- [Lua](lua.md)
 - [Python data model](python_data_model.md)
 - [Python multiprocessing](python_multiprocessing.md)
 - [Python sqlite3](python_sqlite.md)
@@ -136,8 +136,8 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 ## Logic and computation
 
 - [Boolean satisfiability](boolean_satisfiability.md)
-- [Category theory and Haskell](category_theory_and_haskell.pdf) (PDF)
-- [Coq](coq.pdf) (PDF)
+- [Category theory and Haskell](category_theory_and_haskell.md)
+- [Coq](coq.md)
 - [Lambda calculus](lambda_calculus.md)
 - [Model theory](model_theory.md)
 - [Satisfiability ala Knuth](taocp_sat.md)
@@ -146,21 +146,21 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 
 ## Geometry and topology
 
-- [Algebraic geometry](algebraic_geometry.pdf) (PDF)
-- [Algebraic topology](algebraic_topology.pdf) (PDF)
+- [Algebraic geometry](algebraic_geometry.md)
+- [Algebraic topology](algebraic_topology.md)
 - [Cohomology](cohomology.md)
-- [Combinatorial vector fields](combinatorial_vector_fields.pdf) (PDF)
+- [Combinatorial vector fields](combinatorial_vector_fields.md)
 - [Geometry](geometry.md)
-- [Homology](homology.pdf) (PDF)
+- [Homology](homology.md)
 - [Persistent homology](persistent_homology.md)
 
 ## Other notes
 
-- [Esperanto](esperanto.pdf) (PDF)
+- [Esperanto](esperanto.md)
 - [German verbs](de/verbs.md)
 - [Linear programming](linear_programming.md)
 - [Mathematical tidbits](tidbits.md)
-- [Philosophy](philosophy.pdf) (PDF)
+- [Philosophy](philosophy.md)
 
 # Everything else
 
