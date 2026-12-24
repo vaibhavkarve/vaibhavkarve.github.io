@@ -154,10 +154,8 @@ things I found interesting at different times and wished to keep a record of.
 
 # Contact
 
-I'm happy to hear about work, research and my packages. The best way to reach me is a
-message on [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/). For a bug or a
-question about a package, open an issue in its repository on
-[GitHub](https://github.com/vaibhavkarve?tab=repositories).
+I'm happy to hear about work, research and my packages. To reach me, send me a message on
+[LinkedIn](https://www.linkedin.com/in/vaibhav-karve/).
 
 # Footnotes {#footnotes-heading}
 
