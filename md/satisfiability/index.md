@@ -101,7 +101,10 @@ by computer search. The thesis leaves the full list open.
 ```
 
 **The software.** I wrote [`graphsat`](https://github.com/vaibhavkarve/graphsat), an
-open-source Python package, to run the search and to check the steps.
+open-source Python package, to run the search and to check the steps. I have since moved
+its code for boolean formulas into a separate package,
+[`normal-form`](https://vaibhavkarve.github.io/normal-form/), which has grown well beyond
+what the research needed. `graphsat` now builds on it.
 
 # Definitions
 
@@ -165,44 +168,78 @@ multi-hypergraphs as well as infinite graphs.
 
 # In Python
 
-I have created a Python package called [`graphsat`](https://github.com/vaibhavkarve/graphsat). It recognizes clauses,
-Cnfs, graphs, hypergraphs, and multi-hypergraphs. The package implements
-local graph-rewriting, graph-satchecking, calculation of graph
-disjunctions, as well as checking of new reduction rules.
+The code for this research lives in two open-source Python packages that I maintain. It
+began as one package, `graphsat`. I later moved the parts about CNFs and boolean
+satisfiability into their own library, `normal-form`, and `graphsat` now depends on it.
 
-This package needs Python 3.11.5 or newer, and is publicly available on GitHub under
-the GNU-GPL-v3.0 license. It is an open-source scientific package written in the literate
-programming style. We specifically chose to write this package as a
-literate program, despite the verbosity of this style, with the goal to
-create reproducible computational research and ensure that all the
-computations are repeatable and the code is reusable.
+|                            | [`normal-form`](https://github.com/vaibhavkarve/normal-form) | [`graphsat`](https://github.com/vaibhavkarve/graphsat) |
+|----------------------------|-------------------------------------------|---------------------------------------------------|
+| Works with                 | Variables, literals, clauses and CNFs     | Graphs, hypergraphs and multi-hypergraphs         |
+| Simplifies                 | CNFs                                      | Graphs, by local rewriting and reduction rules    |
+| Checks satisfiability of   | A CNF                                     | A graph, through all the CNFs on it               |
 
-## Algorithms
+Both packages need Python 3.11 or newer (3.11.5 for `graphsat`) and are available under the
+GNU GPL, version 3 or later. We wrote them with the goal of reproducible computational
+research, so that all the computations are repeatable and the code is reusable. We
+wrote `graphsat` in the literate programming style for the same reason, despite the
+verbosity of this style.
 
-Currently, graphsat implements the following algorithms --
+## normal-form
 
-- For formulae in conjunctive normal forms (CNFs), it implements variables,
-  literals, clauses, Boolean formulae, and truth-assignments. It includes
-  an API for reading, parsing and defining new instances.
+[![normal-form: Conjunctive normal form and SAT in Python](../img/banners/normal-form-light.svg){.banner .light-only}![normal-form: Conjunctive normal form and SAT in Python](../img/banners/normal-form-dark.svg){.banner .dark-only}](https://vaibhavkarve.github.io/normal-form/)
 
-- For graph theory, the package includes graphs with self-loops,
-  edge-multiplicities, hyperedges, and multi-hyperedges. It includes an API
-  for reading, parsing and defining new instances.
+`normal-form` does more than the CNF code that it replaced in `graphsat`. If you only need
+boolean formulas, you only need this package.
 
-- For satisfiability of CNFs and graphs, it contains a bruteforce
-  algorithm, an implementation that uses the open-source sat-solver [PySAT](https://pysathq.github.io/),
-  and an implementation using the [MiniSAT](http://minisat.se/) solver.
+- It builds, combines and simplifies CNFs, and finds a smallest CNF equivalent to a
+  given one.
 
-- Additionally, for graph theory, the library also implements vertex maps,
-  vertex degree, homeomorphisms, homomorphisms, subgraphs, and
+- It checks satisfiability by brute force or with [PySAT](https://pysathq.github.io/),
+  [MiniSAT](http://minisat.se/) or [z3](https://github.com/Z3Prover/z3). When a CNF is
+  unsatisfiable, it can say which clauses conflict.
+
+- It helps test other SAT code, with random formulas whose answer is known in advance and
+  exact checks of the results.
+
+- It can print the steps of a calculation and draw a CNF as a plot.
+
+Install it with `pip install normal-form`, and see the
+[documentation](https://vaibhavkarve.github.io/normal-form/) for a user guide and solved
+examples. The [background page](https://vaibhavkarve.github.io/normal-form/background/)
+tells how it grew out of this research.
+
+## graphsat
+
+`graphsat` holds the parts that are about graphs --
+
+- It includes graphs with self-loops, edge-multiplicities, hyperedges, and
+  multi-hyperedges, with an API for reading, parsing and defining new instances.
+
+- It translates between CNFs and multi-hypergraphs, and checks the satisfiability of a
+  graph by brute force, with PySAT or with MiniSAT.
+
+- It implements vertex maps, vertex degree, homeomorphisms, homomorphisms, subgraphs, and
   isomorphisms. This allows us to encode local rewriting rules as well as
   parallelized grid-based searching for forbidden structures.
 
-- Finally, `graphsat` has a tree-based recursive reduction algorithm that
+- It has a tree-based recursive reduction algorithm that
   uses known local-rewrite rules as well as algorithms for checking
   satisfiability invariance of proposed reduction rules.
 
-## Principles
+These are its modules:
+
+|                     |                                                                                      |
+|---------------------|--------------------------------------------------------------------------------------|
+| `graph.py`          | Constructors and functions for simple graphs.                                        |
+| `mhgraph.py`        | Constructors and functions for Loopless-Multi-Hyper-Graphs.                          |
+| `morphism.py`       | Constructors and functions for Graph and MHGraph morphisms.                          |
+| `translation.py`    | Functions for translating between Cnfs and MHGraphs, and for sat-checking MHGraphs.  |
+| `sxpr.py`           | Functions for working with s-expressions.                                            |
+| `operations.py`     | Functions for working with graph-satisfiability and various graph parts.             |
+| `graph_collapse.py` | Functions for collapsing a set of Cnfs into compact graphs representation.           |
+| `graph_rewrite.py`  | An implementation of the Local graph rewriting algorithm.                            |
+
+### Principles
 
 `graphsat` has been written in the functional-programming style with the
 following principles in mind --
@@ -215,49 +252,10 @@ following principles in mind --
 - Use lazy evaluation strategy whenever possible (using the [itertools](https://docs.python.org/3/library/itertools.html)
   library).
 
-- Add type hints wherever possible (checked using the [mypy](https://mypy.readthedocs.io/en/stable/) static
+- Add type hints wherever possible (checked using the [ty](https://docs.astral.sh/ty/) static
   type-checker).
 
 - Add unit-tests for each function (checked using the [pytest](https://docs.pytest.org/en/latest/) framework).
-
-## Overview of the package
-
-The package consists of several different modules.
-
-1.  Modules that act only on Cnfs --
-
-    |                   |                                                                                |
-    |-------------------|--------------------------------------------------------------------------------|
-    | `cnf.py`          | Constructors and functions for sentences in conjunctive normal form (Cnf).     |
-    | `cnf_simplify.py` | Functions for simplifying Cnfs, particularly (a∨b∨c) ∧ (a∨b∨¬ c) ⇝ (a ∨ b).    |
-    | `prop.py`         | Functions for propositional calculus -- conjunction, disjunction and negation. |
-
-2.  Modules that act only on graphs --
-
-    |               |                                                             |
-    |---------------|-------------------------------------------------------------|
-    | `graph.py`    | Constructors and functions for simple graphs.               |
-    | `mhgraph.py`  | Constructors and functions for Loopless-Multi-Hyper-Graphs  |
-    | `morphism.py` | Constructors and functions for Graph and MHGraph morphisms. |
-
-3.  Modules concerning SAT and GraphSAT --
-
-    |                 |                                                                          |
-    |-----------------|--------------------------------------------------------------------------|
-    | `sat.py`        | Functions for sat-checking Cnfs, Graphs, MHGraphs.                       |
-    | `sxpr.py`       | Functions for working with s-expressions.                                |
-    | `operations.py` | Functions for working with graph-satisfiability and various graph parts. |
-
-4.  Modules that implement and compute local graph rewriting, rule reduction
-    etc.
-
-    |                     |                                                                            |
-    |---------------------|----------------------------------------------------------------------------|
-    | `graph_collapse.py` | Functions for collapsing a set of Cnfs into compact graphs representation. |
-    | `graph_rewrite.py`  | An implementation of the Local graph rewriting algorithm.                  |
-
-5.  Finally, the test suite for each module is located in the `test/`
-    folder.
 
 # In Lean
 
@@ -267,8 +265,3 @@ results in Lean. This work was written for Lean 3, which has since been replaced
 by Lean 4.
 
 ![The definition of a satisfiable graph in Lean.](../img/graphsat_in_lean.png)
-
-# In Haskell
-
-I am attempting to translate `graphsat` in Haskell as well. This is still a work
-in progress.
