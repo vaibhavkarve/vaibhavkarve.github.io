@@ -109,6 +109,16 @@ iframe { max-width: 100%; height: auto; aspect-ratio: 16 / 9; }
 iframe.kmsembed { aspect-ratio: 640 / 394; }
 mjx-container[display="true"] { overflow: auto hidden; }
 
+/* Diagrams drawn as SVG in a page, so that they follow the theme */
+.diagram { width: 100%; height: auto; font-size: 1rem; }
+.diagram text { fill: var(--text); }
+.diagram .label { font-weight: bold; }
+.diagram .sign { font-size: 2rem; }
+.diagram .cell { fill: var(--link); }
+.diagram .edge { stroke: var(--text); stroke-width: 2; }
+.diagram .frame { fill: none; stroke: var(--border); }
+@media (max-width: 40rem) { .diagram { font-size: 1.25rem; } }
+
 /* Lists */
 li > p:only-child { margin: 0; }
 
