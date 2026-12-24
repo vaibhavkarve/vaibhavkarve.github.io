@@ -148,6 +148,7 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 
 - [Algebraic geometry](algebraic_geometry.pdf) (PDF)
 - [Algebraic topology](algebraic_topology.pdf) (PDF)
+- [Cohomology](cohomology.md)
 - [Combinatorial vector fields](combinatorial_vector_fields.pdf) (PDF)
 - [Geometry](geometry.md)
 - [Homology](homology.pdf) (PDF)
@@ -156,6 +157,7 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 ## Other notes
 
 - [Esperanto](esperanto.pdf) (PDF)
+- [German verbs](de/verbs.md)
 - [Linear programming](linear_programming.md)
 - [Mathematical tidbits](tidbits.md)
 - [Philosophy](philosophy.pdf) (PDF)
