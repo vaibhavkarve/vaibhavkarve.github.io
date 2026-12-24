@@ -62,7 +62,7 @@ These are the packages I currently maintain.
 
 [normal-form](https://vaibhavkarve.github.io/normal-form/) (Python)
 :   [![normal-form: Conjunctive normal form and SAT in Python](img/banners/normal-form-light.svg){.banner .light-only}![normal-form: Conjunctive normal form and SAT in Python](img/banners/normal-form-dark.svg){.banner .dark-only}](https://vaibhavkarve.github.io/normal-form/)
-    Conjunctive normal forms and boolean satisfiability.
+    Boolean formulas in conjunctive normal form: build, simplify, solve and plot them, and test other SAT code.
     [Documentation](https://vaibhavkarve.github.io/normal-form/),
     [GitHub](https://github.com/vaibhavkarve/normal-form),
     [PyPI](https://pypi.org/project/normal-form/)
@@ -75,7 +75,7 @@ These are the packages I currently maintain.
     [PyPI](https://pypi.org/project/distribution-algebra/)
 
 [graphsat](https://github.com/vaibhavkarve/graphsat) (Python)
-:   Graph satisfiability, the subject of my [PhD research](satisfiability/index.md).
+:   Graph satisfiability, the subject of my [PhD research](satisfiability/index.md). Built on normal-form.
     [GitHub](https://github.com/vaibhavkarve/graphsat)
 
 [multihypergraph](https://github.com/vaibhavkarve/multihypergraph) (Python)
