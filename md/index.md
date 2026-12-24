@@ -1,6 +1,6 @@
 ---
 title: "Vaibhav Karve"
-subtitle: "[CV](CV.pdf) [GitHub](https://github.com/vaibhavkarve) [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/)"
+subtitle: "[CV](CV.pdf) [GitHub](https://github.com/vaibhavkarve) [LinkedIn](https://www.linkedin.com/in/vaibhav-karve/) [Contact](#contact)"
 description: "Vaibhav Karve is a data scientist with a PhD in mathematics. Research, teaching and notes on graph theory, logic, topology and Python."
 home-link: false
 profile: true
@@ -152,6 +152,11 @@ things I found interesting at different times and wished to keep a record of.
 - [Recognizing patterns in New York traffic : 4 min video](https://mediaspace.illinois.edu/media/t/1_6n9da3ph/10797641)
   as part of UIUC Graduate College's Research Live! 2016 competition.
 - [My Goodreads profile](https://goodreads.com/vaibhavkarve)
+
+# Contact
+
+I'm happy to hear about work, research and my packages. To reach me, send me a message on
+[LinkedIn](https://www.linkedin.com/in/vaibhav-karve/).
 
 # Footnotes {#footnotes-heading}
 
