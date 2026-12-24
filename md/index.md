@@ -6,14 +6,28 @@ home-link: false
 number-sections: false
 ---
 
-Name in Devanagari: [वैभव कर्वे]{lang=und-Deva}    Name in IPA: [ʋəibʱəʋə kərʋeː]{lang=und-fonipa}
+I am a Senior Data Scientist at [SimSpace](https://simspace.com/), where I lead
+projects that apply data science, mathematics and algorithms to cybersecurity. I have
+worked on AI for offensive and defensive cyber operations, including safety and
+capability evaluations, as well as cyber risk and cyber insurance, automated detection
+and triage of security alerts, and the scoring of live-fire exercises on cyber ranges. I have a PhD in
+mathematics, and I write open-source Python packages for logic and probability.
 
-I am a Senior Data Scientist at [SimSpace](https://simspace.com/). In 2021 I received my PhD from the
-[Department of Mathematics](https://math.illinois.edu) at the University of Illinois at Urbana-Champaign
-under the advisement of [Anil N. Hirani](https://hirani.web.illinois.edu/).
+Some of my work:
+
+- [distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/), a Python
+  package that adds, multiplies and combines probability distributions like numbers.
+- [normal-form](https://vaibhavkarve.github.io/normal-form/), a Python package for
+  boolean satisfiability, the problem of whether a list of yes-or-no conditions can all hold.
+- [Graph satisfiability](satisfiability/index.md), my PhD research, which shows how much the
+  shape of such a problem says about its answer.
+- [Manhattan traffic](manhattan_traffic.md), a study that breaks a year of taxi traffic
+  down into 50 patterns.
 
 My research interests lie in data science, graph theory, logic, algorithms
-and computational topology. My doctoral thesis,
+and computational topology. In 2021 I received my PhD from the
+[Department of Mathematics](https://math.illinois.edu) at the University of Illinois at Urbana-Champaign
+under the advisement of [Anil N. Hirani](https://hirani.web.illinois.edu/). My doctoral thesis,
 [*Graphical structure of unsatisfiable boolean formulae*](satisfiability/thesis.pdf),
 combines the tools of graph theory and topology to analyze boolean
 satisfiability -- a classic problem in logic and computer science.
@@ -90,24 +104,7 @@ My ever-evolving [teaching philosophy](Teaching_Philosophy_Statement.pdf).
 
 - Classical constructions @ Summer Illinois Math Camp, UIUC
 
-- Past courses
-
-  |             |     |                                                                          |
-  |-------------|-----|--------------------------------------------------------------------------|
-  | 2021 Spring | TA  | **Math 241** (*Merit*) Calculus III                                      |
-  | 2020 Fall   | RA  | supervisor: Anil N. Hirani                                               |
-  | 2020 Spring | TA  | **Math 490** Computational Mathematics                                   |
-  | 2019 Summer | RA  | David G. Bourgin Fellow                                                  |
-  | 2019 Spring | TA  | **Math 490** Computational Mathematics                                   |
-  | 2019 Fall   | RA  | supervisor: Anil N. Hirani                                               |
-  | 2018 Spring | RA  | supervisor: Richard Sowers                                               |
-  | 2018 Fall   | TA  | **Math 285** (*Merit*) Intro to differential equations + Merit TA mentor |
-  | 2017 Summer | RA  | supervisor: Richard Sowers                                               |
-  | 2017 Spring | TA  | **Math 231** (*Merit*) Calculus II                                       |
-  | 2017 Fall   | TA  | **Math 241** (*Merit*) Calculus III + Merit TA mentoring                 |
-  | 2016 Spring | TA  | **Math 241** Calculus III                                                |
-  | 2016 Fall   | TA  | **Math 221** (*Merit*) Calculus I                                        |
-  | 2015 Fall   | TA  | **Math 241** Calculus III                                                |
+- [Teaching and research positions at UIUC, 2015 to 2021](teaching.md)
 
 # Notes
 
@@ -146,6 +143,7 @@ things I found interesting at different times and wished to keep a record of.
 
 # Everything else
 
+- My name in Devanagari: [वैभव कर्वे]{lang=und-Deva}, and in IPA: [ʋəibʱəʋə kərʋeː]{lang=und-fonipa}
 - [6174 : Kaprekar's constant visualized](6174.md)
 - [My areas of interest according to the Mathematics Subject Classification](msc.md)
 - [Recognizing patterns in New York traffic : 4 min video](https://mediaspace.illinois.edu/media/t/1_6n9da3ph/10797641)
