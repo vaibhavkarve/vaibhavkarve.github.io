@@ -135,7 +135,7 @@ John L. Harer. They are also available as a [PDF](homology.pdf).
 
     If $K$ is the set of faces of a single simplex of dimension $k$ then
     $\operatorname{rank} C_p = \binom{k+1}{p+1}$. For every $c \in Z_p$, one can find a
-    $d \in B_p$ such that $\partial_p d = c$. Hence $Z_p = B_p$ and $H_p = 0$ for
+    $d \in C_{p+1}$ such that $\partial_{p+1} d = c$. Hence $Z_p = B_p$ and $H_p = 0$ for
     $p \geq 1$.
 
 3.  If we build a tetrahedron one dimension at a time.
@@ -144,7 +144,7 @@ John L. Harer. They are also available as a [PDF](homology.pdf).
         form $N_0$ has 1 nonzero row and 3 zero columns. Therefore
         $\tilde{\beta}_0 = 3$.
 
-    b.  Now add the six vertices. Then $\partial_0 = [1\ 1\ 1\ 1]$ and
+    b.  Now add the six edges. Then $\partial_0 = [1\ 1\ 1\ 1]$ and
 
         $$\partial_1 = \begin{bmatrix}
         1 & 1 & 1 & 0 & 0 & 0 \\

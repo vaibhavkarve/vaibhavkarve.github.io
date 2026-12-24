@@ -32,8 +32,8 @@ These notes were last updated August 9, 2018. They are notes taken from my readi
     > id x = x
     ```
 
-    In Haskell, names of concrete types start with uppercase letters, while names of types
-    start with lowercase letters. In Haskell, the body of a function is always an expression
+    In Haskell, names of concrete types start with uppercase letters, while names of type
+    variables start with lowercase letters. In Haskell, the body of a function is always an expression
     and can never be a statement. The result of a function is also always an expression.
 
 3.  In Haskell, there is only one category -- the category of types (this is an approximate
@@ -88,7 +88,7 @@ These notes were last updated August 9, 2018. They are notes taken from my readi
 11. Factorial function in Haskell:
 
     ```haskell
-    > fact n = prod [1..n]
+    > fact n = product [1..n]
     ```
 
 12. Eugenio Moggi discovered that computational effect can be mapped to *monads*.
@@ -176,9 +176,9 @@ These notes were last updated August 9, 2018. They are notes taken from my readi
     instead:
 
     ```haskell
-    > data Boolean True|False -- to be read as "Boolean is either True or False".
-                              -- This actually is bad because it redefines True
-                              -- to be of type Boolean rather than Bool.
+    > data Boolean = True|False -- to be read as "Boolean is either True or False".
+                                -- This actually is bad because it redefines True
+                                -- to be of type Boolean rather than Bool.
     ```
 
 11. Pure functions from `Bool` just pick up two values from the target -- one for `True` and
@@ -327,6 +327,11 @@ These notes were last updated August 9, 2018. They are notes taken from my readi
                             --   specified in its "in" clause.]]
     ```
 
-6.  The definition the identity morphism for this category can also be given
+6.  The definition of the identity morphism for this category can also be given:
+
+    ```haskell
+    > return :: a -> Writer a
+    > return x = (x, "")
+    ```
 
 7.  To be continued...

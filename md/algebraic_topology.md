@@ -19,7 +19,7 @@ These notes were last updated July 5, 2018. They are notes taken from my reading
     c.  $f_t|A = \mathbb{1}$, for all $t \in I$.
 
 3.  The family $f_t$ should be continuous in the sense that the associated map
-    $F : X \times I \to X$, given by $F(x, t) \mapsto f_t(x)$ is continuous.
+    $F : X \times I \to X$, given by $F(x, t) = f_t(x)$ is continuous.
 
 4.  For a map $f : X \to Y$, the *mapping cylinder* $M_f$ is the quotient space of the
     disjoint union $(X \times I) \sqcup Y$ obtained by identifying each

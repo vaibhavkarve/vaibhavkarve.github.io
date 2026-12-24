@@ -44,7 +44,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
     | Jj | ***yo**yo* | *yo* |
     | Ĵĵ | *plea**su**re* | *z(h)o* |
     | Kk | ***k**ilo* | *ko* |
-    | Ll | *ha**l**ife* | *lo* |
+    | Ll | *half-**l**ife* | *lo* |
     | Mm | ***m**other* | *mo* |
     | Nn | ***n**o* | *no* |
     | Oo | *n**o*** | *oh* |
@@ -92,7 +92,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
     | Ll | por lakto | *milk* |
     | Mm | por mano | *a hand* |
     | Nn | por ne | *no* |
-    | Oo | por ombrello | *an umbrella* |
+    | Oo | por ombrelo | *an umbrella* |
     | Pp | por pomo | *an apple* |
     | Rr | por rizo | *rice* |
     | Ss | por seĝo | *a chair* |
@@ -112,7 +112,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - birdo (*a bird*)
 - rivero (*a river*)
 - mano (*a hand*)
-- piede (*a foot*)
+- piedo (*a foot*)
 - familio (*a family*)
 - Ameriko (*America*)
 - arbo (*a tree*)
@@ -138,7 +138,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - ĵazo (*jazz*)
 - kafo (*coffee*)
 - lakto (*milk*)
-- ombrello (*an umbrella*)
+- ombrelo (*an umbrella*)
 - seĝo (*a chair*)
 - tempo (*time*)
 - aŭto (*a car*)
@@ -162,10 +162,10 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 ::: word-list
 
 - kosmopolita (*cosmopolitan*)
-- pale (*pale*)
+- pala (*pale*)
 - longa (*long*)
 - mallonga (*short*)
-- sennacia (*great*)
+- sennacia (*nationless*)
 - la (*the*)
 
 :::
@@ -198,7 +198,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 ::: word-list
 
 - 0: nulo
-- 1: uno
+- 1: unu
 - 2: du
 - 3: tri
 - 4: kvar
@@ -208,7 +208,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 8: ok
 - 9: nau
 - 10: dek
-- 11: dek uno
+- 11: dek unu
 - 12: dek du
 - 13: dek tri
 - 14: dek kvar
@@ -218,7 +218,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 18: dek ok
 - 19: dek nau
 - 20: dudek
-- 21: dudek uno
+- 21: dudek unu
 - 22: dudek du
 - 23: dudek tri
 - 24: dudek kvar
@@ -228,7 +228,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 28: dudek ok
 - 29: dudek nau
 - 30: tridek
-- 31: tridek uno
+- 31: tridek unu
 - 32: tridek du
 - 33: tridek tri
 - 34: tridek kvar
@@ -238,7 +238,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 38: tridek ok
 - 39: tridek nau
 - 40: kvardek
-- 41: kvardek uno
+- 41: kvardek unu
 - 42: kvardek du
 - 43: kvardek tri
 - 44: kvardek kvar
@@ -248,7 +248,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 48: kvardek ok
 - 49: kvardek nau
 - 50: kvindek
-- 51: kvindek uno
+- 51: kvindek unu
 - 52: kvindek du
 - 53: kvindek tri
 - 54: kvindek kvar
@@ -258,7 +258,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 58: kvindek ok
 - 59: kvindek nau
 - 60: sesdek
-- 61: sesdek uno
+- 61: sesdek unu
 - 62: sesdek du
 - 63: sesdek tri
 - 64: sesdek kvar
@@ -268,7 +268,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 68: sesdek ok
 - 69: sesdek nau
 - 70: sepdek
-- 71: sepdek uno
+- 71: sepdek unu
 - 72: sepdek du
 - 73: sepdek tri
 - 74: sepdek kvar
@@ -278,7 +278,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 78: sepdek ok
 - 79: sepdek nau
 - 80: okdek
-- 81: okdek uno
+- 81: okdek unu
 - 82: okdek du
 - 83: okdek tri
 - 84: okdek kvar
@@ -288,7 +288,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 88: okdek ok
 - 89: okdek nau
 - 90: naudek
-- 91: naudek uno
+- 91: naudek unu
 - 92: naudek du
 - 93: naudek tri
 - 94: naudek kvar
@@ -298,7 +298,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 98: naudek ok
 - 99: naudek nau
 - 100: cent
-- 101: cent uno
+- 101: cent unu
 - 102: cent du
 - 103: cent tri
 - 104: cent kvar
@@ -308,7 +308,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 - 108: cent ok
 - 109: cent nau
 - 110: cent dek
-- 111: cent dek uno
+- 111: cent dek unu
 
 :::
 
@@ -328,7 +328,7 @@ Hartley and J. H. Sullivan. They are also available as a [PDF](esperanto.pdf).
 4.  **La** (*the*) is used with nouns both in the singular and the plural without change. For example,
     la patro (*the father*), la patroj (*the fathers*).
 
-5.  Kay means *and*. Patro kay filo (*a father and a son*), patro kaj filoj (*a father and sons*).
+5.  Kaj means *and*. Patro kaj filo (*a father and a son*), patro kaj filoj (*a father and sons*).
 
 6.  Present tense verbs end in **-as**. This works generally for both simple (sits, stands) and
     continuous (sitting, standing) tenses.

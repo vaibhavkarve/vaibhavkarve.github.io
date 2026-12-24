@@ -9,7 +9,7 @@ available as a [PDF](lua.pdf).
 
 # Introduction and basic concepts
 
-1.  Lua is an *extensional* language.
+1.  Lua is an *extension* language.
 
 2.  Lua is *dynamically typed* i.e. variables do not have types, only values do.
 

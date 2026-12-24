@@ -91,7 +91,7 @@ These notes are also available as a [PDF](coq.pdf).
 
 13. Just as predicates can be converted to types, conversely, types can be converted to
     logical constraints (in terms of variables of other types). Thus, types that themselves
-    depend on values (of possibly different types) and *dependent types*.
+    depend on values (of possibly different types) are *dependent types*.
 
 14. An *extraction algorithm* can be used to convert a proof into a certified program in the
     *OCaml* language that can be compiled and run. The extraction algorithm replaces all
@@ -113,7 +113,7 @@ These notes are also available as a [PDF](coq.pdf).
       c.  if a list of form $n$`::`$l$ is sorted and if $p \leq n$ then the list
           $p$`::`$n$`::`$l$ is sorted.
 
-    - These clauses can be programmed in Prolog as follows:
+    - These clauses can be programmed in Coq as follows:
 
     ```text
     Inductive sorted : list Z → Prop :=
@@ -156,14 +156,14 @@ These notes are also available as a [PDF](coq.pdf).
     using the `Check` environment.
 
     ```text
-    Compute next_weekend monday. (** This returns tuesday. *)
-    Check next_weekend.          (** This returns day -> day *)
+    Compute next_weekday monday. (** This returns tuesday. *)
+    Check next_weekday.          (** This returns day -> day *)
     ```
 
 19. Expectations can be recorded using `Example` environment as follows:
 
     ```text
-    Example. test1 : next_weekday saturdaty = next_weekday sunday.
+    Example test1 : next_weekday saturday = next_weekday sunday.
     (** The name of this example is test1 *)
     ```
 
@@ -179,7 +179,7 @@ These notes are also available as a [PDF](coq.pdf).
 21. Notation can be defined by `Notation` environment.
 
     ```text
-    Notation "x && y" : (andb x y).
+    Notation "x && y" := (andb x y).
     ```
 
 22. Modules can be started and ended as follows:
@@ -199,7 +199,7 @@ These notes are also available as a [PDF](coq.pdf).
     Fixpoint factorial (n : nat) : nat :=
       match n with
       | 0 => 1
-      | S n2 => factorial n2
+      | S n2 => n * factorial n2
       end.
     ```
 

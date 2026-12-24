@@ -40,13 +40,13 @@ These notes were last updated July 3, 2018. They are notes taken from my reading
 8.  If $m = 1$ and $\deg(P_1) = 1$ then $V(P_1)$ is an *affine hyperplane*.
 
 9.  Let $Q(X_0, \ldots, X_n)$ be a homogeneous polynomial with coefficients in $k$. Let
-    $V_+(P)$ and $D_+(P)$ be subsets of $\mathbb{P}^n_k$ where
+    $V_+(Q)$ and $D_+(Q)$ be subsets of $\mathbb{P}^n_k$ where
 
-    $$V_+(P) = \{\,(a_0 : \ldots : a_n) \in \mathbb{P}^n_k : Q(a_0, \ldots, a_n) = 0\,\}$$
+    $$V_+(Q) = \{\,(a_0 : \ldots : a_n) \in \mathbb{P}^n_k : Q(a_0, \ldots, a_n) = 0\,\}$$
 
     and
 
-    $$D_+(P) = \{\,(a_0 : \ldots : a_n) \in \mathbb{P}^n_k : Q(a_0, \ldots, a_n) \neq 0\,\}.$$
+    $$D_+(Q) = \{\,(a_0 : \ldots : a_n) \in \mathbb{P}^n_k : Q(a_0, \ldots, a_n) \neq 0\,\}.$$
 
 10. More generally, let $V_+(Q_1, \ldots, Q_m) = \bigcap_{i=1}^m V_+(Q_i)$. These are
     *projective subsets of $\mathbb{P}^n_k$*.
@@ -64,7 +64,7 @@ These notes were last updated July 3, 2018. They are notes taken from my reading
 15. Let $V$ be an $(n+1)$-dimensional $k$-vector space. One can identify
     $\mathbb{P}(V)$ with $\mathbb{P}^n_k$:
 
-    $$(a_o : \cdots : a_n) \longleftrightarrow \text{ subspace spanned by }
+    $$(a_0 : \cdots : a_n) \longleftrightarrow \text{ subspace spanned by }
     a_0v_0 + \cdots + a_nv_n,$$
 
     where $\{v_0, \ldots, v_n\}$ is a basis for $V$.
@@ -89,25 +89,25 @@ These notes were last updated July 3, 2018. They are notes taken from my reading
     - collinearity.
     - concurrency: that several lines pass through a common point.
     - being an ellipse.
-    - a line in $\mathbb{A}^2_{\mathbb{R}}$ bisecting a given angle.
     - tangency.
 
 21. Non-examples of affine properties include:
 
     - being a circle.
+    - a line in $\mathbb{A}^2_{\mathbb{R}}$ bisecting a given angle.
     - two lines in $\mathbb{A}^2_{\mathbb{R}}$ forming a right angle.
 
 22. Points at infinity are not preserved under a general projective transformation.
 
 23. **Proposition:** Consider $n + 2$ points
-    $\{P_1, \ldots, P_{n+2}\} \subset \mathbb{P}^n_k$ no three of which are collinear, as
-    well as another set of points $\{P'_1, \ldots, P'_{n+2}\} \subset \mathbb{P}^n_k$ such
-    that no three points of it are collinear. Then, $\exists$ a projective transformation
+    $\{P_1, \ldots, P_{n+2}\} \subset \mathbb{P}^n_k$ no $n + 1$ of which lie in a
+    hyperplane, as well as another set of points $\{P'_1, \ldots, P'_{n+2}\} \subset \mathbb{P}^n_k$ such
+    that no $n + 1$ points of it lie in a hyperplane. Then, $\exists$ a projective transformation
     $G$ of $\mathbb{P}^n_k$ *onto* itself, mapping $P_i$ to $P'_i$,
     $\forall i \in \{1, \ldots, n+2\}$.
 
 24. **Corollary:** Given $n + 2$ points
-    $\{P_1, \ldots, P_{n+2}\} \subset \mathbb{P}^n_k$ no three of which are collinear, one
+    $\{P_1, \ldots, P_{n+2}\} \subset \mathbb{P}^n_k$ no $n + 1$ of which lie in a hyperplane, one
     can always find a projective transformation mapping $P_i$ to
     $(0 : \cdots : 0 : 1 : 0 : \cdots 0)$ for $i \in \{1, \ldots, n+1\}$ and $P_{n+2}$ to
     $(1 : \cdots : 1)$.

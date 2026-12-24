@@ -411,7 +411,7 @@ They are also available as a [PDF](haskell.pdf).
     > [20,19..1]
     [20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]
 
-    > [13,2*13..24*13] -- this is one way to obtain the first 5 multiples of 13.
+    > [13,2*13..5*13] -- this is one way to obtain the first 5 multiples of 13.
     [13,26,39,52,65]
 
     > take 5 [13,2*13..] -- this is another way using infinite ranges
@@ -677,14 +677,14 @@ They are also available as a [PDF](haskell.pdf).
 
     ```haskell
     data Information
-      = String
-      | Int
+      = Name String
+      | Age Int
 
     whoami :: Information
-    whoami = "Batman"
+    whoami = Name "Batman"
 
     myage :: Information
-    myage = 104
+    myage = Age 104
     ```
 
 18. We could define a crazier sum type:
@@ -696,9 +696,9 @@ They are also available as a [PDF](haskell.pdf).
       | Painter
     ```
 
-    *Note:* `Mathematician`, `Programmer` and `Painter` are not predefined types. So, we defined a new
-    type (`Occupation`) at the same time that we defined a bunch of smaller types. Recall that type
-    names must always start with an uppercase letter.
+    *Note:* `Mathematician`, `Programmer` and `Painter` are values, not types. So, we defined a new type
+    (`Occupation`) at the same time that we defined all of its values. Recall that type names must
+    always start with an uppercase letter. So must the names of these values.
 
 19. Product types are types made by compounding data of existing types.
 
@@ -724,8 +724,7 @@ They are also available as a [PDF](haskell.pdf).
       | RGB Int Int Int
 
     blue :: Color
-    blue = Blue -- this works because Blue is a type having only one value,
-                -- also named Blue
+    blue = Blue -- this works because Blue is itself a value of type Color
 
     magenta :: Color
     magenta = RGB 255 0 255

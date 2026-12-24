@@ -20,9 +20,9 @@ notes only cover basic definitions. They are also available as a
 
     such that
 
-    a.  if $V(\sigma) \neq 0$, then $\dim V(\sigma) + 1$ and $\sigma < V(\sigma)$.
+    a.  if $V(\sigma) \neq 0$, then $\dim V(\sigma) = \dim \sigma + 1$ and $\sigma < V(\sigma)$.
     b.  if $V(\sigma) = \tau \neq 0$, then $V(\tau) = 0$.
-    c.  for all $\sigma \in K$, $\#V(\sigma) \leq 1$.
+    c.  for all $\sigma \in K$, $\#V^{-1}(\sigma) \leq 1$.
 
     in other words:
 

@@ -141,10 +141,10 @@ available as a [PDF](philosophy.pdf).
         |----------|-------|-------------------------------------------------------------------|
         | Darapti  | AAI-3 | All $M$ are $P$; all $M$ are $S$. So, some $S$ are $P$.           |
         | Disamis  | IAI-3 | Some $M$ are $P$; all $M$ are $S$. So, some $S$ are $P$.          |
-        | Datisi   | AII-3 | All $M$ are $P$; all $M$ are $S$. So, some $S$ are $P$.           |
+        | Datisi   | AII-3 | All $M$ are $P$; some $M$ are $S$. So, some $S$ are $P$.          |
         | Felapton | EAO-3 | No $M$ are $P$; all $M$ are $S$. So, some $S$ are not $P$.        |
         | Bocardo  | OAO-3 | Some $M$ are not $P$; all $M$ are $S$. So, some $S$ are not $P$.  |
-        | Ferison  | EIO-3 | No $M$ are $P$; some $M$ are $S$. So, all $S$ are not $P$.        |
+        | Ferison  | EIO-3 | No $M$ are $P$; some $M$ are $S$. So, some $S$ are not $P$.       |
 
     d.  In figure 4, the middle term is the predicate term in the major premise and the
         subject term in the minor premise.
@@ -155,7 +155,7 @@ available as a [PDF](philosophy.pdf).
         | Camenes   | AEE-4 | All $P$ are $M$; no $M$ are $S$. So, no $S$ are $P$.             |
         | Dimaris   | IAI-4 | Some $P$ are $M$; all $M$ are $S$. So, some $S$ are $P$.         |
         | Fesapo    | EAO-4 | No $P$ are $M$; all $M$ are $S$. So, some $S$ are not $P$.       |
-        | Fresision | EIO-4 | No $P$ are $M$; some $M$ are $S$. So, some $S$ are not $P$.      |
+        | Fresison  | EIO-4 | No $P$ are $M$; some $M$ are $S$. So, some $S$ are not $P$.      |
 
 23. Construction rules for Venn diagrams:
 
