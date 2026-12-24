@@ -61,13 +61,15 @@ These publications are also listed at [UIUC math](https://math.illinois.edu/grad
 These are the packages I currently maintain.
 
 [normal-form](https://vaibhavkarve.github.io/normal-form/) (Python)
-:   Conjunctive normal forms and boolean satisfiability.
+:   [![normal-form: Conjunctive normal form and SAT in Python](img/banners/normal-form-light.svg){.banner .light-only}![normal-form: Conjunctive normal form and SAT in Python](img/banners/normal-form-dark.svg){.banner .dark-only}](https://vaibhavkarve.github.io/normal-form/)
+    Conjunctive normal forms and boolean satisfiability.
     [Documentation](https://vaibhavkarve.github.io/normal-form/),
     [GitHub](https://github.com/vaibhavkarve/normal-form),
     [PyPI](https://pypi.org/project/normal-form/)
 
 [distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/) (Python)
-:   A calculator for random variables, to add, multiply and combine probability distributions like numbers.
+:   [![distribution-algebra: a calculator for random variables](img/banners/distribution-algebra.png){.banner}](https://vaibhavkarve.github.io/distribution-algebra/)
+    A calculator for random variables, to add, multiply and combine probability distributions like numbers.
     [Documentation](https://vaibhavkarve.github.io/distribution-algebra/),
     [GitHub](https://github.com/vaibhavkarve/distribution-algebra),
     [PyPI](https://pypi.org/project/distribution-algebra/)

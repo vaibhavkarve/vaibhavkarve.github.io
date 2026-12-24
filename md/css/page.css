@@ -121,6 +121,17 @@ dd > p { margin: 0; }
 /* Images: keep the shape when a wide image is scaled down to fit */
 img { height: auto; }
 
+/* Package banners. A banner drawn for one theme is hidden in the other. The theme is
+   the one set by the button, or else the system's. */
+.banner { display: block; width: 26rem; margin: 0.5em 0; border-radius: 0.5rem; }
+.dark-only, :root[data-theme="dark"] .light-only { display: none; }
+:root[data-theme="dark"] .dark-only { display: block; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .light-only { display: none; }
+    :root:not([data-theme="light"]) .dark-only { display: block; }
+}
+
 /* Figures */
 body { counter-reset: figure; }
 figure { margin: 0 auto; padding: 1em; text-align: center; }
