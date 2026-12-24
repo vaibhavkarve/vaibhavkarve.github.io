@@ -108,6 +108,8 @@ the [Kelly criterion](https://en.wikipedia.org/wiki/Kelly_criterion).
 
 # Try it yourself
 
+[![distribution-algebra: a calculator for random variables](../img/banners/distribution-algebra.png){.banner width=416}](https://vaibhavkarve.github.io/distribution-algebra/)
+
 I wrote [distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/),
 a Python package that lets you calculate with random variables as if they were
 numbers. The whole game is two lines:
