@@ -193,6 +193,18 @@ figure { margin: 0 auto; padding: 1em; text-align: center; }
 figcaption { color: var(--muted); font-size: 95%; margin: 1em 0; }
 figcaption::before { counter-increment: figure; content: "Figure " counter(figure) ": "; }
 
+/* A round picture that links to a page. Beside the text, which follows its curve, if there is room. */
+.disc { display: block; width: 16rem; margin: 1.5rem auto; font-size: 1rem; line-height: 1.4; text-align: center; }
+.disc img { display: block; width: 100%; margin-bottom: .5rem; border-radius: 50%; }
+@media (min-width: 40rem) {
+    .disc {
+        float: right;
+        margin: .25rem 0 .5rem 1.5rem;
+        shape-margin: 1.5rem;
+        shape-outside: polygon(100% 0, 50.0% 0.00rem, 32.9% 0.48rem, 17.9% 1.87rem, 6.7% 4.00rem, 0.8% 6.61rem, 0.0% 8.00rem, 0 100%, 100% 100%);
+    }
+}
+
 /* Footnotes */
 section.footnotes { font-size: 1.0625rem; font-style: normal; }
 
