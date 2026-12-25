@@ -34,6 +34,7 @@ function Link(link)
   if name then
     -- Part of the page, not an image file, so that its colors follow the theme button.
     link.content:insert(1, pandoc.RawInline('html', logo(name)))
+    link.classes:insert('with-icon')
   end
   return link
 end
