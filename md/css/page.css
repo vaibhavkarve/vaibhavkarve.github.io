@@ -162,6 +162,13 @@ img { height: auto; }
     :root:not([data-theme="light"]) .dark-only { display: block; }
 }
 
+/* Project logos in front of links, about as tall as the text. Added by pandoc/links.lua.
+   The logo sits in the link's padding, so that a line never breaks between it and the text. */
+.with-icon { position: relative; padding-left: 1.4em; }
+.icon { position: absolute; top: .15em; left: 0; width: 1.1em; height: 1.1em; }
+.icon .blue { stroke: light-dark(#1f69c4, #4a9bf0); }
+.icon .orange { stroke: light-dark(#b8480a, #ea7436); }
+
 /* Figures */
 body { counter-reset: figure; }
 figure { margin: 0 auto; padding: 1em; text-align: center; }
