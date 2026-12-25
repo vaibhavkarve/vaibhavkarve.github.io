@@ -1,0 +1,5 @@
+<svg class="drawing" viewBox="0 0 48 32" aria-hidden="true">
+  <path class="line" d="M3 9H13M3 23H13"/>
+  <path class="shade" d="M13 2H22A14 14 0 0 1 22 30H13z"/>
+  <path class="spot" d="M36 16H45"/>
+</svg>
