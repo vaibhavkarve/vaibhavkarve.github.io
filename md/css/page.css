@@ -127,6 +127,7 @@ mjx-container[display="true"] { overflow: auto hidden; }
 .graph .vertex { fill: var(--accent); }
 .graph .cut-vertex { fill: var(--link); }
 .graph-bold { display: block; width: min(24rem, 75%); margin: 1rem auto 0; }
+a.graph-bold svg { overflow: visible; } /* its points move, see js/graph.js */
 
 /* In the left margin on wide screens. On narrow ones, small enough to stay above the title. */
 .graph-faded {

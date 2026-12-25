@@ -10,6 +10,7 @@ Personal website of Vaibhav Karve: a static site written in Pandoc Markdown and 
 - `md/google*.html`: proves to Google Search Console that Vaibhav owns the site. Google checks it again from time to time, so don't change, rename or delete it.
 - `build.sh`: turns `md/**/*.md` into HTML in `_site/` and copies everything else in `md/` to the same path there.
 - `justfile`: the commands below.
+- `md/js/graph.js`: moves the graph at the top of the home page. It reads the points from the drawing in `pandoc/template.html`.
 
 `_site/` is build output. It is not committed, and every build deletes it first.
 
