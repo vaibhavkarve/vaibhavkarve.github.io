@@ -36,6 +36,9 @@ satisfiability -- a classic problem in logic and computer science.
 I am also interested in computer-assisted formalized mathematics and interactive
 theorem proving, in particular with the Lean theorem prover.
 
+I am learning Rust, the language behind [orrery](https://github.com/vaibhavkarve/orrery),
+my gravity simulator.
+
 # Research
 
 - List of journal publications
