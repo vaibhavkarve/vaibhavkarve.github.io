@@ -49,8 +49,6 @@ my gravity simulator.
 
 # Research
 
-- List of journal publications
-
 |      |                                                           |                                                                                                                                  |
 |------|-----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
 | 2021 | **Karve**, Hirani                                         | [GraphSAT -- a decision problem connecting satisfiability and graph theory](https://arxiv.org/abs/2105.11390)                    |
