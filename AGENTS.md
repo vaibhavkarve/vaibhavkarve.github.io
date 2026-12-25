@@ -6,7 +6,7 @@ Personal website of Vaibhav Karve: a static site written in Pandoc Markdown and 
 ## Where things are
 
 - `md/`: the source of every page, plus the PDFs, images and CSS that the pages use. **Edit here.**
-- `pandoc/`: the page template, Pandoc's options, and the Lua scripts for links, tables, languages and the sitemap.
+- `pandoc/`: the page template, Pandoc's options, the small project logos shown in front of links, and the Lua scripts for links, tables, languages and the sitemap.
 - `md/google*.html`: proves to Google Search Console that Vaibhav owns the site. Google checks it again from time to time, so don't change, rename or delete it.
 - `build.sh`: turns `md/**/*.md` into HTML in `_site/` and copies everything else in `md/` to the same path there.
 - `justfile`: the commands below.
