@@ -1,0 +1,6 @@
+<svg class="drawing" viewBox="0 0 160 90" aria-hidden="true">
+  <path class="face" d="M28 18V72L62 45zM132 18V72L98 45z"/>
+  <path class="edge" d="M28 18V72L62 45zM132 18V72L98 45zM62 45H98"/>
+  <path class="vertex" d="M28 18h0M28 72h0M132 18h0M132 72h0"/>
+  <path class="special vertex" d="M62 45h0M98 45h0"/>
+</svg>

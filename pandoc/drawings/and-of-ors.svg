@@ -1,0 +1,6 @@
+<svg class="drawing" viewBox="0 0 160 90" aria-hidden="true">
+  <g transform="translate(40 5) scale(1.25)" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path class="blue" d="M12 27L32 9L52 27"/>
+    <path class="orange" d="M7 43L16 55L25 43M39 43L48 55L57 43"/>
+  </g>
+</svg>
