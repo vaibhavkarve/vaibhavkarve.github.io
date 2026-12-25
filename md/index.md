@@ -121,7 +121,7 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 [linear programming](linear_programming.md) and the
 [theory of computation](theory_of_computation.md).
 
-## Programming
+## []{.drawing name="terminal"} Programming
 
 - [Git workflow](git_workflow.md)
 - [Haskell](haskell.md)
@@ -134,7 +134,7 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
   - pages are written in Markdown and converted to HTML with [Pandoc](https://pandoc.org/),
   - also set up the sitemap.
 
-## Logic and computation
+## []{.drawing name="and-gate"} Logic and computation
 
 - [Boolean satisfiability](boolean_satisfiability.md)
 - [Category theory and Haskell](category_theory_and_haskell.md)
@@ -145,7 +145,7 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 - [Theory of computation](theory_of_computation.md)
 - [Type theory](type_theory.md)
 
-## Geometry and topology
+## []{.drawing name="torus"} Geometry and topology
 
 - [Algebraic geometry](algebraic_geometry.md)
 - [Algebraic topology](algebraic_topology.md)
@@ -155,7 +155,7 @@ The longest and most complete ones are the [git workflow](git_workflow.md),
 - [Homology](homology.md)
 - [Persistent homology](persistent_homology.md)
 
-## Other notes
+## []{.drawing name="book"} Other notes
 
 - [Esperanto](esperanto.md)
 - [German verbs](de/verbs.md)

@@ -74,6 +74,12 @@ main > :is(h2, h3, h4, h5, h6) + :is(h3, h4, h5, h6) { margin-top: 1em; }
 .toc-section-number::after { content: "."; }
 .todo { font-family: monospace; }
 
+/* Line drawings in front of headings */
+:is(h2, h3) .drawing { width: 2.1em; height: 1.4em; margin-right: .25em; vertical-align: -.3em; }
+:is(h2, h3) .drawing * { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+:is(h2, h3) .drawing .shade { fill: color-mix(in srgb, var(--accent) 15%, transparent); }
+:is(h2, h3) .drawing .spot { stroke: var(--link); }
+
 /* Code */
 pre { overflow: auto; margin: 1.2em; }
 pre > code { font-size: 100%; padding: 0; }
