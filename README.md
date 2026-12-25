@@ -35,7 +35,7 @@ emphasis-lang: de      # the language of *emphasized* words, if it is not Englis
 ---
 ```
 
-A link whose text mentions distribution-algebra, kaprekar, mutatest2 or normal-form gets that project's small logo in front of it.
+A link whose text mentions one of Vaibhav's projects, such as normal-form, gets that project's small logo in front of it.
 To add a project, put its logo in `pandoc/icons/` and its name in the list at the top of `pandoc/links.lua`.
 
 Page layout is in `pandoc/template.html` and Pandoc's options are in `pandoc/defaults.yaml`.

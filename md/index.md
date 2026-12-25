@@ -64,15 +64,13 @@ These publications are also listed at [UIUC math](https://math.illinois.edu/grad
 These are the packages I currently maintain.
 
 [normal-form](https://vaibhavkarve.github.io/normal-form/) (Python)
-:   [![normal-form: Conjunctive normal form and SAT in Python](img/banners/normal-form-light.svg){.banner .light-only}![normal-form: Conjunctive normal form and SAT in Python](img/banners/normal-form-dark.svg){.banner .dark-only}](https://vaibhavkarve.github.io/normal-form/)
-    Boolean formulas in conjunctive normal form: build, simplify, solve and plot them, and test other SAT code.
+:   Boolean formulas in conjunctive normal form: build, simplify, solve and plot them, and test other SAT code.
     [Documentation](https://vaibhavkarve.github.io/normal-form/),
     [GitHub](https://github.com/vaibhavkarve/normal-form),
     [PyPI](https://pypi.org/project/normal-form/)
 
 [distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/) (Python)
-:   [![distribution-algebra: a calculator for random variables](img/banners/distribution-algebra.png){.banner}](https://vaibhavkarve.github.io/distribution-algebra/)
-    A calculator for random variables, to add, multiply and combine probability distributions like numbers.
+:   A calculator for random variables, to add, multiply and combine probability distributions like numbers.
     [Documentation](https://vaibhavkarve.github.io/distribution-algebra/),
     [GitHub](https://github.com/vaibhavkarve/distribution-algebra),
     [PyPI](https://pypi.org/project/distribution-algebra/)
@@ -87,8 +85,7 @@ These are the packages I currently maintain.
     [PyPI](https://pypi.org/project/multihypergraph/)
 
 [mutatest2](https://vaibhavkarve.github.io/mutatest2/) (Python)
-:   [![mutatest2: Mutation testing for Python: test your tests](img/banners/mutatest2-light.svg){.banner .light-only}![mutatest2: Mutation testing for Python: test your tests](img/banners/mutatest2-dark.svg){.banner .dark-only}](https://vaibhavkarve.github.io/mutatest2/)
-    Mutation testing, a fork of [Evan Kepner's original library](https://github.com/EvanKepner/mutatest) that supports newer versions of Python.
+:   Mutation testing, a fork of [Evan Kepner's original library](https://github.com/EvanKepner/mutatest) that supports newer versions of Python.
     [Documentation](https://vaibhavkarve.github.io/mutatest2/),
     [GitHub](https://github.com/vaibhavkarve/mutatest2),
     [PyPI](https://pypi.org/project/mutatest2/)

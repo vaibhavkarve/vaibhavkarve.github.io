@@ -1,11 +1,14 @@
 -- Projects with a small logo, pandoc/icons/NAME.svg, shown in front of links that mention them.
-local projects = { 'distribution-algebra', 'kaprekar', 'mutatest2', 'normal-form' }
+-- Case matters: graphsat is the package, and GraphSAT is the problem that papers and talks are about.
+local projects = {
+  'distribution-algebra', 'graphsat', 'kaprekar', 'Kaprekar', 'multihypergraph', 'mutatest2', 'normal-form', 'orrery',
+}
 
 -- The project named in the text of a link, if any.
 local function project(link)
-  local text = pandoc.utils.stringify(link):lower()
+  local text = pandoc.utils.stringify(link)
   for _, name in ipairs(projects) do
-    if text:find(name, 1, true) then return name end
+    if text:find(name, 1, true) then return name:lower() end
   end
 end
 
