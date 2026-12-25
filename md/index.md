@@ -25,6 +25,9 @@ Some of my work:
 - [Manhattan traffic](manhattan_traffic.md), a study that breaks a year of taxi traffic
   down into 50 patterns.
 
+[![Rings of curved lines, which lead every four-digit number to a red dot in a blue center.](img/kaprekar_process_small.jpg){width=640 height=640}
+6174 : Kaprekar's constant visualized](6174.md){.disc}
+
 My research interests lie in data science, graph theory, logic, algorithms
 and computational topology. In 2021 I received my PhD from the
 [Department of Mathematics](https://math.illinois.edu) at the University of Illinois at Urbana-Champaign
