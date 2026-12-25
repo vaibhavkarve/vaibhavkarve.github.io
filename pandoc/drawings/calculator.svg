@@ -1,0 +1,12 @@
+<svg class="drawing" viewBox="0 0 160 90" aria-hidden="true">
+  <g transform="translate(35.4 0.4) scale(0.31)">
+    <rect x="43.2" y="14.4" width="201.6" height="259.2" rx="31.7" fill="#1d2433" stroke="#aab1bf" stroke-width="4"/>
+    <rect x="63.4" y="34.6" width="161.2" height="93.6" rx="15.8" fill="#eef3ea"/>
+    <rect x="63.4" y="144" width="74.8" height="54.7" rx="13" fill="#f28c4e"/>
+    <rect x="149.8" y="144" width="74.8" height="54.7" rx="13" fill="#e9b44c"/>
+    <rect x="63.4" y="210.2" width="74.8" height="54.7" rx="13" fill="#b9a2ef"/>
+    <rect x="149.8" y="210.2" width="74.8" height="54.7" rx="13" fill="#6fbbef"/>
+    <path d="M75 115C116 115 118 50 144 50S172 115 213 115" fill="#007a56" fill-opacity=".25" stroke="#007a56" stroke-width="7" stroke-linecap="round"/>
+    <path d="M87 171.4H115M101 157.4V185.4M173 171.4H201M91 227.6L111 247.6M111 227.6L91 247.6M173 237.6H201M187 227.6h0M187 247.6h0" fill="none" stroke="#1d2433" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

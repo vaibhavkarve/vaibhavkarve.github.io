@@ -16,14 +16,19 @@ mathematics, and I write open-source Python packages for logic and probability.
 
 Some of my work:
 
-- [distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/), a Python
-  package that adds, multiplies and combines probability distributions like numbers.
-- [normal-form](https://vaibhavkarve.github.io/normal-form/), a Python package for
-  boolean satisfiability, the problem of whether a list of yes-or-no conditions can all hold.
-- [Graph satisfiability](satisfiability/index.md), my PhD research, which shows how much the
-  shape of such a problem says about its answer.
-- [Manhattan traffic](manhattan_traffic.md), a study that breaks a year of taxi traffic
-  down into 50 patterns.
+::: cards
+
+- [[]{.drawing name="calculator"} distribution-algebra](https://vaibhavkarve.github.io/distribution-algebra/)
+  A Python package that adds, multiplies and combines probability distributions like numbers.
+- [[]{.drawing name="and-of-ors"} normal-form](https://vaibhavkarve.github.io/normal-form/)
+  A Python package for boolean satisfiability, the problem of whether a list of yes-or-no
+  conditions can all hold.
+- [[]{.drawing name="bowtie"} Graph satisfiability](satisfiability/index.md)
+  My PhD research, which shows how much the shape of such a problem says about its answer.
+- [[]{.drawing name="streets"} Manhattan traffic](manhattan_traffic.md)
+  A study that breaks a year of taxi traffic down into 50 patterns.
+
+:::
 
 My research interests lie in data science, graph theory, logic, algorithms
 and computational topology. In 2021 I received my PhD from the

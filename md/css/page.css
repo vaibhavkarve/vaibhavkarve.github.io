@@ -138,6 +138,23 @@ mjx-container[display="true"] { overflow: auto hidden; }
 .graph-faded svg { opacity: .3; }
 .graph-faded:is(:hover, :focus-visible) svg { opacity: .6; }
 
+/* Cards with a drawing, a link and a sentence. The link covers the whole card. */
+.cards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.cards li { position: relative; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: .5rem; font-size: 1rem; }
+.cards li:hover { border-color: var(--accent); background: var(--code-background); }
+.cards a { display: block; font-size: 1.125rem; font-weight: bold; }
+.cards a::after { position: absolute; inset: 0; content: ""; }
+.cards .drawing { display: block; width: 100%; height: 6rem; margin-bottom: .75rem; }
+.drawing .blue { stroke: light-dark(#1f69c4, #4a9bf0); }
+.drawing .orange { stroke: light-dark(#b8480a, #ea7436); }
+.drawing .face { fill: var(--accent); opacity: .12; }
+.drawing .edge { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linejoin: round; }
+.drawing .vertex { stroke: var(--accent); stroke-width: 12; stroke-linecap: round; }
+.drawing .special { stroke: var(--link); }
+.drawing .street { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-linecap: round; }
+.drawing .busy { stroke: light-dark(#e0a020, #d9a441); stroke-width: 3; }
+.drawing .jammed { stroke: light-dark(#c4420f, #ea7436); stroke-width: 4; }
+
 /* Lists */
 li > p:only-child { margin: 0; }
 .word-list ul { columns: 9rem; }
