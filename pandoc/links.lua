@@ -9,10 +9,11 @@ local function project(link)
   end
 end
 
--- True for a link around a picture, such as a banner, which needs no logo.
+-- True for a link around a picture, such as a banner or a drawing, which needs no logo.
 local function has_image(link)
   local found = false
-  link:walk { Image = function() found = true end }
+  local function find() found = true end
+  link:walk { Image = find, RawInline = find }
   return found
 end
 
