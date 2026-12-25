@@ -83,9 +83,10 @@ These are the packages I currently maintain.
     [GitHub](https://github.com/vaibhavkarve/multihypergraph),
     [PyPI](https://pypi.org/project/multihypergraph/)
 
-[mutatest2](https://github.com/vaibhavkarve/mutatest2) (Python)
-:   Mutation testing, a fork of mutatest that supports newer versions of Python.
-    [Documentation of the original mutatest](https://mutatest.readthedocs.io/en/latest/),
+[mutatest2](https://vaibhavkarve.github.io/mutatest2/) (Python)
+:   [![mutatest2: Mutation testing for Python: test your tests](img/banners/mutatest2-light.svg){.banner .light-only}![mutatest2: Mutation testing for Python: test your tests](img/banners/mutatest2-dark.svg){.banner .dark-only}](https://vaibhavkarve.github.io/mutatest2/)
+    Mutation testing, a fork of [Evan Kepner's original library](https://github.com/EvanKepner/mutatest) that supports newer versions of Python.
+    [Documentation](https://vaibhavkarve.github.io/mutatest2/),
     [GitHub](https://github.com/vaibhavkarve/mutatest2),
     [PyPI](https://pypi.org/project/mutatest2/)
 

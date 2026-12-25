@@ -94,12 +94,15 @@ $endif$
 }
 </script>
 $-- The graph from img/preview.png: bold on the home page, faded in the corner of the others.
-<svg class="graph $if(profile)$graph-bold$else$graph-faded$endif$" viewBox="-14 -14 518 228" aria-hidden="true">
+$-- It links to the home page.
+<a class="graph $if(profile)$graph-bold$else$graph-faded$endif$" href="$root$index.html" aria-label="Home">
+<svg viewBox="-14 -14 518 228" aria-hidden="true">
 <path class="face" d="M60 200L0 20L180 40zM180 40L330 170L400 0z" />
 <path class="edge" d="M60 200L0 20L180 40zM180 40L330 170L400 0zM60 200L330 170L490 130L400 0" />
 <g class="vertex"><circle cx="60" cy="200" r="13" /><circle cx="0" cy="20" r="13" /><circle cx="330" cy="170" r="13" /><circle cx="400" cy="0" r="13" /><circle cx="490" cy="130" r="13" /></g>
 <circle class="cut-vertex" cx="180" cy="40" r="13" />
 </svg>
+</a>
 <main id="content" class="content" tabindex="-1">
 <h1 class="title">$title$</h1>
 $if(subtitle)$

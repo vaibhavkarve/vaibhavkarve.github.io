@@ -119,7 +119,9 @@ mjx-container[display="true"] { overflow: auto hidden; }
 .diagram .frame { fill: none; stroke: var(--border); }
 @media (max-width: 40rem) { .diagram { font-size: 1.25rem; } }
 
-/* The graph at the top of every page, drawn as SVG so that it follows the theme */
+/* The graph at the top of every page, drawn as SVG so that it follows the theme.
+   It links to the home page. */
+.graph svg { display: block; width: 100%; height: auto; }
 .graph .face { fill: var(--accent); opacity: .12; }
 .graph .edge { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linejoin: round; }
 .graph .vertex { fill: var(--accent); }
@@ -131,10 +133,10 @@ mjx-container[display="true"] { overflow: auto hidden; }
     position: absolute;
     top: .5rem;
     left: .75rem;
-    z-index: -1;
     width: clamp(6.5rem, (100vw - 44rem) / 2 - 3rem, 16rem);
-    opacity: .3;
 }
+.graph-faded svg { opacity: .3; }
+.graph-faded:is(:hover, :focus-visible) svg { opacity: .6; }
 
 /* Lists */
 li > p:only-child { margin: 0; }
