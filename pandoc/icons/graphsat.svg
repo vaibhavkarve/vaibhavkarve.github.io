@@ -1,0 +1,4 @@
+<svg class="icon" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+  <path class="blue" d="M32 13L11 51H53z" fill="none" stroke-width="7" stroke-linejoin="round"/>
+  <path class="orange" d="M32 13h0M11 51h0M53 51h0" stroke-width="20" stroke-linecap="round"/>
+</svg>

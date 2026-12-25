@@ -1,0 +1,4 @@
+<svg class="icon" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+  <path class="blue" d="M12 48Q32 26 52 48M12 48Q32 70 52 48M52 48C68 18 60 6 50 6S36 18 52 48" fill="none" stroke-width="6"/>
+  <path class="orange" d="M12 48h0M52 48h0" stroke-width="20" stroke-linecap="round"/>
+</svg>
