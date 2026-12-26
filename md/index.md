@@ -81,12 +81,15 @@ These are the packages I currently maintain.
     [GitHub](https://github.com/vaibhavkarve/distribution-algebra),
     [PyPI](https://pypi.org/project/distribution-algebra/)
 
-[graphsat](https://github.com/vaibhavkarve/graphsat) (Python)
+[graphsat](https://vaibhavkarve.github.io/graphsat/) (Python)
 :   Graph satisfiability, the subject of my [PhD research](satisfiability/index.md). Built on normal-form.
-    [GitHub](https://github.com/vaibhavkarve/graphsat)
+    [Documentation](https://vaibhavkarve.github.io/graphsat/),
+    [GitHub](https://github.com/vaibhavkarve/graphsat),
+    [PyPI](https://pypi.org/project/graphsat/)
 
-[multihypergraph](https://github.com/vaibhavkarve/multihypergraph) (Python)
+[multihypergraph](https://vaibhavkarve.github.io/multihypergraph/) (Python)
 :   Graphs with multi-edges, hyper-edges and looped edges.
+    [Documentation](https://vaibhavkarve.github.io/multihypergraph/),
     [GitHub](https://github.com/vaibhavkarve/multihypergraph),
     [PyPI](https://pypi.org/project/multihypergraph/)
 

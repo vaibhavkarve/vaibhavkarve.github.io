@@ -100,7 +100,7 @@ by computer search. The thesis leaves the full list open.
 </figure>
 ```
 
-**The software.** I wrote [`graphsat`](https://github.com/vaibhavkarve/graphsat), an
+**The software.** I wrote [`graphsat`](https://vaibhavkarve.github.io/graphsat/), an
 open-source Python package, to run the search and to check the steps. I have since moved
 its code for boolean formulas into a separate package,
 [`normal-form`](https://vaibhavkarve.github.io/normal-form/), which has grown well beyond
@@ -172,7 +172,7 @@ The code for this research lives in two open-source Python packages that I maint
 began as one package, `graphsat`. I later moved the parts about CNFs and boolean
 satisfiability into their own library, `normal-form`, and `graphsat` now depends on it.
 
-|                            | [`normal-form`](https://github.com/vaibhavkarve/normal-form) | [`graphsat`](https://github.com/vaibhavkarve/graphsat) |
+|                            | [`normal-form`](https://github.com/vaibhavkarve/normal-form) | [`graphsat`](https://vaibhavkarve.github.io/graphsat/) |
 |----------------------------|-------------------------------------------|---------------------------------------------------|
 | Works with                 | Variables, literals, clauses and CNFs     | Graphs, hypergraphs and multi-hypergraphs         |
 | Simplifies                 | CNFs                                      | Graphs, by local rewriting and reduction rules    |
@@ -225,6 +225,10 @@ tells how it grew out of this research.
 - It has a tree-based recursive reduction algorithm that
   uses known local-rewrite rules as well as algorithms for checking
   satisfiability invariance of proposed reduction rules.
+
+Install it with `pip install graphsat`, and see the
+[documentation](https://vaibhavkarve.github.io/graphsat/) for a user guide and the theory
+behind it.
 
 These are its modules:
 
