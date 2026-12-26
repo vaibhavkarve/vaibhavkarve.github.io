@@ -192,6 +192,11 @@ img { height: auto; }
 .icon { position: absolute; top: .15em; left: 0; width: 1.1em; height: 1.1em; }
 .icon .blue { stroke: light-dark(#1f69c4, #4a9bf0); }
 .icon .orange { stroke: light-dark(#b8480a, #ea7436); }
+/* The graphsat and multihypergraph logos, in the colors of their documentation sites. */
+.icon .tint { stroke: light-dark(#d6e4f7, #1d3a5f); fill: light-dark(#d6e4f7, #1d3a5f); }
+.icon .teal { stroke: light-dark(#12595c, #86d3d1); fill: light-dark(#12595c, #86d3d1); }
+.icon .slate { stroke: light-dark(#2f5560, #a9c4cc); }
+.icon .plum { stroke: light-dark(#8b2c6d, #f0a6d3); }
 
 /* Figures */
 body { counter-reset: figure; }

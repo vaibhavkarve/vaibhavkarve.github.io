@@ -1,4 +1,6 @@
 <svg class="icon" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
-  <path class="blue" d="M32 13L11 51H53z" fill="none" stroke-width="7" stroke-linejoin="round"/>
-  <path class="orange" d="M32 13h0M11 51h0M53 51h0" stroke-width="20" stroke-linecap="round"/>
+  <path class="teal" d="M7 15V49L24 32ZM57 15V49L40 32Z" fill-opacity="0.18"/>
+  <path class="slate" d="M7 15V49L24 32ZM57 15V49L40 32ZM24 32H40" fill="none" stroke-width="4" stroke-linejoin="round"/>
+  <path class="teal" d="M7 15h0M7 49h0M57 15h0M57 49h0" stroke-width="13" stroke-linecap="round"/>
+  <path class="plum" d="M24 32h0M40 32h0" stroke-width="13" stroke-linecap="round"/>
 </svg>

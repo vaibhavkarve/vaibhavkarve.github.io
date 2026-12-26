@@ -1,4 +1,7 @@
 <svg class="icon" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
-  <path class="blue" d="M12 48Q32 26 52 48M12 48Q32 70 52 48M52 48C68 18 60 6 50 6S36 18 52 48" fill="none" stroke-width="6"/>
-  <path class="orange" d="M12 48h0M52 48h0" stroke-width="20" stroke-linecap="round"/>
+  <path class="blue" d="M32 18L49.3 48H14.7Z" stroke-width="29" stroke-linejoin="round"/>
+  <path class="tint" d="M32 18L49.3 48H14.7Z" stroke-width="23" stroke-linejoin="round"/>
+  <path class="blue" d="M32 18.5Q14.68 26 14.7 48M32 18.5Q32.02 40 14.7 48M32 18.5L43.8 44.8" fill="none" stroke-width="3.4"/>
+  <circle class="blue" cx="50" cy="48.4" r="7.2" fill="none" stroke-width="3"/>
+  <path class="orange" d="M32 18.5h0M14.7 48h0M43.8 44.8h0" stroke-width="11.2" stroke-linecap="round"/>
 </svg>
