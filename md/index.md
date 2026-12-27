@@ -56,13 +56,9 @@ my gravity simulator.
 | 2020 | **Karve**, Hirani                                         | [The complete set of minimal simple graphs that support unsatisfiable 2-CNFs](https://doi.org/10.1016/j.dam.2019.12.017)         |
 | 2017 | Wu, Shindnes, **Karve**, Yager, Work, Chakraborty, Sowers | [Congestion Barcodes: Exploring the Topology of Urban Congestion Using Persistent Homology](https://arxiv.org/abs/1707.08557)    |
 
-## Other projects
+# Projects {#projects}
 
-- [Model theory in Lean](igl2020.md)
-- [Axiomatic geometry in Lean](leanteach_2020.md)
-- [Congestion barcodes](congestion_barcodes.md)
-
-# Software
+[]{#software}
 
 These are the packages I currently maintain.
 
@@ -99,6 +95,14 @@ These are the packages I currently maintain.
 [orrery](https://github.com/vaibhavkarve/orrery) (Rust)
 :   A gravity simulator built on the Bevy game engine, in early development.
     [GitHub](https://github.com/vaibhavkarve/orrery)
+
+::: {#other-projects}
+
+- [Model theory in Lean](igl2020.md)
+- [Axiomatic geometry in Lean](leanteach_2020.md)
+- [Congestion barcodes](congestion_barcodes.md)
+
+:::
 
 # Teaching
 
