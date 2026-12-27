@@ -84,7 +84,7 @@ The complement graph of $G_{n,p}$ is $G_{n,1-p}$.
 
 - concept ≡ feature; c : X → {0, 1}
 - concept class ≡ collection of features
-- labelled examples (x, c(x))
+- labeled examples (x, c(x))
 - x \~ D, distribution on X
 - given t samples (xᵢ, c(xᵢ)), i ∈ \[t\], compute with probability ≥
   1-δ, hypothesis c' such that Pr~x\~D~(c'(x) = c(x)) ≥ 1-ε.
