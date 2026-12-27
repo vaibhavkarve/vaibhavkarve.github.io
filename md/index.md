@@ -39,7 +39,7 @@ and computational topology. In 2021 I received my PhD from the
 under the advisement of [Anil N. Hirani](https://hirani.web.illinois.edu/). My doctoral thesis,
 [*Graphical structure of unsatisfiable boolean formulae*](satisfiability/thesis.pdf),
 combines the tools of graph theory and topology to analyze boolean
-satisfiability -- a classic problem in logic and computer science.
+satisfiability -- a classic problem in logic and computer science.[^1]
 
 I am also interested in computer-assisted formalized mathematics and interactive
 theorem proving, in particular with the Lean theorem prover.
@@ -56,14 +56,11 @@ my gravity simulator.
 | 2020 | **Karve**, Hirani                                         | [The complete set of minimal simple graphs that support unsatisfiable 2-CNFs](https://doi.org/10.1016/j.dam.2019.12.017)         |
 | 2017 | Wu, Shindnes, **Karve**, Yager, Work, Chakraborty, Sowers | [Congestion Barcodes: Exploring the Topology of Urban Congestion Using Persistent Homology](https://arxiv.org/abs/1707.08557)    |
 
-These publications are also listed at [UIUC math](https://math.illinois.edu/graduate-papers) and [Google scholar](https://scholar.google.com/citations?hl=en&user=_JqNTooAAAAJ).
+## Other projects
 
-- [Graph satisfiability](satisfiability/index.md)[^1]
 - [Model theory in Lean](igl2020.md)
 - [Axiomatic geometry in Lean](leanteach_2020.md)
-- [Manhattan traffic](manhattan_traffic.md)
-- Past projects
-  - [Congestion barcodes](congestion_barcodes.md)
+- [Congestion barcodes](congestion_barcodes.md)
 
 # Software
 
