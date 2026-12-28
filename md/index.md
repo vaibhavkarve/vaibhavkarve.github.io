@@ -96,13 +96,17 @@ These are the packages I currently maintain.
 :   A gravity simulator built on the Bevy game engine, in early development.
     [GitHub](https://github.com/vaibhavkarve/orrery)
 
-::: {#other-projects}
+[]{#other-projects}[[Model theory in Lean](igl2020.md) (Lean)]{.no-logo}
+:   First-order logic, languages, structures and models, formalized in Lean at the Illinois Geometry Lab.
+    [GitHub](https://github.com/vaibhavkarve/igl2020)
 
-- [Model theory in Lean](igl2020.md)
-- [Axiomatic geometry in Lean](leanteach_2020.md)
-- [Congestion barcodes](congestion_barcodes.md)
+[[Axiomatic geometry in Lean](leanteach_2020.md) (Lean)]{.no-logo}
+:   Teaching axiomatic geometry to a computer, with four high-school students at the Illinois Geometry Lab.
+    [GitHub](https://github.com/vaibhavkarve/leanteach2020)
 
-:::
+[[Congestion barcodes](congestion_barcodes.md)]{.no-logo}
+:   Topological data analysis to measure how well a road network stays connected in congestion.
+    [Paper](https://arxiv.org/abs/1707.08557)
 
 # Teaching
 

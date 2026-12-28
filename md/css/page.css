@@ -169,8 +169,9 @@ li > p:only-child { margin: 0; }
 /* Definition lists, verse, centered blocks */
 dt { font-weight: bold; }
 dd > p { margin: 0; }
-/* The bullets sit under the logos of the packages above, and the names line up. */
-#other-projects ul { padding-left: 1.4em; }
+/* A project without a logo has a bullet in the logo's place, so that the names line up. */
+.no-logo { position: relative; padding-left: 1.4em; }
+.no-logo::before { position: absolute; left: .35em; content: "•"; }
 .line-block { margin: 1em 3%; }
 .center { text-align: center; }
 
