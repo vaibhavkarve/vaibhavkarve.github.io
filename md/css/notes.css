@@ -3,14 +3,12 @@
 
 body.notes {
     max-width: 42rem;
-    font-family: "Source Serif 4", Georgia, serif;
     font-size: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
     line-height: 1.55;
 }
 .notes main p { text-wrap: pretty; }
 
-/* Headings, in the reading font, with a rule that marks where a section starts */
-.notes main > :is(h2, h3, h4, h5, h6), .notes nav > h2 { font-family: "Source Serif 4", Georgia, serif; }
+/* Headings, with a rule that marks where a section starts */
 .notes main > h2 { margin-top: 2.2em; padding-bottom: .2em; border-bottom: 1px solid var(--border); font-size: 1.5em; }
 .notes main > h3 { font-size: 1.22em; }
 .notes main > :is(h4, h5, h6) { font-size: 1.05em; }
