@@ -16,6 +16,7 @@ and live in `md/`. The build writes the finished website to `_site/`, which is n
 4. Commit the changes in `md/`. The website updates a few minutes after they reach `master`.
 
 Write math as `$x$` or `$$x$$`. Images, PDFs and CSS also go in `md/`, and the build copies them to `_site/`.
+Name the language of a code block, as in ```` ```python ````, to have it highlighted. Pandoc does not know Coq or Lean, so their rules are in `pandoc/syntax/`.
 The sitemap is generated from the page titles, along with `sitemap.xml` for search engines.
 
 Each page starts with a header:

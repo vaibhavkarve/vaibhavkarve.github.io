@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- Coq highlighting for the site, since Pandoc has none. It covers what the pages use, not the whole language.
+     Format: https://docs.kde.org/stable_kf6/en/kate/katepart/highlight.html -->
+<language name="Coq" version="1" kateversion="5.0" section="Scientific" extensions="*.v">
+  <highlighting>
+    <list name="declarations">
+      <item>Definition</item>
+      <item>Fixpoint</item>
+      <item>Inductive</item>
+      <item>CoInductive</item>
+      <item>CoFixpoint</item>
+      <item>Theorem</item>
+      <item>Lemma</item>
+      <item>Corollary</item>
+      <item>Proposition</item>
+      <item>Fact</item>
+      <item>Remark</item>
+      <item>Example</item>
+      <item>Module</item>
+      <item>Record</item>
+      <item>Structure</item>
+      <item>Class</item>
+      <item>Instance</item>
+    </list>
+    <list name="commands">
+      <item>Compute</item>
+      <item>Check</item>
+      <item>Print</item>
+      <item>Eval</item>
+      <item>Search</item>
+      <item>Require</item>
+      <item>Import</item>
+      <item>Export</item>
+      <item>Open</item>
+      <item>Scope</item>
+      <item>Section</item>
+      <item>End</item>
+      <item>Notation</item>
+      <item>Variable</item>
+      <item>Variables</item>
+      <item>Hypothesis</item>
+      <item>Axiom</item>
+      <item>Parameter</item>
+      <item>Proof</item>
+      <item>Qed</item>
+      <item>Defined</item>
+      <item>Admitted</item>
+    </list>
+    <list name="control">
+      <item>match</item>
+      <item>with</item>
+      <item>end</item>
+      <item>if</item>
+      <item>then</item>
+      <item>else</item>
+      <item>let</item>
+      <item>in</item>
+      <item>fun</item>
+      <item>fix</item>
+      <item>forall</item>
+      <item>exists</item>
+      <item>return</item>
+      <item>as</item>
+    </list>
+    <list name="tactics">
+      <item>intros</item>
+      <item>intro</item>
+      <item>simpl</item>
+      <item>reflexivity</item>
+      <item>rewrite</item>
+      <item>induction</item>
+      <item>destruct</item>
+      <item>apply</item>
+      <item>exact</item>
+      <item>unfold</item>
+      <item>assumption</item>
+      <item>auto</item>
+      <item>omega</item>
+      <item>lia</item>
+      <item>split</item>
+      <item>left</item>
+      <item>right</item>
+      <item>constructor</item>
+      <item>inversion</item>
+      <item>trivial</item>
+    </list>
+    <list name="types">
+      <item>Type</item>
+      <item>Prop</item>
+      <item>Set</item>
+      <item>nat</item>
+      <item>bool</item>
+      <item>list</item>
+      <item>Z</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="Comment" char="(" char1="*" />
+        <DetectChar attribute="String" context="String" char="&quot;" />
+        <keyword attribute="Keyword" context="Name" String="declarations" />
+        <keyword attribute="Keyword" context="#stay" String="commands" />
+        <keyword attribute="Control" context="#stay" String="control" />
+        <keyword attribute="Tactic" context="#stay" String="tactics" />
+        <keyword attribute="Type" context="#stay" String="types" />
+        <RegExpr attribute="Normal Text" context="#stay" String="\b[^\W\d][\w']*" />
+        <Int attribute="Number" context="#stay" />
+        <RegExpr attribute="Operator" context="#stay" String="[-+*/=&lt;&gt;:|&amp;!~^∀∃→←↔⟹∧∨¬≠≤≥λ∈]" />
+      </context>
+      <context name="Name" attribute="Normal Text" lineEndContext="#pop" fallthrough="true" fallthroughContext="#pop">
+        <DetectSpaces />
+        <RegExpr attribute="Function" context="#pop" String="[^\W\d][\w'.]*" />
+      </context>
+      <context name="Comment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="Comment" char="(" char1="*" />
+        <Detect2Chars attribute="Comment" context="#pop" char="*" char1=")" />
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop" />
+      <context name="String" attribute="String" lineEndContext="#stay">
+        <DetectChar attribute="String" context="#pop" char="&quot;" />
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal" />
+      <itemData name="Keyword" defStyleNum="dsKeyword" />
+      <itemData name="Control" defStyleNum="dsControlFlow" />
+      <itemData name="Tactic" defStyleNum="dsBuiltIn" />
+      <itemData name="Type" defStyleNum="dsDataType" />
+      <itemData name="Function" defStyleNum="dsFunction" />
+      <itemData name="Number" defStyleNum="dsDecVal" />
+      <itemData name="Operator" defStyleNum="dsOperator" />
+      <itemData name="String" defStyleNum="dsString" />
+      <itemData name="Comment" defStyleNum="dsComment" />
+    </itemDatas>
+  </highlighting>
+  <general>
+    <keywords casesensitive="true" weakDeliminator="'" />
+  </general>
+</language>

@@ -22,7 +22,7 @@ They are also available as a [PDF](haskell.pdf).
       interactive GHC session (GHC is a Haskell compiler). To change the prompt text, we type
       in --
 
-      ```text
+      ```haskell
       :set prompt "ghci> "
       ```
 
@@ -30,7 +30,7 @@ They are also available as a [PDF](haskell.pdf).
       This creates a `.out` output file that can then be executed. The contents of a
       `myfunctions.hs` program can also be loaded into the `ghci` session by typing
 
-      ```text
+      ```haskell
       :l myfunctions
       ```
 

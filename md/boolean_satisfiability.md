@@ -21,13 +21,15 @@ distinct* if $|l_1| \neq |l_2|$.
 
 ## SAT is equivalent to a covering problem
 
-    def Tₙ (n : ℕ) : CNF := {{1, ¬1}, {2, ¬ 2}, ..., {n, ¬n}}
-    variable (S : Cnf)
+``` lean
+def Tₙ (n : ℕ) : CNF := {{1, ¬1}, {2, ¬ 2}, ..., {n, ¬n}}
+variable (S : Cnf)
 
-    def is_sat S : Prop :=
-      let n := number_of_variables S in
-      ∃ L : set (Literals),
-      -- (1) L has size n
-      L.size = n
-      -- (2) every clause had a literal that is in L.
-      ∧ ∀ (c : Clause) ∈ S, ∃ l ∈ L, l ∈ c
+def is_sat S : Prop :=
+  let n := number_of_variables S in
+  ∃ L : set (Literals),
+  -- (1) L has size n
+  L.size = n
+  -- (2) every clause had a literal that is in L.
+  ∧ ∀ (c : Clause) ∈ S, ∃ l ∈ L, l ∈ c
+```

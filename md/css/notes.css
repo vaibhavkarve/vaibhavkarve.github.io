@@ -58,6 +58,9 @@ body.notes {
     line-height: 1.5;
     white-space: pre;
 }
+/* The wrapper of a block with a copy button takes over its margin */
+.notes .code-block { margin: .72em 0; }
+.notes .code-block pre, .notes .code-block pre.sourceCode { margin: 0; padding-right: 3.75em; }
 .notes pre > code, .notes pre > code.sourceCode { font-size: 1em; white-space: pre; overflow-wrap: normal; }
 .notes :not(pre) > code { padding: .08em .25em; font-size: .84em; }
 
