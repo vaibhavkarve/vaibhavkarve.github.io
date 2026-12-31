@@ -116,7 +116,7 @@ These notes are also available as a [PDF](coq.pdf).
 
     - These clauses can be programmed in Coq as follows:
 
-    ```text
+    ```coq
     Inductive sorted : list Z → Prop :=
     sorted0 : sorted(nil)
     sorted1 : ∀z : Z, sorted(z::nil)
@@ -127,7 +127,7 @@ These notes are also available as a [PDF](coq.pdf).
 16. Enumerated types (recall that types are just sets of values) can be defined using the
     `Inductive` environment as follows:
 
-    ```text
+    ```coq
     Inductive day : Type :=
       | monday    : day
       | tuesday   : day
@@ -140,7 +140,7 @@ These notes are also available as a [PDF](coq.pdf).
 
 17. Functions can be defined using the `Definition` environment as follows:
 
-    ```text
+    ```coq
     Definition next_weekday (d:day) : day :=
       match d with
       | monday    => tuesday
@@ -156,21 +156,21 @@ These notes are also available as a [PDF](coq.pdf).
 18. Computations can be carried out using the `Compute` environment while types can be checked
     using the `Check` environment.
 
-    ```text
+    ```coq
     Compute next_weekday monday. (** This returns tuesday. *)
     Check next_weekday.          (** This returns day -> day *)
     ```
 
 19. Expectations can be recorded using `Example` environment as follows:
 
-    ```text
+    ```coq
     Example test1 : next_weekday saturday = next_weekday sunday.
     (** The name of this example is test1 *)
     ```
 
 20. This creates a goal that then needs a proof. The proof can be written as:
 
-    ```text
+    ```coq
     Proof. simpl. reflexivity. Qed.
     ```
 
@@ -179,13 +179,13 @@ These notes are also available as a [PDF](coq.pdf).
 
 21. Notation can be defined by `Notation` environment.
 
-    ```text
+    ```coq
     Notation "x && y" := (andb x y).
     ```
 
 22. Modules can be started and ended as follows:
 
-    ```text
+    ```coq
     Module MyModuleName.
     (** add content here *)
     End MyModuleName.
@@ -196,7 +196,7 @@ These notes are also available as a [PDF](coq.pdf).
 23. `Definition` works for most definitions that involve pattern-matching. However, for
     recursive definitions we use `Fixpoint`
 
-    ```text
+    ```coq
     Fixpoint factorial (n : nat) : nat :=
       match n with
       | 0 => 1
@@ -216,7 +216,7 @@ These notes are also available as a [PDF](coq.pdf).
 
 24. Another example with two pattern-matches -- we define the less-than-or-equal relation
 
-    ```text
+    ```coq
     Fixpoint leq (n m : nat) : bool :=
       match n with
       | 0 => true

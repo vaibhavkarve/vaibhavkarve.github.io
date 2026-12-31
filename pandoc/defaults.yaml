@@ -9,6 +9,11 @@ filters:
   - pandoc/tables.lua
   - pandoc/lang.lua
 
+# Pandoc highlights most languages by itself. These add the ones it does not know.
+syntax-definitions:
+  - pandoc/syntax/coq.xml
+  - pandoc/syntax/lean.xml
+
 # "#" in a Markdown file is a section (<h2>), since the page title is the <h1>.
 shift-heading-level-by: 1
 

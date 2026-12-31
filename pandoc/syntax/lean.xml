@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- Lean 3 highlighting for the site, since Pandoc has none. It covers what the pages use, not the whole language.
+     Format: https://docs.kde.org/stable_kf6/en/kate/katepart/highlight.html -->
+<language name="Lean" version="1" kateversion="5.0" section="Scientific" extensions="*.lean">
+  <highlighting>
+    <list name="declarations">
+      <item>def</item>
+      <item>theorem</item>
+      <item>lemma</item>
+      <item>structure</item>
+      <item>inductive</item>
+      <item>class</item>
+      <item>instance</item>
+      <item>abbreviation</item>
+    </list>
+    <list name="commands">
+      <item>variable</item>
+      <item>variables</item>
+      <item>constant</item>
+      <item>axiom</item>
+      <item>example</item>
+      <item>import</item>
+      <item>open</item>
+      <item>namespace</item>
+      <item>section</item>
+      <item>end</item>
+      <item>noncomputable</item>
+      <item>universe</item>
+    </list>
+    <list name="control">
+      <item>match</item>
+      <item>with</item>
+      <item>if</item>
+      <item>then</item>
+      <item>else</item>
+      <item>let</item>
+      <item>in</item>
+      <item>fun</item>
+      <item>assume</item>
+      <item>have</item>
+      <item>show</item>
+      <item>from</item>
+      <item>begin</item>
+      <item>calc</item>
+    </list>
+    <list name="tactics">
+      <item>intros</item>
+      <item>intro</item>
+      <item>simp</item>
+      <item>rw</item>
+      <item>induction</item>
+      <item>cases</item>
+      <item>apply</item>
+      <item>exact</item>
+      <item>refl</item>
+      <item>sorry</item>
+    </list>
+    <list name="types">
+      <item>Type</item>
+      <item>Prop</item>
+      <item>Sort</item>
+      <item>set</item>
+      <item>nat</item>
+      <item>bool</item>
+      <item>list</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="Comment" char="/" char1="-" />
+        <Detect2Chars attribute="Comment" context="LineComment" char="-" char1="-" />
+        <DetectChar attribute="String" context="String" char="&quot;" />
+        <keyword attribute="Keyword" context="Name" String="declarations" />
+        <keyword attribute="Keyword" context="#stay" String="commands" />
+        <keyword attribute="Control" context="#stay" String="control" />
+        <keyword attribute="Tactic" context="#stay" String="tactics" />
+        <keyword attribute="Type" context="#stay" String="types" />
+        <RegExpr attribute="Normal Text" context="#stay" String="\b[^\W\d][\w']*" />
+        <Int attribute="Number" context="#stay" />
+        <RegExpr attribute="Operator" context="#stay" String="[-+*/=&lt;&gt;:|&amp;!~^∀∃→←↔⟹∧∨¬≠≤≥λ∈]" />
+      </context>
+      <context name="Name" attribute="Normal Text" lineEndContext="#pop" fallthrough="true" fallthroughContext="#pop">
+        <DetectSpaces />
+        <RegExpr attribute="Function" context="#pop" String="[^\W\d][\w'.]*" />
+      </context>
+      <context name="Comment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="Comment" char="/" char1="-" />
+        <Detect2Chars attribute="Comment" context="#pop" char="-" char1="/" />
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop" />
+      <context name="String" attribute="String" lineEndContext="#stay">
+        <DetectChar attribute="String" context="#pop" char="&quot;" />
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal" />
+      <itemData name="Keyword" defStyleNum="dsKeyword" />
+      <itemData name="Control" defStyleNum="dsControlFlow" />
+      <itemData name="Tactic" defStyleNum="dsBuiltIn" />
+      <itemData name="Type" defStyleNum="dsDataType" />
+      <itemData name="Function" defStyleNum="dsFunction" />
+      <itemData name="Number" defStyleNum="dsDecVal" />
+      <itemData name="Operator" defStyleNum="dsOperator" />
+      <itemData name="String" defStyleNum="dsString" />
+      <itemData name="Comment" defStyleNum="dsComment" />
+    </itemDatas>
+  </highlighting>
+  <general>
+    <keywords casesensitive="true" weakDeliminator="'" />
+  </general>
+</language>

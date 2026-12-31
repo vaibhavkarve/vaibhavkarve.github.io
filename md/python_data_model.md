@@ -43,7 +43,7 @@ immutable! E.g. `frozenset[list[int]]`
 The following lines are quoted directly from the documentation and are
 useful, but somewhat hard to understand.
 
-    An object of an immutable sequence type cannot change once it is created. (If the object contains references to other objects, these other objects may be mutable and may be changed; however, the collection of objects directly referenced by an immutable object cannot change.)
+> An object of an immutable sequence type cannot change once it is created. (If the object contains references to other objects, these other objects may be mutable and may be changed; however, the collection of objects directly referenced by an immutable object cannot change.)
 
 # The standard type hierarchy
 
