@@ -2,6 +2,7 @@
 title: "Category theory using Haskell"
 description: "Notes on categories, types, monoids and Kleisli categories, from Milewski's Category Theory for Programmers."
 toc-depth: 1
+notes: true
 ---
 
 These notes were last updated August 9, 2018. They are notes taken from my reading of

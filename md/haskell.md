@@ -2,6 +2,7 @@
 title: "Haskell"
 description: "Notes on Haskell basics, lists, list comprehensions, tuples, types and typeclasses, with short examples."
 toc-depth: 1
+notes: true
 ---
 
 These notes were last updated September 1, 2018. They are notes taken from my reading of:

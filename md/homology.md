@@ -2,6 +2,7 @@
 title: "Homology"
 description: "Notes on chains, cycles, boundaries, homology groups and Betti numbers, from Edelsbrunner and Harer's Computational Topology."
 toc-depth: 1
+notes: true
 ---
 
 These notes were last updated October 11, 2018. They are notes taken from my

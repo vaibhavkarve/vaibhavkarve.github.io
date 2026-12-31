@@ -1,6 +1,7 @@
 ---
 title: "Combinatorial vector fields"
 description: "Notes on the basic definitions of combinatorial vector fields on simplicial complexes, from a paper by Robin Forman."
+notes: true
 ---
 
 These notes were last updated July 3, 2018. They are notes taken from my reading of the

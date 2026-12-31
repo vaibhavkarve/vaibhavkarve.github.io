@@ -2,6 +2,7 @@
 title: "Geometry self-study notes"
 description: "Self-study notes on geometry, starting with Michèle Audin's book Geometry."
 toc-depth: 2
+notes: true
 ---
 
 study plan

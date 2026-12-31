@@ -2,6 +2,7 @@
 title: "Boolean Satisfiability notes"
 description: "Notes on Donald Knuth's The Art of Computer Programming, Volume 4, Fascicle 6: Satisfiability."
 toc-depth: 1
+notes: true
 ---
 
 These are my notes from Donald Knuth's The Art of Computer Programming:

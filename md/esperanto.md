@@ -2,6 +2,7 @@
 title: "Esperanto (for an English speaker)"
 description: "Notes on Esperanto pronunciation, vocabulary, numbers and first grammar rules, for English speakers."
 toc-depth: 1
+notes: true
 ---
 
 These notes were last updated August 10, 2018. They are notes taken from my reading of

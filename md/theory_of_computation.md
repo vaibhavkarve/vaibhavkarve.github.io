@@ -2,6 +2,7 @@
 title: "Theory of Computation"
 description: "Reading group notes on Michael Sipser's Introduction to the Theory of Computation."
 toc-depth: 2
+notes: true
 ---
 
 Notes taken from Reading Group

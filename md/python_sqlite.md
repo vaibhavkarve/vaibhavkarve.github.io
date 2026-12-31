@@ -2,6 +2,7 @@
 title: "How to use python's sqlite3 for simple DB-management"
 description: "Notes on using Python's sqlite3 module to store research data in a small database."
 number-sections: false
+notes: true
 ---
 
 Last updated: 2021-02-28

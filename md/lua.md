@@ -1,6 +1,7 @@
 ---
 title: "Lua 5.2"
 description: "Notes on Lua's basic types, tables, metatables and metamethods, from the Lua 5.2 reference manual."
+notes: true
 ---
 
 These notes were last updated July 16, 2018. They are notes taken from my reading of

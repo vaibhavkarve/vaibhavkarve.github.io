@@ -1,0 +1,68 @@
+/* Reading layout for the notes, which are long and full of math and code. Loaded after
+   page.css and stylesheet.css, only on pages with "notes: true" in their header. */
+
+body.notes {
+    max-width: 42rem;
+    font-size: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+    line-height: 1.55;
+}
+.notes main p { text-wrap: pretty; }
+
+/* Headings, with a rule that marks where a section starts */
+.notes main > h2 { margin-top: 2.2em; padding-bottom: .2em; border-bottom: 1px solid var(--border); font-size: 1.5em; }
+.notes main > h3 { font-size: 1.22em; }
+.notes main > :is(h4, h5, h6) { font-size: 1.05em; }
+
+/* A compact table of contents, set apart from the text */
+.notes #table-of-contents {
+    margin: 1.5em 0 2em;
+    padding: .8em 1em;
+    border-radius: .4rem;
+    background: var(--code-background);
+    font-size: .9em;
+    line-height: 1.4;
+}
+.notes #toc-title { margin: 0 0 .4em; font-size: 1em; }
+.notes #table-of-contents ul { margin: 0; padding-left: 0; list-style: none; }
+.notes #table-of-contents ul ul { padding-left: 1.4em; }
+.notes #table-of-contents li { margin: .3em 0; }
+
+/* Lists: each item reads as a short paragraph, with little indentation and no large gaps */
+.notes main :is(ul, ol) { margin: .5em 0; padding-left: 1.5em; }
+.notes main li { margin: .3em 0; }
+.notes main li > p { margin: .4em 0; }
+.notes main li > p:only-child { margin: 0; }
+.notes main > ol > li { margin: .75em 0; }
+.notes main li :is(ul, ol) { padding-left: 1.2em; }
+.notes main li::marker { color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+/* With room to spare, numbers and bullets hang in the margin and the text keeps one left edge. */
+@media (min-width: 52rem) {
+    .notes main > :is(ul, ol), .notes main > div:not(.table-wrapper, .sourceCode, .word-list) > :is(ul, ol) { padding-left: 0; }
+}
+
+/* Terms and notes, marked by a rule beside the explanation */
+.notes dl { margin: 1.2em 0; }
+.notes dt { margin-top: .9em; }
+.notes dd { margin: .2em 0 0; padding-left: .9em; border-left: 3px solid var(--accent); }
+.notes dd > p + p { margin-top: .5em; }
+
+/* Code: lines keep their shape and scroll sideways instead of wrapping */
+.notes :is(pre, pre.sourceCode) {
+    margin: .9em 0;
+    padding: .75em 1em;
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 .4rem .4rem 0;
+    overflow-x: auto;
+    font-size: .8em;
+    line-height: 1.5;
+    white-space: pre;
+}
+.notes pre > code, .notes pre > code.sourceCode { font-size: 1em; white-space: pre; overflow-wrap: normal; }
+.notes :not(pre) > code { padding: .08em .25em; font-size: .84em; }
+
+/* Math */
+.notes mjx-container[display="true"] { padding: .15em 0; }
+.notes table { font-size: .95em; line-height: 1.4; }
+/* A little smaller on phones, so that most formulas fit without scrolling */
+@media (max-width: 40rem) { .notes mjx-container[display="true"] { font-size: 92% !important; } }
