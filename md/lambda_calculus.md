@@ -2,6 +2,7 @@
 title: "Lambda calculus"
 description: "Notes on lambda terms, alpha equivalence, beta reduction, currying and combinators, with worked examples."
 toc-depth: 1
+notes: true
 ---
 
 These notes were last updated September 17, 2018. They are notes taken from my

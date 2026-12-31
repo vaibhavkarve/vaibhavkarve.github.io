@@ -30,6 +30,7 @@ image-alt: "A plot"    # describes that picture
 toc-depth: 2           # levels in the table of contents; leave out for no table
 number-sections: false # leave out to number the sections
 home-link: false       # leave out to show the Home link
+notes: true            # reading layout for long pages with math and code (css/notes.css)
 profile: true          # only on the home page: describes Vaibhav to search engines and shows the graph in bold
 emphasis-lang: de      # the language of *emphasized* words, if it is not English
 ---

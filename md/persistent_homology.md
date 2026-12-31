@@ -2,6 +2,7 @@
 title: "Persistent homology"
 description: "Notes on filtrations, merge trees and persistent homology groups, from Edelsbrunner and Harer's Computational Topology."
 number-sections: false
+notes: true
 ---
 
 These notes were last updated October 12, 2018. They are notes taken from my

@@ -1,6 +1,7 @@
 ---
 title: "Algebraic topology"
 description: "Notes on homotopy, deformation retractions and cell complexes, from Hatcher's Algebraic Topology."
+notes: true
 ---
 
 These notes were last updated July 5, 2018. They are notes taken from my reading of

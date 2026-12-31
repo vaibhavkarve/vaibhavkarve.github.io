@@ -2,6 +2,7 @@
 title: "Coq"
 description: "Notes on proof assistants and functional programming in Coq, from Coq'Art and Software Foundations."
 toc-depth: 1
+notes: true
 ---
 
 These notes were last updated August 27, 2018. These notes started with my reading of

@@ -1,6 +1,7 @@
 ---
 title: "Algebraic geometry"
 description: "Notes on affine and projective space, hypersurfaces and Desargues' theorem, from Holme's A Royal Road to Algebraic Geometry."
+notes: true
 ---
 
 These notes were last updated July 3, 2018. They are notes taken from my reading of

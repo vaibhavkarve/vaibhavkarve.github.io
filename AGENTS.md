@@ -36,6 +36,7 @@ Personal website of Vaibhav Karve: a static site written in Pandoc Markdown and 
 - Give each page a one-sentence `description` in its header.
 - Theme colors are variables at the top of `md/css/page.css`. Use them instead of fixed colors, and keep text contrast at 7:1 or more in both the light and dark themes.
 - Write math as `$x$` or `$$x$$`. MathJax displays it.
+- Give a new page of notes `notes: true` in its header. It loads `md/css/notes.css`, the reading layout for long pages with math and code.
 - `md/CV.pdf` is built outside this repository. Replace it only with a version whose contact details are blacked out.
 
 ## Preferences

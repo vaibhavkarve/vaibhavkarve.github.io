@@ -2,6 +2,7 @@
 title: "Philosophy"
 description: "Notes on categorical logic, syllogisms and Venn diagrams, from Paul Herrick's Think with Socrates."
 number-sections: false
+notes: true
 ---
 
 These notes were last updated July 22, 2018. They are notes taken from my reading of

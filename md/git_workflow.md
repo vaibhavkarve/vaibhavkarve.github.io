@@ -3,6 +3,7 @@ title: "Git workflow"
 subtitle: "This is documentation on how to use Git (Gitlab) commands."
 description: "How to use Git and GitLab from the command line."
 toc-depth: 2
+notes: true
 ---
 
 Disclaimer
@@ -46,10 +47,12 @@ Note
 
 # Helpful commands that you can run at any time without it messing up your files
 
-- `git fetch`
-- `git branch`
-- `git status`
-- `git log --oneline --decorate --graph --all`
+```bash
+git fetch
+git branch
+git status
+git log --oneline --decorate --graph --all
+```
 
 # If now you wish to change some part of the code
 
@@ -201,11 +204,13 @@ branch.
       them, say `A.txt`. In `A.txt`, Git will have marked the specific
       lines that are in conflict as follows:
 
-      `<<<<<<< HEAD:A.txt This is the line that was in the master branch.`
-
-      `This is the line that is in the dumbidea branch.`
-
-      `>>>>>>> dumbidea:A.txt`
+      ```text
+      <<<<<<< HEAD:A.txt
+      This is the line that was in the master branch.
+      =======
+      This is the line that is in the dumbidea branch.
+      >>>>>>> dumbidea:A.txt
+      ```
 
       - Replace the block of text specified above with either the
         version in `master` branch, the version in `dumbidea` branch,

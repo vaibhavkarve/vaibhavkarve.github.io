@@ -67,11 +67,14 @@ $highlighting-css$
 $endif$
 <link rel="stylesheet" type="text/css" href="$root$css/page.css" />
 <link rel="stylesheet" type="text/css" href="$root$css/stylesheet.css" />
+$if(notes)$
+<link rel="stylesheet" type="text/css" href="$root$css/notes.css" />
+$endif$
 $if(math)$
 $math$
 $endif$
 </head>
-<body>
+<body$if(notes)$ class="notes"$endif$>
 <a class="skip-link" href="#content">Skip to content</a>
 <button id="theme-toggle" type="button" aria-label="Dark theme" title="Switch between light and dark" hidden>
 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>

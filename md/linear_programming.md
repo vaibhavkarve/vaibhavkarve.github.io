@@ -2,6 +2,7 @@
 title: "Linear and Mixed Integer Programming"
 description: "Notes on linear and mixed integer programming, based on a 2021 INMAS workshop by Alexander S. Estes."
 toc-depth: 2
+notes: true
 ---
 
 These notes are based on notes from [Alexander S. Estes](https://asestes1.github.io/)'s INMAS 2021

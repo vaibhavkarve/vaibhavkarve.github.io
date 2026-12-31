@@ -2,6 +2,7 @@
 title: "Multiprocessing in Python"
 description: "Notes on Python's multiprocessing module and data parallelism."
 toc-depth: 4
+notes: true
 ---
 
 Python documentation
